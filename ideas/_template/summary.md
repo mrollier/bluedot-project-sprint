@@ -1,6 +1,6 @@
 # <Letter> in one page: <question in plain words>
 
-**Area:** <evals / interpretability / control / ...> · **Cost:** <API $ / GPU hours> · **Full plan:** [proposal.md](proposal.md)
+**Type:** research / engineering · **Base work:** <link> · **Area:** <evals / interpretability / control / ...> · **Cost:** <API $ / GPU hours> · **Full plan:** [proposal.md](proposal.md)
 
 **The question.** <one sentence a non-specialist can follow>
 
@@ -10,4 +10,4 @@
 
 **What I expect, and what would change my mind.**
 
-**Why me, why now.** <fit with my background; what makes it doable in 25 hours>
+**Why me, why now.** <fit with my background; what makes it doable in about 30 hours>
