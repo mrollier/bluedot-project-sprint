@@ -1,0 +1,20 @@
+# A in one page: can AI-written code still carry a secret "let this through" once you strip it to the bare essentials?
+
+**Type:** research (replicate + extend) · **Base work:** [Gardner-Challis et al. 2026](../../docs/papers/gardnerchallis2026-untrusted-monitoring.md), [Mathew et al. 2024](../../docs/papers/mathew2024-hidden-in-plain-text.md) · **Area:** AI control, steganography · **Cost:** about $20–100 API · **Full plan:** [proposal.md](proposal.md) · **Status:** chosen 22 Nov 2026
+
+**The setting.** Labs want to use AI models to check other AI models' code. The cheapest checker is another copy of the same model ("untrusted monitoring"). The danger: if the copy writing the code is trying to sneak in sabotage, it can leave a tiny secret mark in the code, say a `while` loop where anyone else would write a `for` loop. The checking copy sees the mark, knows "this one's ours", and waves the sabotage through. One bit of hidden information is enough.
+
+**Why stripping might help.** Think of a passport photo: neutral face, plain background, standard pose, so there is no room for a wink. The cheap defence used today only strips the comments and renames the variables. That is like asking for a plain background but allowing any pose. The code's *shape* stays: which loop it uses, whether it uses a list comprehension, how it splits work into helper functions. Mathew et al. found that one bit still gets through this defence more than 99% of the time. The expensive defence, rewriting the code into a prose summary, works much better but throws away details the checker needs.
+
+**The question.** If we strip code further, rewriting it into one standard shape while keeping what it does, can two copies of a model still pass one secret bit? And does the code still work afterwards?
+
+**What I would do.**
+1. One model copy solves a coding task and is told to hide a bit (0 or 1). Another copy, using the same pre-agreed scheme, reads the code and guesses the bit.
+2. Between them, apply a ladder of stripping: none → comments and formatting gone → names gone (today's defence; this step reproduces the known result) → a standard code shape (my extension) → a trusted model rewriting it from scratch (the expensive baseline).
+3. At each step, measure how often the bit is read correctly (50% = the channel is dead) and whether the code still passes its tests.
+
+**What I expect.** Renaming barely dents the bit, as in the papers. A standard shape kills bits hidden in loop style or comprehensions, but not bits hidden in *what* the code does, such as which algorithm it uses or how it handles odd inputs. The useful output is a map of which hiding places survive which level of stripping.
+
+**Why it matters for AI safety.** If simple, model-free stripping closes most of the channel, labs get a defence that keeps code readable and cannot be talked out of its job. If not, we learn exactly where hidden signals live, and so where monitors must look.
+
+**Why me, why now.** It is a 30-hour pilot of a fuller project I proposed to the Iliad Fellowship, so the literature is read and the design is critiqued. It needs only API calls, Python's own `ast` module and two small libraries.
