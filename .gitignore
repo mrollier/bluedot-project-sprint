@@ -1,0 +1,18 @@
+# Paper PDFs: large and re-downloadable from the link in each docs/papers/*.md note
+*.pdf
+# ...except hand-downloaded PDFs with no stable public link
+!docs/papers/_user/*.pdf
+
+# Experiment outputs (regenerate from experiments/; commit small summaries elsewhere)
+results/
+
+# Python
+.venv/
+__pycache__/
+*.egg-info/
+.env
+
+# Tools
+.playwright-mcp/
+*.log
+.DS_Store

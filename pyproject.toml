@@ -1,0 +1,10 @@
+[project]
+name = "sprint"
+version = "0.1.0"
+description = "BlueDot Technical AI Safety Project Sprint"
+requires-python = ">=3.12"
+dependencies = []
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
