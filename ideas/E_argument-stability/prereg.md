@@ -48,7 +48,7 @@ Rule 3 was checked on a stand-in judge that requires every supporting statement 
 
 ## Result of the first run (25 November 2026, added after the run)
 
-Everything above this line was committed before the run (commit `b8f3f49`). The run took 6.5 minutes for 672 calls, inside the estimate. Summary file: [data/e01_summary_model.json](data/e01_summary_model.json).
+Everything above this line was committed before the run (commit `b8f3f49`). An independent review later the same day found errors in the prose of this section; the numbers stand. Read the [corrections](#corrections-after-independent-review-25-november-2026) below alongside it. The run took 6.5 minutes for 672 calls, inside the estimate. Summary file: [data/e01_summary_model.json](data/e01_summary_model.json).
 
 | Quantity | Predicted | Measured |
 |---|---|---|
@@ -71,3 +71,26 @@ What the run does and does not show:
 Two of my predictions were wrong in the same direction: I expected the judge to be more repeatable than it was, in both collections.
 
 Not checked: whether the order of the statements matters; a second wording of the question; any step with more than three statements.
+
+## Corrections after independent review (25 November 2026)
+
+Codex audited the pipeline from the code and the call log ([report](reviews/2026-11-25_codex-review.md)). Every number in the table above was reproduced. The text above is left as written; these points correct it. I recomputed each from `results/e01_calls_model.jsonl` before adding it.
+
+**Errors in the result text**
+
+- **Three predictions missed, not two.** Both repeatability figures, and the science fragility: 0.76 is below the predicted 0.8 to 1.0. "Land where I predicted" was true of the essay figure only.
+- **The contrast is a difference of 0.37** (0.76 minus 0.39). The reviewer's interval for it, resampling documents, is 0.12 to 0.59. With 20 steps a side that is weak evidence of any contrast.
+- **"Yes 2% of the time" with all statements false** is one answer out of 60. No essay step had a majority Yes there (0 of 20).
+- **"Agreed with itself on only half of those cells"** means 10 of the 20 all-true essay cells were unanimous. Of the 11 accepted, 6 were unanimously Yes.
+- **"By construction, is needed"** (in the sample description above the line) is not true of every science step. The proofs are asserted explanations, not minimal ones; the reviewer found sampled steps where one statement nearly restates the conclusion or is not needed.
+- **The stand-in check of rule 3** was worded backwards. A gap of 0.1 is inside the rule's 0.2 band, so the rule fires and says "rethink". That is the intended behaviour for a dull answer, but "stays silent" was the wrong description.
+
+**Weaknesses in the design that the rules did not catch**
+
+- **Rejected steps score zero.** A step rejected with everything marked true has no verdict to lose: 8 of 9 such essay steps and 3 of 3 science steps score 0. Among accepted steps the means are 0.89 (science, 17 steps) and 0.68 (essays, 11 steps), a gap of 0.21 instead of 0.37.
+- **The two samples differ in size of step.** 17 of 20 science steps have two statements; 7 of 20 essay steps do. Science fragility is 0.85 on two-statement steps and 0.22 on the three with three statements.
+- **A judge that never reads the text passes every rule.** "Require both" on two statements and "always Yes" on three gives full repeatability and acceptance, and fragilities of 0.85 and 0.35. The rules cannot tell reasoning from case mix.
+- **Fragility counts single flips only.** It is a lower limit on the quantity in Li et al. (fractional block sensitivity). Essay steps 403937, 403474 and 401815 each have one decisive statement and a decisive pair: fragility one third, block sensitivity 2. These tables are majorities of noisy answers, so this illustrates the gap between the two measures; it does not estimate it.
+- **"A stronger judge separates them" overstates.** Two models can share the bias of one wording. Separating judge from question needs both varied, against steps whose right answer is known.
+
+**Consequence.** Rule 1 still stands and the essay numbers are still not to be read. The permitted rerun with a stronger judge is not the right next step, because it would repeat these weaknesses. Any further run is a new design with its own predictions.

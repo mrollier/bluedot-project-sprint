@@ -15,12 +15,17 @@ JUDGE_URL (default: LM Studio on this machine), JUDGE_MODEL, JUDGE_KEY (optional
 JUDGE_PREFILL (optional text that starts the reply; used to switch off "thinking").
 
 Data are read from results/e_data/ (not in git; see the pre-registration for sources).
-Every model call is appended to results/e01_calls_<judge>.jsonl, so a stopped run resumes.
-The summary goes to ideas/E_argument-stability/data/e01_summary_<judge>.json.
+Every call is appended to results/e01_calls_<run>.jsonl (answers only, no dataset text), so a
+stopped run resumes. The summary goes to ideas/E_argument-stability/data/e01_summary_<run>.json.
+<run> is "and" for the rule, and "model_<fingerprint>" for a model, where the fingerprint covers
+the model name, the prefill and the code that words and sends the question. A different judge or
+wording therefore starts its own log. The first run (25 Nov 2026) predates this and is "model".
 """
 
 import argparse
 import glob
+import hashlib
+import inspect
 import itertools
 import json
 import os
@@ -35,6 +40,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "results" / "e_data"
 OUT = ROOT / "ideas" / "E_argument-stability" / "data"
+MODEL = os.environ.get("JUDGE_MODEL", "qwen/qwen3.5-9b")
 
 
 def entailment_steps():
@@ -81,7 +87,7 @@ def ask_model(text):
     msgs = [{"role": "user", "content": text}]
     if os.environ.get("JUDGE_PREFILL"):
         msgs.append({"role": "assistant", "content": os.environ["JUDGE_PREFILL"].encode().decode("unicode_escape")})
-    body = {"model": os.environ.get("JUDGE_MODEL", "qwen/qwen3.5-9b"), "messages": msgs, "max_tokens": 4, "temperature": 1.0}
+    body = {"model": MODEL, "messages": msgs, "max_tokens": 4, "temperature": 1.0}
     head = {"Content-Type": "application/json"}
     if os.environ.get("JUDGE_KEY"):
         head["Authorization"] = "Bearer " + os.environ["JUDGE_KEY"]
@@ -132,7 +138,9 @@ if __name__ == "__main__":
     rng = random.Random(0)
     steps = [s for pool in (list(entailment_steps()), list(essay_steps()))
              for s in rng.sample([x for x in pool if len(x["parts"]) in (2, 3)], a.steps)]
-    log = ROOT / "results" / f"e01_calls_{a.judge}.jsonl"
+    run = a.judge if a.judge == "and" else "model_" + hashlib.md5(repr(
+        (MODEL, os.environ.get("JUDGE_PREFILL"), inspect.getsource(prompt), inspect.getsource(ask_model))).encode()).hexdigest()[:8]
+    log = ROOT / "results" / f"e01_calls_{run}.jsonl"
     done = {(r["id"], tuple(r["truth"]), r["rep"]): r["answer"] for r in map(json.loads, open(log))} if log.exists() else {}
     todo = [(s, t, k) for s in steps for t in itertools.product((True, False), repeat=len(s["parts"])) for k in range(a.repeats)]
     with open(log, "a") as f:
@@ -146,8 +154,8 @@ if __name__ == "__main__":
     answers = defaultdict(list)
     for s, t, k in todo:
         answers[s["id"], t].append(done[s["id"], t, k])
-    res = {"judge": a.judge if a.judge == "and" else os.environ.get("JUDGE_MODEL", "qwen/qwen3.5-9b"),
+    res = {"judge": a.judge if a.judge == "and" else MODEL,
            "repeats": a.repeats, **summarise(steps, answers)}
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / f"e01_summary_{a.judge}.json").write_text(json.dumps(res, indent=1))
+    (OUT / f"e01_summary_{run}.json").write_text(json.dumps(res, indent=1))
     print(json.dumps({k: ({kk: vv for kk, vv in v.items() if kk != "fragility_per_step"} if isinstance(v, dict) else v) for k, v in res.items()}, indent=1))

@@ -8,8 +8,10 @@ Started 25 November 2026 as a follow-up to [project D](../D_debate-graphs/README
 summary.md   the one-page design: question, why it matters, the first test, what is weak about it
 prereg.md    predictions and stopping rules, committed before the first run; results are added below them
 data/        summaries of each run (no dataset text; see "Data" below)
+reviews/     independent review of the whole pipeline by Codex, archived as received
 
 Status on 25 November 2026: the first test has run once, on a small local model. It was stopped by its own noise rule; the result is at the end of prereg.md.
+An independent review the same day reproduced the numbers and found the measure and the control weaker than claimed; the corrections are in prereg.md and summary.md.
 ```
 
 Code: [`experiments/e01_step_tables.py`](../../experiments/e01_step_tables.py) (the experiment) and [`tests/test_e01.py`](../../tests/test_e01.py) (the fragility measure on rules with known answers).
@@ -26,7 +28,9 @@ None of the datasets is in this repository. The script reads them from `results/
 
 The essay licence text was read on 25 Nov 2026 from an archived copy, because the official site refused automated requests: http://web.archive.org/web/20240425042117/https://tudatalib.ulb.tu-darmstadt.de/bitstream/handle/tudatalib/2422/arg_annotated_essays_v2_license.pdf?sequence=2&isAllowed=y
 
-Consequences for this project: short excerpts of essays may appear in a write-up; the essay files, and any file that reproduces them at length (including the log of model calls with full prompts), must stay out of the repository.
+Consequences for this project: short excerpts of essays may appear in a write-up; the essay files, and any file that reproduces them at length, must stay out of the repository. The log of model calls holds only step identifiers, the true/false pattern and the parsed answer, no essay text; it is kept out of git anyway.
+
+**Hosted models.** The essay licence also forbids retransmitting the data. Sending essay text to a hosted model's provider may count as that. Until that is settled, judge the essays only with a model running on this machine.
 
 ## Running it
 
@@ -44,8 +48,9 @@ lms unload --all && lms server stop
 ```
 
 - `JUDGE_PREFILL` starts the model's reply for it. For Qwen 3.5 this switches off its "thinking", so it answers Yes or No directly. Without it the reply is empty, because the few allowed tokens are spent on thinking.
-- For a hosted model set `JUDGE_URL`, `JUDGE_MODEL` and `JUDGE_KEY` instead, and drop `JUDGE_PREFILL`.
-- Every call is appended to `results/e01_calls_<judge>.jsonl`. A stopped run resumes from it. Delete that file to start afresh.
+- For a hosted model set `JUDGE_URL`, `JUDGE_MODEL` and `JUDGE_KEY` instead, and drop `JUDGE_PREFILL`. Mind the note on hosted models above.
+- Every call is appended to `results/e01_calls_<run>.jsonl`, and a stopped run resumes from it. For a model, `<run>` is `model_` plus a fingerprint of the model name, the prefill and the code that words and sends the question, so a different judge or wording starts its own log and summary instead of silently reusing an old one. The first run predates this; its files are named `model`.
+- Not recorded per call: the raw reply, the time, and the model's exact build. The first run used the copy of `qwen/qwen3.5-9b` installed in LM Studio on this laptop on 25 Nov 2026 (6.55 GB on disk); its quantisation and the server version were not recorded.
 - On the laptop (10 cores, 17 GB memory) the model takes about 6 GB while loaded and answers in about half a second.
 
 ## Open question for an expert

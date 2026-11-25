@@ -1,12 +1,12 @@
 # E in one page: how often is one wrong sub-claim enough to flip the verdict on an argument?
 
-**Type:** research (small experiment) · **Base work:** Li, Xun, Chen, Brown-Cohen 2026, ["How to Have a Sensitive Debate"](../../docs/papers/li2026-sensitive-debate.md), and the UK AISI's [list of open problems](../../docs/papers/aisi2025-alignment-project-research-areas.md) · **Area:** scalable oversight (debate) · **Cost:** $0 for the first test (a model already on the laptop), under $50 in total · **Status:** first test run 25 Nov 2026; stopped by its own noise rule, one rerun with a stronger judge allowed ([result](prereg.md#result-of-the-first-run-25-november-2026-added-after-the-run)) · **Grew out of:** [project D](../D_debate-graphs/extensions.md)
+**Type:** research (small experiment) · **Base work:** Li, Xun, Chen, Brown-Cohen 2026, ["How to Have a Sensitive Debate"](../../docs/papers/li2026-sensitive-debate.md), and the UK AISI's [list of open problems](../../docs/papers/aisi2025-alignment-project-research-areas.md) · **Area:** scalable oversight (debate) · **Cost:** $0 for the first test (a model already on the laptop), under $50 in total · **Status:** first test run 25 Nov 2026; stopped by its own noise rule, then reviewed independently, which found the measure and the control weaker than this page first claimed ([result](prereg.md#result-of-the-first-run-25-november-2026-added-after-the-run), [review](reviews/2026-11-25_codex-review.md), [what changed](#after-the-independent-review-25-nov)) · **Grew out of:** [project D](../D_debate-graphs/extensions.md)
 
 **The question.** When a language model judges one step of an argument (a claim and the sub-claims offered for it), how often does getting a single sub-claim wrong flip its verdict? And does that depend on the kind of step?
 
 **The goal, to keep in view.** A number that does not exist yet: how fragile real argument steps are, in the eyes of a model judge. Everything else is secondary.
 
-**Why it matters.** Debate as a safety method only works if arguments are *stable*: a small error low down must not overturn the conclusion. The theory now measures stability by exactly this quantity, how many single mistakes can flip a step. The cost of checking an argument grows with it at every level. The safety-case sketch for debate needs this property and leaves its evidence box blank. The UK AISI's agenda expects that most real computations contain at least one fragile point, and lists an experiment on small perturbations as a question with no known prior work. Nobody has measured it.
+**Why it matters.** Debate as a safety method only works if arguments are *stable*: a small error low down must not overturn the conclusion. The theory now measures stability by a related quantity, fractional block sensitivity: roughly, how many separate sets of mistakes can each flip a step. The count of single flips used here is a simpler stand-in and only a lower limit on it. A step where no single mistake matters but two together do scores 0 here and is still unstable in the theory's sense. The cost of checking an argument grows with the theory's quantity at every level. The safety-case sketch for debate needs this property and leaves its evidence box blank. The UK AISI's agenda expects that most real computations contain at least one fragile point, and lists an experiment on small perturbations as a question with no known prior work. I have not found this measured on real argument steps. Neighbouring tests exist in language-model research (removing or corrupting premises and watching the answer); the [review](reviews/2026-11-25_codex-review.md) names three that I have not yet read.
 
 - If most steps are fragile, debate is expensive on real arguments, and the "few fragile points" picture is wrong.
 - If fragility is rare and predictable from the kind of step, a debate protocol can be told where to look.
@@ -23,15 +23,26 @@
 
 | Check | I expect | If not |
 |---|---|---|
-| The same question gets the same verdict on repeat | at least 9 times in 10 | the measurement is noise; stop |
+| The same question gets the same verdict on repeat | in 85 to 95% of cases | below 80%: the measurement is noise; stop |
 | The "every premise needed" steps come out fragile | fragility near 1 | the judge is not reading the logic; stop |
 | The essay steps differ from them, and from each other | clearly lower, with a spread | no story; stop or rethink |
 
 **Result, 25 Nov.** The control passed; the essays failed the first check (the same question got the same answer three times in only 64% of cases). By the rule fixed beforehand the essay numbers are not to be read. Details in [prereg.md](prereg.md).
 
+## After the independent review (25 Nov)
+
+A second AI system (Codex) audited the whole pipeline without seeing my conclusions ([its report](reviews/2026-11-25_codex-review.md)). It reproduced every headline number and confirmed that the stop was applied as written. It also found four things that change how the result should be read. I checked each against the call log and the code; all four hold.
+
+1. **The measure is not the theory's.** Counting single flips gives a lower limit on the quantity the debate paper uses. Three essay steps in this run have one decisive statement and a pair of statements that is decisive together: one single flip, but two separate ways to break the step. A low score here therefore does not show that a step is stable.
+2. **Fragility and acceptance are mixed up.** A step the judge rejects even when everything is marked true almost always scores 0, because there is no verdict left to lose (8 of 9 such essay steps, 3 of 3 science steps). Among accepted steps only, the science steps score 0.89 and the essay steps 0.68. Most of the apparent contrast (0.76 against 0.39) is a difference in how often the judge says Yes at all.
+3. **The control is weaker than "every premise is needed".** The science proofs are not all minimal: in some sampled steps one statement nearly restates the conclusion or is not needed for it. And the sample is lopsided: 17 of 20 science steps have two statements, against 7 of 20 essay steps. A judge that never reads the text ("require both" for two statements, "always Yes" for three) would have passed every stopping rule with scores of 0.85 and 0.35.
+4. **The question means different things for the two collections.** "Does the argument still establish the claim?" asks for proof in a science step and for a weighing of reasons in an essay step, and it does not say how a true objection should count.
+
+**What follows.** The run stands as a pilot of how one small judge behaves, not as evidence about debate. Spending the one permitted rerun on a stronger judge would test the wrong thing: the fault is in the design at least as much as in the model. A second version would need made-up steps whose right answers are fixed by definition (all needed, any one enough, two of three), the theory's own quantity (a small calculation for three statements), equal numbers of two- and three-statement steps, and accepted and rejected steps reported apart. That is a new design and needs its own predictions before any run.
+
 **Only if all three pass:** about 300 steps, two models, and one check on whole arguments: does flipping a sub-claim deep in a tree matter less than flipping one near the top? That is project D's finding, asked of a real judge.
 
-**Deliberately left out.** Graded credences, the exact quantity from the theory paper (it needs a linear program), composing steps into whole-tree numbers, debaters, and anything to do with Heckett's model. Each is a way to get lost before the first number exists.
+**Deliberately left out of the first test.** Graded credences, the exact quantity from the theory paper (leaving it out was a mistake; see the review section above), composing steps into whole-tree numbers, debaters, and anything to do with Heckett's model. Each is a way to get lost before the first number exists.
 
 **What I expect, and what would change my mind.** I expect the result to be unsurprising in direction: logic-style steps fragile, essay-style steps much less so. The value would be in the sizes, and in whether the model judge behaves consistently at all. I would be surprised, and more interested, if essay steps turned out fragile, if the "every premise needed" steps did not, or if the two models disagreed about which steps are fragile.
 
