@@ -98,7 +98,7 @@ if __name__ == "__main__":
     cell = next(c for c in json.load(open(HECKETT / "core_mean.json")) if c["cell"] == "d4-s14")
     mean = cross.mean(axis=0)
     res["crossing"] = {
-        "ours_first_h": int(np.argmax(mean <= 0.1)),
+        "ours_first_h": int(np.argmax(mean <= 0.1)) if (mean <= 0.1).any() else None,
         "ours_mean_at_published_h": float(mean[cell["h_upper"]]),
         "ours_se_at_published_h": float(cross[:, cell["h_upper"]].std(ddof=1) / np.sqrt(draws)),
         "published_h": [cell["h_lower"], cell["h_upper"]],

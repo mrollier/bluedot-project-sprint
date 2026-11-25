@@ -248,12 +248,15 @@ def game_value(parent, Hp, Hc, J, h, radius=None):
 # ---------------------------------------------------------------- theory constants
 
 
+_leggauss = lru_cache(maxsize=None)(np.polynomial.legendre.leggauss)
+
+
 @lru_cache(maxsize=None)
 def alpha(m, sigma, n0=600, n1=3000):
     """alpha_m(sigma) = E f_{sigma|Z0|}(sqrt(m) sigma Z1): mean slope of the response
     when its input carries m fresh Gaussian fields (manuscript eq. alpha)."""
-    x0, w0 = np.polynomial.legendre.leggauss(n0)
-    x1, w1 = np.polynomial.legendre.leggauss(n1)
+    x0, w0 = _leggauss(n0)
+    x1, w1 = _leggauss(n1)
     z0, w0 = 5.0 * (x0 + 1.0), 5.0 * w0 * 2.0 * np.exp(-(5.0 * (x0 + 1.0)) ** 2 / 2) / sqrt(2 * pi)
     z1, w1 = 10.0 * x1, 10.0 * w1 * np.exp(-(10.0 * x1) ** 2 / 2) / sqrt(2 * pi)
     j = sigma * z0[:, None]
