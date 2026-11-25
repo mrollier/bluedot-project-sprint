@@ -1,6 +1,6 @@
 # E in one page: how often is one wrong sub-claim enough to flip the verdict on an argument?
 
-**Type:** research (small experiment) · **Base work:** Li, Xun, Chen, Brown-Cohen 2026, ["How to Have a Sensitive Debate"](../../docs/papers/li2026-sensitive-debate.md), and the UK AISI's [list of open problems](../../docs/papers/aisi2025-alignment-project-research-areas.md) · **Area:** scalable oversight (debate) · **Cost:** $0 for the first test (a model already on the laptop), under $50 in total · **Status:** design, 25 Nov 2026, awaiting approval · **Grew out of:** [project D](../D_debate-graphs/extensions.md)
+**Type:** research (small experiment) · **Base work:** Li, Xun, Chen, Brown-Cohen 2026, ["How to Have a Sensitive Debate"](../../docs/papers/li2026-sensitive-debate.md), and the UK AISI's [list of open problems](../../docs/papers/aisi2025-alignment-project-research-areas.md) · **Area:** scalable oversight (debate) · **Cost:** $0 for the first test (a model already on the laptop), under $50 in total · **Status:** first test run 25 Nov 2026; stopped by its own noise rule, one rerun with a stronger judge allowed ([result](prereg.md#result-of-the-first-run-25-november-2026-added-after-the-run)) · **Grew out of:** [project D](../D_debate-graphs/extensions.md)
 
 **The question.** When a language model judges one step of an argument (a claim and the sub-claims offered for it), how often does getting a single sub-claim wrong flip its verdict? And does that depend on the kind of step?
 
@@ -26,6 +26,8 @@
 | The same question gets the same verdict on repeat | at least 9 times in 10 | the measurement is noise; stop |
 | The "every premise needed" steps come out fragile | fragility near 1 | the judge is not reading the logic; stop |
 | The essay steps differ from them, and from each other | clearly lower, with a spread | no story; stop or rethink |
+
+**Result, 25 Nov.** The control passed; the essays failed the first check (the same question got the same answer three times in only 64% of cases). By the rule fixed beforehand the essay numbers are not to be read. Details in [prereg.md](prereg.md).
 
 **Only if all three pass:** about 300 steps, two models, and one check on whole arguments: does flipping a sub-claim deep in a tree matter less than flipping one near the top? That is project D's finding, asked of a real judge.
 
