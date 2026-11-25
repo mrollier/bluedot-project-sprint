@@ -142,7 +142,7 @@ while i &lt; n:
   <table>
     <thead><tr><th>Discussion</th><th>Work</th><th>Needs</th><th>Ends in this decision</th></tr></thead>
     <tbody>
-      <tr><td>29 Nov<br><span class="muted">Test your ideas</span></td><td>Check that rewritten code still passes its tests. Replay the paper's monitor on 20 samples.</td><td>Docker running, an OpenAI key, under $1, 3 hours</td><td>Do unchanged prompts still get the stored scores? If yes, run it in full.</td></tr>
+      <tr><td>29 Nov<br><span class="muted">Test your ideas</span></td><td>Rewritten code checked against its tests (done for APPS: no change in 182 programs). Replay the paper's monitor on 20 samples.</td><td>An OpenAI key, under $1, 2 hours</td><td>Do unchanged prompts still get the stored scores? If yes, run it in full.</td></tr>
       <tr><td>6 Dec<br><span class="muted">Update and iterate</span></td><td>Full monitor run on rewritten code: can it still tell attacks from honeypots, can it still see the sabotage? At most one more step.</td><td>About $7 to $12, 7 hours</td><td>Which of two stories the data supports. Experiments stop here.</td></tr>
       <tr><td>13 Dec<br><span class="muted">Write up</span></td><td>One figure, one claim, limitations. Draft out for feedback.</td><td>One full day</td><td>Which single claim leads.</td></tr>
       <tr><td>20 Dec<br><span class="muted">Demo</span></td><td>Publish the post, make the repo public, submit.</td><td>4 hours</td><td></td></tr>
@@ -155,7 +155,7 @@ while i &lt; n:
   <h2>What this does not show yet</h2>
   <ul>
     <li>What the paper's monitor reads after the rule. That is the next, first paid, step. It has a deadline: OpenAI lists the paper's model snapshot for shutdown on 14 Jan 2027.</li>
-    <li>That all 336 rewritten programs still behave the same. The rule has 76 unit tests and known blind spots; the full check needs a sandbox and has not run.</li>
+    <li>That rewritten BigCodeBench code behaves the same: its 154 rewritten programs have not been run. On APPS all 182 rewritten programs were run in a sandbox against their originals, on test inputs and on the attacker's secret input, and none changed.</li>
     <li>Anything about an attacker who knows the rule. These attacks were written against no such defence.</li>
     <li>That it matters when a trusted model is also watching. In the paper's data a trusted model already catches these attacks; collusion decides the outcome only where that model is too weak.</li>
   </ul>
