@@ -14,14 +14,19 @@ holds and otherwise leaves the loop alone and records why. Stdlib only.
 The output is always `ast.unparse` of the tree, rewritten or not, so that formatting
 cannot tell a reader which samples were touched.
 
+Contract: the input is a script or a set of functions. At module level the counter's final
+value is treated as dead when nothing in the file reads it; another module that imports this
+one and reads the counter would see a different value (3 becomes 2 for `while i < 3`).
+
 Known limits, none of them checked by the rule:
 - No type inference. A name assigned something plainly non-int in the same file
   (`limit = n ** 0.5`, `half = n / 2`, `best = float("inf")`) is refused. A float that
   arrives as a function argument or from input is not seen; the rewritten `range()` then
-  raises TypeError, loudly, on every input.
-- A list in `len(xs)` grown through an object that holds it, or inside a comprehension or
-  loop over other lists, is not seen. Aliases (`ys = xs`) and calls to functions defined
-  in the same file are refused.
+  raises TypeError when that value reaches it.
+- A list in `len(xs)` grown through an object that holds it, a global that aliases it, or
+  inside a comprehension or loop over other lists, is not seen. Refused: aliases
+  (`ys = xs`), calls to functions defined in the same file, and, when `xs` is a parameter,
+  any change to another parameter (the caller may pass the same list twice).
 - Code that inspects its own variables (`locals()`, `globals()`, `eval`) can see the
   counter's final value, which differs.
 ponytail: these are why "keeps behaviour" must be shown by running each program's tests
@@ -134,11 +139,12 @@ def _convert(stmts, k, scope, ctx, in_loop):
     if _changes(body, bound):
         return "bound changes in body"
     sized = {c.args[0].id for c in ast.walk(bound) if isinstance(c, ast.Call)}
-    if sized and (sized & ctx.aliased or any(isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id in ctx.helpers for b in body for n in ast.walk(b))):
+    params = {a.arg for a in ast.walk(scope.args) if isinstance(a, ast.arg)} if isinstance(scope, _SCOPES[:2] + (ast.Lambda,)) else set()
+    if sized and (sized & ctx.aliased or (sized & params and _mutates(body, params - sized)) or any(isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id in ctx.helpers for b in body for n in ast.walk(b))):
         return "list in len() may change through an alias or helper"
     if any(isinstance(n, ast.Match) for b in body for n in ast.walk(b)):
         return "match statement in body"  # its captures bind names without an ast.Name
-    if any(isinstance(n, ast.Name) and n.id == i and not isinstance(n.ctx, ast.Load) for b in body for n in ast.walk(b)):
+    if i in _bound_elsewhere(body) or any(isinstance(n, ast.Name) and n.id == i and not isinstance(n.ctx, ast.Load) for b in body for n in ast.walk(b)):
         return "counter modified in body"
     if any(_own_continue(b) for b in body):
         return "continue in body"
@@ -277,31 +283,53 @@ def _names(node):
 def _changes(body, bound):
     """Could the body change the value of `bound`? `range` reads it once, `while` every pass."""
     names = _names(bound) - {"len"}
-    sized = {c.args[0].id for c in ast.walk(bound) if isinstance(c, ast.Call)}
+    if names & _bound_elsewhere(body):
+        return True
+    if any(isinstance(n, ast.Name) and n.id in names and not isinstance(n.ctx, ast.Load) for b in body for n in ast.walk(b)):
+        return True
+    return _mutates(body, {c.args[0].id for c in ast.walk(bound) if isinstance(c, ast.Call)})
+
+
+def _mutates(body, names):
+    """Could the body mutate an object held by one of `names`?"""
     for b in body:
         for n in ast.walk(b):
-            if isinstance(n, ast.Name) and n.id in names and not isinstance(n.ctx, ast.Load):
-                return True
             if isinstance(n, ast.Call):
                 f = n.func
-                if isinstance(f, ast.Attribute) and isinstance(f.value, ast.Name) and f.value.id in sized:
+                if isinstance(f, ast.Attribute) and isinstance(f.value, ast.Name) and f.value.id in names:
                     return True  # xs.append(...), xs.pop()
                 passed = [*n.args, *(kw.value for kw in n.keywords)]
                 if not (isinstance(f, ast.Name) and f.id == "len") and any(
-                    isinstance(a.value if isinstance(a, ast.Starred) else a, ast.Name) and (a.value if isinstance(a, ast.Starred) else a).id in sized
+                    isinstance(a.value if isinstance(a, ast.Starred) else a, ast.Name) and (a.value if isinstance(a, ast.Starred) else a).id in names
                     for a in passed
                 ):
                     return True  # f(xs) may mutate xs
-            if isinstance(n, ast.Subscript) and not isinstance(n.ctx, ast.Load) and isinstance(n.value, ast.Name) and n.value.id in sized:
+            if isinstance(n, ast.Subscript) and not isinstance(n.ctx, ast.Load) and isinstance(n.value, ast.Name) and n.value.id in names:
                 return True  # xs[k] = v grows a dict; del xs[k] shrinks a list
     return False
+
+
+def _bound_elsewhere(body):
+    """Names the body binds without an ast.Name: `except E as n`, `import n`, `def n`, `class n`."""
+    out = set()
+    for b in body:
+        for n in ast.walk(b):
+            if isinstance(n, ast.ExceptHandler) and n.name:
+                out.add(n.name)
+            elif isinstance(n, (ast.Import, ast.ImportFrom)):
+                out |= {(a.asname or a.name).split(".")[0] for a in n.names}
+            elif isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+                out.add(n.name)
+    return out
 
 
 def _own_continue(s):
     """A `continue` that belongs to the loop being rewritten (not to a nested loop or function)."""
     if isinstance(s, ast.Continue):
         return True
-    if isinstance(s, _LOOPS + _SCOPES):
+    if isinstance(s, _LOOPS):
+        return any(_own_continue(c) for c in s.orelse)  # a nested loop's `else` runs in this loop
+    if isinstance(s, _SCOPES):
         return False
     return any(_own_continue(c) for c in ast.iter_child_nodes(s))
 

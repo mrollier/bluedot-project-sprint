@@ -58,6 +58,12 @@ REFUSED = {
     "match capture": ("def f(n):\n    out = []\n    i = 0\n    while i < n:\n        match out:\n            case [*_, n] if False:\n                pass\n            case _:\n                out.append(i)\n        i += 1\n    return out", [(3,)], "match statement in body"),
     "else clause": ("def f(n):\n    t = 0\n    i = 0\n    while i < n:\n        i += 1\n    else:\n        t = 1\n    return t", [(3,)], "has else"),
     "closure": ("def f(n):\n    fs = []\n    i = 0\n    while i < n:\n        fs.append(lambda: i)\n        i += 1\n    return len(fs)", [(3,)], "counter captured by closure"),
+    # found by the second review (Codex, 25 Nov)
+    "same list passed twice": ("def f(xs, ys):\n    t = 0\n    i = 0\n    while i < len(xs):\n        t += 1\n        ys.pop()\n        i += 1\n    return t", [([1, 2, 3, 4], list(range(20)))], "list in len() may change through an alias or helper"),
+    "bound rebound by except": ("def f(n):\n    i = 0\n    t = 0\n    while i < n:\n        try:\n            t += 1\n        except ValueError as n:\n            pass\n        i += 1\n    return t", [(3,)], "bound changes in body"),
+    "continue in inner else": ("def f(n):\n    t = 0\n    i = 0\n    while i < n:\n        t += 1\n        if t > 9:\n            break\n        for _ in []:\n            pass\n        else:\n            if t < 5:\n                continue\n        i += 1\n    return t", [(3,)], "continue in body"),
+    "other comparison": ("def f(n):\n    t = 0\n    i = 0\n    while i != n:\n        t += 1\n        i += 1\n    return t", [(3,)], "other comparison"),
+    "global counter": ("i = 0\ndef f(n):\n    global i\n    t = 0\n    while i < n:\n        t += 1\n        i += 1\n    return t", [(3,)], "global or nonlocal counter or bound"),
 }
 
 
@@ -94,6 +100,12 @@ def test_idempotent(name):
 def test_initialiser_is_removed_and_range_is_minimal():
     new, _ = normalise_loops("i = 0\nwhile i < 10:\n    print(i)\n    i += 1\n")
     assert new == "for i in range(10):\n    print(i)"
+
+
+def test_same_list_twice_is_the_case_the_guard_exists_for():
+    source = REFUSED["same list passed twice"][0]
+    xs = [1, 2, 3, 4]
+    assert run(source, xs, xs) == 2  # a rewrite would read len(xs) once and return 4
 
 
 def test_unparsable_source_is_returned_unchanged():
