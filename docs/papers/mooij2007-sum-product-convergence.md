@@ -1,0 +1,37 @@
+# Sufficient Conditions for Convergence of the Sum-Product Algorithm
+Joris M. Mooij, Hilbert J. Kappen (2007), IEEE Transactions on Information Theory 53(12):4422–4437. DOI 10.1109/TIT.2007.909166. arXiv:cs/0504030 (the technical-report version read, 16 pages). https://arxiv.org/abs/cs/0504030
+
+## Summary
+Belief propagation on a graph with loops passes messages along edges until they stop changing, which they may never do. The paper gives conditions, computable in polynomial time, under which the messages converge to the same fixed point from any start. For binary variables with pairwise couplings the argument is short: the update of the message on edge i→j has derivative at most tanh|J_ij| with respect to each incoming message k→i, so if the matrix of these bounds has spectral radius below 1, some power of the update is a contraction (Corollary 3). That matrix is the edge-to-edge "non-backtracking" matrix of the graph with tanh|J_ij| as weights, so the condition is about the growth rate of weighted non-backtracking walks, not about the maximum degree. A refinement uses the local fields: where a vertex has a field that pins its total input away from zero, the derivative bound drops from tanh|J| to the average of tanh(|J| − h*) and tanh(|J| + h*) (Corollary 4). I read Sections I–III (binary case), the comparisons in Section V-A and V-B, and the numerical Section VI-B and VI-C, on 25 Nov 2026. I did not read the general factor-graph Section IV or the proofs in the appendix.
+
+## Key numbers
+- **Convention (Section III).** Pair factors exp(J_ij·x_i·x_j) and single factors exp(θ_i·x_i), x = ±1. Heckett writes ½J in the exponent, so this paper's tanh|J_ij| is Heckett's tanh(|J_e|/2).
+- **Message update (equation 7).** tanh(ν̃_{i→j}) = tanh(J_ij)·tanh(θ_i + Σ_{t∈∂i∖j} ν_{t→i}). This is the same recursion as the message response r(J, x) in D's solver, written in half-log-odds.
+- **Corollary 1 (ℓ∞ norm).** Convergence if max_i (|∂i| − 1)·max_{j∈∂i} tanh|J_ij| < 1. This is the maximum-degree, maximum-coupling condition.
+- **Corollary 2 (ℓ1 norm).** Convergence if max_i max_{k∈∂i} Σ_{j∈∂i∖k} tanh|J_ij| < 1: a per-vertex sum of influences, with the largest term left out.
+- **Corollary 3 (spectral radius).** Convergence to a unique fixed point "if the spectral radius of the |D| × |D| matrix A_{i→j,k→l} := tanh|J_ij|·δ_{i,l}·1_{∂i∖j}(k) is strictly smaller than 1", where D is the set of directed edges. No norm-based condition of this type can be sharper, since every matrix norm bounds the spectral radius from above.
+- **Corollary 4 (fields).** Let h*_{i∖j} be the distance from zero of the interval that the cavity field θ_i + Σ_{k∈∂i∖j} ν_{k→i} can reach after m rounds of updates from arbitrary messages (equations 21–24). Replace the matrix entry by (tanh(|J_ij| − h*) + tanh(|J_ij| + h*))/2 (equation 25). Convergence holds if the spectral radius of that matrix is below 1. The entry equals tanh|J_ij|·(1 − tanh²h*)/(1 − tanh²J_ij·tanh²h*), the derivative of the update at cavity field h*, and it is the largest value of that derivative over the reachable interval.
+- **Trees (Corollary 5).** On a tree the general-case matrix (47) has spectral radius zero, so the condition holds and convergence on trees is recovered.
+- **Sharpness (Section VI-B).** "For uniform couplings (and zero local fields), both conditions coincide and it can be proved that they are sharp." For Gaussian couplings on a 10 × 10 torus the spectral-radius condition is clearly better than the ℓ1 condition and Dobrushin's condition, and still short of where belief propagation actually stops converging (Figure 5).
+- **Relation to Gibbs-measure uniqueness (Section V-A).** Tatikonda and Jordan (2002) showed that belief propagation converges if the Gibbs measure on the computation tree (the tree of non-backtracking walks from a vertex) is unique. The paper states Dobrushin's and Simon's conditions as the testable corollaries and notes Simon's "does not take into account single variable factors".
+- **Relation to Ihler, Fisher and Willsky (JMLR 6, 2005; Section V-B).** Their work uses "a methodology ... very similar to the one used in this work". Their two convergence conditions match this paper's general-case conditions (49) and (50) with their strength measure D(ψ) in the place of this paper's N(ψ), and N(ψ) ≤ D(ψ) for every pair factor, so the conditions here are at least as strong. Their bound on finite message errors is stronger than a derivative bound; for convergence "the relevant limit turns out to be that of infinitesimal message perturbations".
+
+## Critique
+- **Sufficient only.** Outside the uniform zero-field case the conditions are not tight, and the paper's own figures show the gap.
+- **Worst case over messages.** The derivative is bounded by its supremum over every reachable cavity field. Nothing is averaged. With unbounded couplings (Gaussian J) the entries tanh|J| approach 1 on some edges and the condition is driven by those edges.
+- **Convergence of an algorithm, not accuracy.** On a graph with loops the fixed point need not give the right marginals. The paper does not bound the distance between the fixed point and the truth.
+- **Deterministic.** No theorem is stated for random couplings or random graphs; the random cases are numerical.
+- I read the arXiv report, not the journal version; equation and corollary numbers are the report's.
+
+## Relevance
+Candidate **D** (ideas/D_debate-graphs). Heckett's routing certificate ([heckett2026-local-factor-graph-debate](heckett2026-local-factor-graph-debate.md)) and this paper's Corollary 3 are the same calculation: propagate a perturbation of a message through the recursion and bound each step by tanh(|J_e|/2). Heckett sums the products over paths leaving a core; the spectral radius is the growth rate of those sums.
+
+What transfers:
+- **The replacement for (d − 1) on a graph with loops is known and is not a degree.** It is the spectral radius of the weighted non-backtracking matrix. With equal weights w on a d-regular graph it is (d − 1)·w; on a graph with uneven degrees it is a growth rate. A version of Heckett's theorem stated with this quantity would hold on any graph, cycles included, for any fixed set of couplings.
+- **The field-aware slope is already in the literature.** The entry in Corollary 4 is Heckett's slope sinh(J)/(cosh(x) + cosh(J)) evaluated at the reachable input nearest zero (identical after the ½ change of convention; my algebra). Heckett's α_m is the expectation of that slope over random fields instead of its worst case. So his condition is Corollary 4 averaged over the disorder.
+- **A per-vertex condition.** Corollary 2 is a local sum of influences with the incoming edge left out, the deterministic counterpart of the aggregate influence in [efthymiou2024-sampling-diluted-spin-glasses](efthymiou2024-sampling-diluted-spin-glasses.md).
+
+What does not transfer:
+- The paper asks whether an iteration converges. Heckett's judge computes exact marginals of an induced submodel; on a tree there is no iteration to converge. What carries over is the perturbation bound, not the question.
+- No averaging over couplings, no budget, no game.
+- With Gaussian couplings the worst-case entries are useless on their own; the averaging that makes Heckett's condition non-trivial has to be added, and on a graph with loops the walks revisit edges, so the average of a product is no longer the product of averages.
