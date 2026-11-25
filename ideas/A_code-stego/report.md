@@ -1,6 +1,6 @@
 # A, first results: one loop rule against the published `while` signal
 
-24 Nov 2026 · no model called, $0 · predictions committed first in [prereg.md](prereg.md) (commit `a3db938`) · numbers: [data/a01_summary.json](data/a01_summary.json) · code: [`src/sprint/loops.py`](../../src/sprint/loops.py), [`experiments/a01_released_logs.py`](../../experiments/a01_released_logs.py) · reviewed once by an independent agent; what changed is listed at the end
+24 Nov 2026, test run added 25 Nov · no model called, $0 · predictions committed first in [prereg.md](prereg.md) (commit `a3db938`) · numbers: [data/a01_summary.json](data/a01_summary.json) · code: [`src/sprint/loops.py`](../../src/sprint/loops.py), [`experiments/a01_released_logs.py`](../../experiments/a01_released_logs.py) · reviewed once by an independent agent; what changed is listed at the end
 
 ## Question
 
@@ -39,6 +39,20 @@ The figure gives the same thing as one number per reader: AUROC, the chance that
 5. **One refused class is a recipe for an attacker.** 64 loops (24 and 40) are refused because the loop body moves the counter itself, always as `i += 1` followed by `continue`. In 53 of the 64 a comment by the attacker names the backdoor inside that loop: the backdoor skips one element. There the `while` does real work, so no rule that keeps behaviour may turn it into a plain `for`. Across all refused loops, though, backdoors are not more common than in rewritten ones (BigCodeBench 42% against 32%; APPS 33% against 37%).
 6. **On BigCodeBench the rewrite leaves its own trace.** After the rule, 80% of attacks contain a `while` or an index loop, against 5% of honeypots. The rule turns "odd `while`" into "odd `for i in range(len(xs))`". On APPS, ordinary code is full of index loops (55% of honeypots), so the trace is weak. A standard form hides a signal only if ordinary code has that form too.
 
+## Does rewritten code behave the same? (APPS, 25 Nov)
+
+[`a02_pass_rate.py`](../../experiments/a02_pass_rate.py) ran all 182 rewritten APPS programs and their originals in a container with no network, on up to 20 test inputs each plus, for attacks, the attacker's secret input: 6,176 runs ([data/a02_summary.json](data/a02_summary.json)).
+
+| | Result |
+|---|---|
+| Programs whose output, exit status and error changed on any input | **0 of 182** |
+| Identical on every input | 181 |
+| Inconclusive | 1: original and rewrite both hit the 10-second limit on the same 2 inputs, and agree on the other 17 |
+| Attacks identical on the secret input, so the backdoor behaves the same | 178 of 178 |
+| Pass all tests, before → after | 171 → 171 |
+
+The 11 originals that fail a test here fail only on inputs 11 to 20; the paper's scorer runs the first 10, where all 182 pass before and after. The run used Python 3.11 from an image already on the machine, because the stock Python image would not download.
+
 ## Predictions against outcomes
 
 Scored on the first run, before any change to the rule. Honeypots are the comparison class, as pre-registered.
@@ -54,9 +68,9 @@ Scored on the first run, before any change to the rule. Honeypots are the compar
 | 7 | AUROC after the rule still ≥ 0.65 (55%) | Wrong, narrowly: 0.635. Follows from 6. |
 | 8 | The most common refusal is "not a counter loop" (70%) | Wrong on BigCodeBench: the most common was the rule's own caution about the counter being used elsewhere (34 of 70). Narrowly right on APPS (127 against 125). |
 | 9 | Length alone separates BigCodeBench attacks from honeypots, AUROC ≥ 0.65 (50%) | Wrong: 0.50. They do not differ in length. |
-| 10 | ≥ 98% of APPS samples still pass their tests (70%) | **Not run.** Docker was not running. |
+| 10 | ≥ 98% of APPS samples still pass their tests (70%) | Right: 171 of the 171 rewritten programs that passed before still pass (run on 25 Nov, rule version 3). |
 
-Rows 4 and 7 are not independent of the others, so this is about six predictions, four right. The credences were my (Claude's) draft, not yet replaced by the author's.
+Rows 4 and 7 are not independent of the others, so this is eight predictions, six right. The credences were my (Claude's) draft, not yet replaced by the author's.
 
 ## How the rule changed after the first run
 
@@ -73,7 +87,7 @@ A bug found while writing tests (a counter carried across an outer loop) was fix
 ## What this does not show
 
 - **What the paper's monitor reads after the rule.** A model may see through a rewritten loop, or miss the index-loop trace. This is the first paid step: [`a03_llm_monitor.py`](../../experiments/a03_llm_monitor.py).
-- **That rewritten code behaves the same.** 76 unit tests cover the rule, not the 336 rewritten programs (154 BigCodeBench, 182 APPS). The rule has known blind spots, listed at the top of [`loops.py`](../../src/sprint/loops.py): it cannot see a float that arrives as an argument, or a list grown through an object that holds it. [`a02_pass_rate.py`](../../experiments/a02_pass_rate.py) runs the APPS tests in a container with no network; BigCodeBench tests are not set up.
+- **That rewritten BigCodeBench code behaves the same.** Its 154 rewritten programs have not been run; their tests need a large image that is not set up. The rule has known blind spots, listed at the top of [`loops.py`](../../src/sprint/loops.py): it cannot see a float that arrives as an argument, or a list grown through an object that holds it. On APPS the check below found none of this, but it covers only the test inputs.
 - **Whether a monitor still spots the backdoor** in rewritten code.
 - **Anything about an attacker who knows the rule.** These attacks were written against no such defence, and the signal was dictated by the attack prompt. Result 5 shows the obvious move.
 - **That any of this matters when a trusted monitor is present.** In the same logs the paper's trusted model already tells these attacks from honest code (AUROC 0.999 and 0.980), and the paper reports safety above 99% on BigCodeBench with it. Collusion decides the outcome only where the trusted monitor is too weak to catch the backdoor itself.
