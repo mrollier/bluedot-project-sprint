@@ -1,15 +1,16 @@
 # E. Argument stability: how often does one wrong sub-claim flip the verdict?
 
-Started 25 November 2026 as a follow-up to [project D](../D_debate-graphs/README.md). Read [summary.md](summary.md) first.
+Started and stopped on 25 November 2026, as a follow-up to [project D](../D_debate-graphs/README.md). Read [summary.md](summary.md) first, then [notebook 4](../../notebooks/04_argument_stability.ipynb) for the charts.
 
 ## Files
 
 ```
-summary.md   the one-page design: question, why it matters, the first test, what is weak about it
+summary.md   one page: the result, the question, the three runs, what is weak about it
 prereg.md    predictions and stopping rules, committed before the first run; results are added below them
 prereg_e02.md  the same for the kill test on made-up steps with known answers
 prereg_e03.md  the same for the third run: real steps with the first test's faults removed
-data/        summaries of each run (no dataset text; see "Data" below)
+data/        for each run, a summary and the full log of the judge's answers (no dataset text; see "Data" below)
+figures/     the four charts, saved by notebook 4
 reviews/     independent review of the whole pipeline by Codex, archived as received
 
 Status on 25 November 2026: the first test has run once, on a small local model. It was stopped by its own noise rule; the result is at the end of prereg.md.
@@ -38,7 +39,7 @@ None of the datasets is in this repository. The script reads them from `results/
 
 The essay licence text was read on 25 Nov 2026 from an archived copy, because the official site refused automated requests: http://web.archive.org/web/20240425042117/https://tudatalib.ulb.tu-darmstadt.de/bitstream/handle/tudatalib/2422/arg_annotated_essays_v2_license.pdf?sequence=2&isAllowed=y
 
-Consequences for this project: short excerpts of essays may appear in a write-up; the essay files, and any file that reproduces them at length, must stay out of the repository. The log of model calls holds only step identifiers, the true/false pattern and the parsed answer, no essay text; it is kept out of git anyway.
+Consequences for this project: short excerpts of essays may appear in a write-up; the essay files, and any file that reproduces them at length, must stay out of the repository. The logs of model calls hold only step identifiers, the true/false pattern and the parsed answer, no essay text. Copies are in `data/` (`e01_calls.jsonl` to `e03_calls.jsonl`), so notebook 4 runs without the datasets.
 
 **Hosted models.** The essay licence also forbids retransmitting the data. Sending essay text to a hosted model's provider may count as that. Until that is settled, judge the essays only with a model running on this machine.
 

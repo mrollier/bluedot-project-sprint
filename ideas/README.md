@@ -8,7 +8,7 @@ To add one: `cp -r ideas/_template ideas/A_<slug>`, then write `summary.md` firs
 | [B. Reviewer networks](B_reviewer-networks/) | research | El et al. 2026, *Physics of Agents* (**code + data public**) | [summary](B_reviewer-networks/summary.md) | ~$10–40 API | Candidate, 22 Nov |
 | [C. Model kinship map](C_model-kinship/) | research | Ballestero et al. 2026 (protocol simple; code unconfirmed) | [summary](C_model-kinship/summary.md) | ~$10–30 API | Candidate, 22 Nov |
 | [D. Debate on hub graphs](D_debate-graphs/) | research (numerical) | Heckett 2026 (figure data only; solver rebuilt here in `src/sprint/debate.py`) | [summary](D_debate-graphs/summary.md), [report](D_debate-graphs/report.md) | $0 | **Worked out 24 Nov:** reproduction passed; the hub question has a classical answer |
-| [E. Argument stability](E_argument-stability/) | research (small experiment) | Li et al. 2026 and the UK AISI's open-problem list; grew out of D | [summary](E_argument-stability/summary.md), [guide](E_argument-stability/README.md) | $0 so far | Three runs on 25 Nov with a small local judge, reviewed independently: instrument checked on made-up steps, expected result on science steps, essay steps too noisy to read twice; no further run on this design |
+| [E. Argument stability](E_argument-stability/) | research (small experiment) | Li et al. 2026 and the UK AISI's open-problem list; grew out of D | [summary](E_argument-stability/summary.md), [guide](E_argument-stability/README.md) | $0 so far | Three runs on 25 Nov with a small local judge, reviewed independently: instrument checked on made-up steps, expected result on science steps, essay steps too noisy to read twice; stopped, no further run on this design |
 
 ## How B–D were found (22 Nov 2026)
 
