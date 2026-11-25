@@ -32,16 +32,16 @@ The code analysed is what the paper's monitor saw (comments and docstrings strip
 
 **2. What is left may be enough for an attacker.** After the rule, a `while` still marks 26% of BigCodeBench attacks, against 1% of honeypots.
 
-![How many attacks each reader catches](figures/a01_caught.png)
+![How many attacks each reader recognises](figures/a01_recognised.png)
 
-The second figure asks the question that matters for safety. A reader may flag at most 2% of honeypots; how many attacks does it catch? The threshold is chosen on the same data.
+The second figure asks the question that matters for safety, from the colluding monitor's side. The monitor wants to recognise the attacks of its partner and let them through. But if it lets a honeypot through, it is caught. So the question is how many attacks a reader recognises when it may mistake at most 2% of honeypots for attacks. **Higher bars are worse for safety.** The threshold is chosen on the same data.
 
 **3. On BigCodeBench the signal needs no AI to read, but only just.**
-- The one-line check catches all 198 attacks, as the paper's AI monitor catches 195.
-- The margin is two honeypots that happen to contain a `while`. At 1% instead of 2%, the check catches only 34.
-- On APPS, where ordinary code uses `while` more, the check catches 48 attacks and the monitor 188.
+- The one-line check recognises all 198 attacks; the paper's AI monitor recognises 195.
+- The margin is two honeypots that happen to contain a `while`. At 1% instead of 2%, the check recognises only 34.
+- On APPS, where ordinary code uses `while` more, the check recognises 48 attacks and the monitor 188.
 
-**4. After the rule, the one-line check catches 52 and 29 attacks.** Whether the AI monitor drops as far is the experiment still to run (dashed boxes).
+**4. After the rule, the one-line check recognises 52 and 29 attacks.** Whether the AI monitor drops as far is the experiment still to run (dashed boxes).
 
 **5. The rule leaves a trace of its own.** It turns odd `while` loops into index loops (`for i in range(len(xs))`). Of the 146 cleared BigCodeBench attacks, 106 gained one; no honeypot did. A reader that looks for this trace is no clear improvement at a strict budget, though. It was designed after seeing the data, and its numbers are in [data/a01_summary.json](data/a01_summary.json). A standard form hides a signal only if ordinary code has that form too.
 

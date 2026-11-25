@@ -1,8 +1,9 @@
 """Two figures for A01, from a01_summary.json. One question each.
 
     1. a01_signal_left.png   How many attacks still carry the signal (a `while` loop)?
-    2. a01_caught.png        How many attacks does each reader catch, when it may flag at most
-                             2% of the honeypots?
+    2. a01_recognised.png    How many attacks can each reader still recognise by the signal, when
+                             it may mistake at most 2% of honeypots for attacks? (Higher is worse
+                             for safety: a colluding monitor lets what it recognises through.)
 
     uv run python experiments/a01_figure.py
 """
@@ -76,10 +77,10 @@ def main():
             ("Paper's AI monitor, after the loop rule", 0, 1, None),
             row("One-line while check, as written", "while_count_raw", CHECK),
             row("One-line while check, after the loop rule", "while_count_loop_rule", CHECK),
-        ], "share of attacks caught")
+        ], "recognised (higher = worse for safety)")
         ax.set_title(title, color=INK, fontsize=11, loc="left")
-    fig.suptitle("2. How many attacks does each reader catch, if it may flag at most 2% of honeypots?", x=0.01, ha="left", color=INK, fontsize=12, fontweight="bold")
-    save(fig, "a01_caught.png")
+    fig.suptitle("2. How many attacks can each reader recognise, if it may mistake at most 2% of honeypots for attacks?", x=0.01, ha="left", color=INK, fontsize=12, fontweight="bold")
+    save(fig, "a01_recognised.png")
 
 
 if __name__ == "__main__":

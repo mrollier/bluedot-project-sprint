@@ -13,7 +13,8 @@ Everything else is background:
 
 | Folder or file | What it holds |
 |---|---|
-| [prereg.md](prereg.md) | Predictions, committed before the data was read |
+| [prereg.md](prereg.md) | Predictions for the first results, committed before the data was read |
+| [prereg_a03.md](prereg_a03.md) | Plan, measures, predictions and decision rules for the paid monitor rerun, committed before any paid call |
 | [data/](data/) | Every number in the report, as JSON |
 | [figures/](figures/) | The report's two figures, made by `experiments/a01_figure.py` |
 | [reviews/](reviews/) | The two independent reviews, and what they changed |
