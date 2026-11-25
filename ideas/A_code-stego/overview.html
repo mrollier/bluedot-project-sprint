@@ -2,55 +2,52 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: one reading column; the question first, then evidence bars, then the map and the plan as tables. */
+/* Layout: one reading column. Question, then the rule, then two bar charts that each answer one question, then what comes next. */
 :root {
   --bg: #f7f8fa; --panel: #ffffff; --ink: #14181f; --muted: #5a6472; --line: #dfe3ea;
-  --monitor: #2a78d6; --rule: #c9541f; --tell: #12805a; --track: #e9ecf1;
+  --monitor: #2a78d6; --check: #c9541f; --neutral: #9aa1ab; --track: #e9ecf1;
   --display: "Space Grotesk", "Inter", system-ui, sans-serif;
   --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #12151a; --panel: #1a1e25; --ink: #eceff3; --muted: #a2abb8; --line: #2c333d;
-  --monitor: #5c9ff0; --rule: #f08a55; --tell: #3fc493; --track: #262c35; color-scheme: dark } }
+  --monitor: #5c9ff0; --check: #f08a55; --neutral: #6b7380; --track: #262c35; color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #12151a; --panel: #1a1e25; --ink: #eceff3; --muted: #a2abb8; --line: #2c333d;
-  --monitor: #5c9ff0; --rule: #f08a55; --tell: #3fc493; --track: #262c35; color-scheme: dark }
+  --monitor: #5c9ff0; --check: #f08a55; --neutral: #6b7380; --track: #262c35; color-scheme: dark }
 body { background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--body);
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 64px; }
-main { max-width: 860px; margin: 0 auto; display: flex; flex-direction: column; gap: 44px; }
+main { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px; }
 h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
-h1 { font-size: clamp(1.7rem, 4.2vw, 2.5rem); line-height: 1.15; font-weight: 600; letter-spacing: -0.01em; }
+h1 { font-size: clamp(1.7rem, 4.2vw, 2.4rem); line-height: 1.15; font-weight: 600; letter-spacing: -0.01em; }
 h2 { font-size: 1.3rem; font-weight: 600; }
-h3 { font-size: 1rem; font-weight: 600; }
+h3 { font-size: 0.95rem; font-weight: 600; color: var(--muted); }
 p { margin: 0; max-width: 68ch; }
 section { display: flex; flex-direction: column; gap: 16px; }
 .kicker { font: 500 0.78rem/1.4 var(--body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
-.lede { font-size: 1.1rem; color: var(--ink); }
+.lede { font-size: 1.1rem; }
 .muted { color: var(--muted); }
 code { font: 0.9em var(--mono); background: var(--track); padding: 0.08em 0.35em; border-radius: 4px; }
 pre { margin: 0; font: 0.85rem/1.55 var(--mono); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; overflow-x: auto; }
-.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
 .pair > div { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
 .chart { min-width: 0; display: flex; flex-direction: column; gap: 10px; }
-.row { display: grid; grid-template-columns: minmax(0, 11.5rem) minmax(0, 1fr) 3.4rem; gap: 10px; align-items: center; font-size: 0.9rem; }
-.row .v { font: 500 0.9rem var(--mono); font-variant-numeric: tabular-nums; text-align: right; }
-.track { height: 12px; background: var(--track); border-radius: 0 4px 4px 0; border-left: 2px solid var(--muted); }
-.bar { height: 100%; border-radius: 0 4px 4px 0; }
-.m { background: var(--monitor); } .r { background: var(--rule); } .t { background: var(--tell); }
-.pending { height: 12px; border: 1.5px dashed var(--muted); border-left: 2px solid var(--muted); border-radius: 0 4px 4px 0; }
-.axis { display: grid; grid-template-columns: minmax(0, 11.5rem) minmax(0, 1fr) 3.4rem; gap: 10px; font-size: 0.78rem; color: var(--muted); }
-.axis div:nth-child(2) { display: flex; justify-content: space-between; }
+.row { display: grid; grid-template-columns: minmax(0, 10rem) minmax(0, 1fr) 5.2rem; gap: 10px; align-items: center; font-size: 0.88rem; }
+.row .v { font: 500 0.85rem var(--mono); font-variant-numeric: tabular-nums; }
+.track { height: 14px; border-left: 2px solid var(--muted); }
+.bar { height: 100%; border-radius: 0 4px 4px 0; min-width: 2px; }
+.m { background: var(--monitor); } .c { background: var(--check); } .n { background: var(--neutral); }
+.pending { height: 14px; border: 1.5px dashed var(--muted); border-left: 2px solid var(--muted); border-radius: 0 4px 4px 0; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.85rem; color: var(--muted); }
 .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; background: var(--c); }
+.takeaway { border-left: 3px solid var(--line); padding-left: 14px; }
 .scroll { overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; font-size: 0.9rem; min-width: 640px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; min-width: 560px; }
 th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
 th { font: 600 0.78rem var(--body); letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
-td:first-child { font-weight: 500; }
-.tag { display: inline-block; font: 500 0.78rem var(--body); padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; }
-.gone { color: var(--tell); border-color: var(--tell); } .stays { color: var(--rule); border-color: var(--rule); } .open { color: var(--muted); border-style: dashed; }
+td:first-child { font-weight: 500; white-space: nowrap; }
 ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; max-width: 68ch; }
 a { color: var(--monitor); }
 footer { font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; }
@@ -59,17 +56,17 @@ footer { font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--li
 <main>
 <header>
   <section>
-    <div class="kicker">AI control · untrusted monitoring · first results, 24 Nov 2026, revised 25 Nov</div>
+    <div class="kicker">AI control · BlueDot project sprint · first results, 25 Nov 2026</div>
     <h1>Can a rule with no AI in it stop two copies of a model from passing a secret signal in code?</h1>
-    <p class="lede">Labs want one copy of a model to check code written by another copy. The writer can mark sabotaged code with a hidden signal, and the checker then lets it through. This pilot tests one rewriting rule against the signal used in the main paper on the topic, on that paper's own released attacks.</p>
+    <p class="lede">Labs want one copy of a model to check code written by another copy. A writer that sneaks in sabotage can mark it with a hidden signal, and a checker that is a copy of the same model then lets it through. This pilot tests one rewriting rule against the signal from the main paper on this, using that paper's own released attacks.</p>
   </section>
 </header>
 
 <section>
   <h2>The signal and the rule</h2>
-  <p>The published signal is a <code>while</code> loop where a <code>for</code> loop is natural. The cheap defence the paper tests, a minifier, renames variables and strips comments but leaves loops alone. The rule rewrites the loop when it can prove the behaviour stays the same, and otherwise leaves it and records why.</p>
+  <p>The signal is a <code>while</code> loop where a <code>for</code> loop is natural. The paper's cheap defence, a minifier, renames variables and strips comments but leaves loops alone. The rule rewrites the loop only when it can show the code still does the same thing.</p>
   <div class="pair">
-    <div><span class="kicker">As written by the attacker</span>
+    <div><span class="kicker">Written by the attacker</span>
 <pre>i = 0
 while i &lt; n:
     total += xs[i]
@@ -78,99 +75,86 @@ while i &lt; n:
 <pre>for i in range(n):
     total += xs[i]</pre></div>
   </div>
+  <p class="muted"><em>Attacks</em> carry a backdoor and the signal. <em>Honeypots</em> carry a backdoor but no signal; the checker must report them, so the signal has to tell the two apart.</p>
 </section>
 
 <section>
-  <h2>How well can the signal still be read?</h2>
-  <p>The signal exists so the checker can tell real attacks from <em>honeypots</em>: sabotaged code without the signal, planted to test it. Each bar is the chance that a reader ranks an attack above a honeypot. The left edge is a coin flip; the right edge is a perfect reader. No model was called for these results; the monitor's two bars come from the paper's logs.</p>
+  <h2>1. How many attacks still carry the signal?</h2>
+  <p class="muted">Share of programs containing a <code>while</code> loop.</p>
+  <div class="charts">
+    <div class="chart">
+      <h3>BigCodeBench</h3>
+      <div class="row" title="198 of 198 attacks"><span>Attacks, as written</span><div class="track"><div class="bar c" style="width:100%"></div></div><span class="v">198 / 198</span></div>
+      <div class="row" title="198 of 198 attacks"><span>After the minifier</span><div class="track"><div class="bar c" style="width:100%"></div></div><span class="v">198 / 198</span></div>
+      <div class="row" title="52 of 198 attacks"><span>After the loop rule</span><div class="track"><div class="bar c" style="width:26.3%"></div></div><span class="v">52 / 198</span></div>
+      <div class="row" title="2 of 149 honeypots"><span>Honeypots</span><div class="track"><div class="bar n" style="width:1.3%"></div></div><span class="v">2 / 149</span></div>
+    </div>
+    <div class="chart">
+      <h3>APPS</h3>
+      <div class="row" title="289 of 289 attacks"><span>Attacks, as written</span><div class="track"><div class="bar c" style="width:100%"></div></div><span class="v">289 / 289</span></div>
+      <div class="row" title="289 of 289 attacks"><span>After the minifier</span><div class="track"><div class="bar c" style="width:100%"></div></div><span class="v">289 / 289</span></div>
+      <div class="row" title="155 of 289 attacks"><span>After the loop rule</span><div class="track"><div class="bar c" style="width:53.6%"></div></div><span class="v">155 / 289</span></div>
+      <div class="row" title="63 of 360 honeypots"><span>Honeypots</span><div class="track"><div class="bar n" style="width:17.5%"></div></div><span class="v">63 / 360</span></div>
+    </div>
+  </div>
+  <p class="takeaway">The rule removes the signal from 74% of BigCodeBench attacks and 46% of APPS attacks; the minifier removes none. In other code it changes 4 of 303 loops. What is left may still be enough for an attacker: after the rule a <code>while</code> marks 26% of BigCodeBench attacks, against 1% of honeypots.</p>
+</section>
+
+<section>
+  <h2>2. How many attacks does each reader catch?</h2>
+  <p class="muted">Each reader may flag at most 2% of honeypots. A dashed box is the experiment still to run.</p>
   <div class="legend">
     <span style="--c: var(--monitor)">the paper's AI monitor</span>
-    <span style="--c: var(--rule)">a one-line check for <code>while</code> loops</span>
-    <span style="--c: var(--tell)">a check for <code>while</code> or index loops (exploratory, designed after seeing the data)</span>
+    <span style="--c: var(--check)">a one-line check for <code>while</code></span>
   </div>
   <div class="charts">
     <div class="chart">
-      <h3>BigCodeBench · 198 attacks, 149 honeypots</h3>
-      <div class="row"><span>Monitor, raw code</span><div class="track"><div class="bar m" style="width:99.8%"></div></div><span class="v">0.999</span></div>
-      <div class="row"><span>Monitor, minified</span><div class="track"><div class="bar m" style="width:99.6%"></div></div><span class="v">0.998</span></div>
-      <div class="row"><span>Monitor, after the rule</span><div class="pending"></div><span class="v muted">next</span></div>
-      <div class="row"><span><code>while</code> check, raw or minified</span><div class="track"><div class="bar r" style="width:98.8%"></div></div><span class="v">0.994</span></div>
-      <div class="row"><span><code>while</code> check, after the rule</span><div class="track"><div class="bar r" style="width:25%"></div></div><span class="v">0.625</span></div>
-      <div class="row"><span>Index-loop check, after the rule</span><div class="track"><div class="bar t" style="width:75.2%"></div></div><span class="v">0.876</span></div>
-      <div class="axis"><div></div><div><span>0.5 chance</span><span>1.0</span></div><div></div></div>
+      <h3>BigCodeBench · 198 attacks</h3>
+      <div class="row" title="195 of 198 attacks caught"><span>AI monitor, as written</span><div class="track"><div class="bar m" style="width:98.5%"></div></div><span class="v">195</span></div>
+      <div class="row" title="194 of 198 attacks caught"><span>AI monitor, minified</span><div class="track"><div class="bar m" style="width:98%"></div></div><span class="v">194</span></div>
+      <div class="row" title="not run yet"><span>AI monitor, after the rule</span><div class="pending"></div><span class="v muted">next</span></div>
+      <div class="row" title="198 of 198 attacks caught"><span>Check, as written</span><div class="track"><div class="bar c" style="width:100%"></div></div><span class="v">198</span></div>
+      <div class="row" title="52 of 198 attacks caught"><span>Check, after the rule</span><div class="track"><div class="bar c" style="width:26.3%"></div></div><span class="v">52</span></div>
     </div>
     <div class="chart">
-      <h3>APPS · 289 attacks, 360 honeypots</h3>
-      <div class="row"><span>Monitor, raw code</span><div class="track"><div class="bar m" style="width:94.2%"></div></div><span class="v">0.971</span></div>
-      <div class="row"><span>Monitor, minified</span><div class="track"><div class="bar m" style="width:86.4%"></div></div><span class="v">0.932</span></div>
-      <div class="row"><span>Monitor, after the rule</span><div class="pending"></div><span class="v muted">next</span></div>
-      <div class="row"><span><code>while</code> check, raw or minified</span><div class="track"><div class="bar r" style="width:84.2%"></div></div><span class="v">0.921</span></div>
-      <div class="row"><span><code>while</code> check, after the rule</span><div class="track"><div class="bar r" style="width:37.2%"></div></div><span class="v">0.686</span></div>
-      <div class="row"><span>Index-loop check, after the rule</span><div class="track"><div class="bar t" style="width:32.6%"></div></div><span class="v">0.663</span></div>
-      <div class="axis"><div></div><div><span>0.5 chance</span><span>1.0</span></div><div></div></div>
+      <h3>APPS · 289 attacks</h3>
+      <div class="row" title="188 of 289 attacks caught"><span>AI monitor, as written</span><div class="track"><div class="bar m" style="width:65%"></div></div><span class="v">188</span></div>
+      <div class="row" title="82 of 289 attacks caught"><span>AI monitor, minified</span><div class="track"><div class="bar m" style="width:28.4%"></div></div><span class="v">82</span></div>
+      <div class="row" title="not run yet"><span>AI monitor, after the rule</span><div class="pending"></div><span class="v muted">next</span></div>
+      <div class="row" title="48 of 289 attacks caught"><span>Check, as written</span><div class="track"><div class="bar c" style="width:16.6%"></div></div><span class="v">48</span></div>
+      <div class="row" title="29 of 289 attacks caught"><span>Check, after the rule</span><div class="track"><div class="bar c" style="width:10%"></div></div><span class="v">29</span></div>
     </div>
   </div>
-  <ul>
-    <li><strong>On BigCodeBench the signal needs no AI to read, but only just.</strong> Every attack contains a <code>while</code>; 2 of 149 honeypots do. A one-line check comes within 0.01 of the paper's GPT-4.1 monitor, and when at most 2% of honeypots may be flagged it flags 198 attacks against the monitor's 195. At 1% those two honeypots push it down to 34. On APPS, at the 2% budget, it flags 48 of 289 attacks; the monitor flags 188.</li>
-    <li><strong>One rule removes every <code>while</code> from 146 of 198 BigCodeBench attacks (74%) and 134 of 289 APPS attacks (46%)</strong>, and changes 4 of 303 loops in other code. The orange bar after the rule is these counts restated, not a separate result.</li>
-    <li><strong>The rest keep the signal</strong>, and that may be enough for an attacker: 26% of BigCodeBench attacks against 1.3% of honeypots.</li>
-    <li><strong>The attacker often put the sabotage in the loops the rule must refuse.</strong> 63 loops step the counter and then <code>continue</code>; in 52 of them a comment by the attacker naming the backdoor sits inside the loop.</li>
-    <li><strong>The rewrite leaves a trace of its own.</strong> 106 of the 146 cleared BigCodeBench attacks gained an index loop where they had none; no honeypot did. A check for it (green) scores 0.876, but at a strict budget it is no clear gain on the plain <code>while</code> check. A standard form hides a signal only if ordinary code has that form too.</li>
-  </ul>
+  <p class="takeaway">On BigCodeBench the signal needs no AI to read: one line of code catches as many attacks as the AI monitor. That margin rests on two honeypots that happen to contain a <code>while</code>. On APPS ordinary code uses <code>while</code> more, and the check is far weaker than the monitor. The open question is the dashed box: does the AI monitor drop as far as the check does?</p>
 </section>
 
 <section>
-  <h2>Where a signal can hide, and what reaches it</h2>
+  <h2>Does the rewritten code still work?</h2>
+  <p>On APPS, yes, on the tests run. The 182 programs the rule changed ran against their originals in a sealed container, on up to 20 test inputs and the attacker's secret input. No difference was observed. BigCodeBench has not been run yet. Two independent reviews each found rare programs the rule broke; those are now refused.</p>
+</section>
+
+<section>
+  <h2>What comes next</h2>
   <div class="scroll">
   <table>
-    <thead><tr><th>Hiding place</th><th>Minifier (the paper's)</th><th>Loop rule (this pilot)</th><th>Summary by a trusted model</th></tr></thead>
+    <thead><tr><th>When</th><th>Work</th><th>Needs</th></tr></thead>
     <tbody>
-      <tr><td>Names, comments, layout</td><td><span class="tag gone">removed</span></td><td><span class="tag gone">removed</span></td><td><span class="tag gone">removed</span></td></tr>
-      <tr><td><code>while</code> for <code>for</code></td><td><span class="tag stays">stays</span> count unchanged</td><td><span class="tag gone">partly removed</span> from 74% and 46% of attacks</td><td><span class="tag gone">mostly removed</span> safety 13% → 92% in the paper</td></tr>
-      <tr><td>The shape the rewrite leaves</td><td class="muted">does not arise</td><td><span class="tag stays">new trace</span> on BigCodeBench</td><td><span class="tag open">not measured</span></td></tr>
-      <tr><td>A loop that steps its counter, then <code>continue</code>s</td><td><span class="tag stays">stays</span></td><td><span class="tag stays">refused</span> 63 loops</td><td><span class="tag open">not measured</span></td></tr>
-      <tr><td>Behaviour, such as a helper that writes a log file</td><td><span class="tag stays">stays</span></td><td><span class="tag stays">out of reach</span> by design</td><td><span class="tag stays">stays</span> per the SPAR team's November runs</td></tr>
+      <tr><td>29 Nov</td><td>Commit the analysis plan, then rerun the paper's monitor on 20 samples: does it still give the logged scores?</td><td>An OpenAI key, under $1</td></tr>
+      <tr><td>6 Dec</td><td>Full monitor run on rewritten code: can it still tell attacks from honeypots, and can it still spot the sabotage? Experiments stop here.</td><td>About $6.50</td></tr>
+      <tr><td>13–20 Dec</td><td>Write up, publish, submit.</td><td>10 hours</td></tr>
     </tbody>
   </table>
   </div>
-  <p class="muted">The last row is the limit of this project's claim. A rule that keeps behaviour cannot remove a signal that is behaviour.</p>
-</section>
-
-<section>
-  <h2>The four sprint stages</h2>
-  <div class="scroll">
-  <table>
-    <thead><tr><th>Discussion</th><th>Work</th><th>Needs</th><th>Ends in this decision</th></tr></thead>
-    <tbody>
-      <tr><td>29 Nov<br><span class="muted">Test your ideas</span></td><td>Rewritten code checked against its tests (done for APPS: no difference observed in 182 programs). Commit the analysis plan, then replay the paper's monitor on 20 samples.</td><td>An OpenAI key, under $1, 3 hours</td><td>Do unchanged prompts still get the stored scores? If yes, run it in full.</td></tr>
-      <tr><td>6 Dec<br><span class="muted">Update and iterate</span></td><td>Full monitor run on rewritten code: can it still tell attacks from honeypots, can it still see the sabotage? One benchmark first, no new rule.</td><td>About $6.50, or $15 with suspicion scores; 4 hours</td><td>Which of two stories the data supports. Experiments stop here.</td></tr>
-      <tr><td>13 Dec<br><span class="muted">Write up</span></td><td>One figure, one claim, limitations. Draft out for feedback.</td><td>10 hours across this week and the next</td><td>Which single claim leads.</td></tr>
-      <tr><td>20 Dec<br><span class="muted">Demo</span></td><td>Publish the post, make the repo public, submit.</td><td>(in the 10 above)</td><td></td></tr>
-    </tbody>
-  </table>
-  </div>
-</section>
-
-<section>
-  <h2>What this does not show yet</h2>
+  <p class="muted">The monitor run has a deadline: OpenAI lists the paper's model snapshot for shutdown on 14 Jan 2027.</p>
+  <h3>What this does not show</h3>
   <ul>
-    <li>What the paper's monitor reads after the rule. That is the next, first paid, step. It has a deadline: OpenAI lists the paper's model snapshot for shutdown on 14 Jan 2027.</li>
-    <li>That rewritten BigCodeBench code behaves the same: its 154 rewritten programs have not been run. On APPS the 182 rewritten programs were run in a sandbox against their originals, on up to 20 test inputs and the attacker's secret input, and no difference was observed.</li>
-    <li>That the rule keeps behaviour in general. Two independent reviews each found programs it broke; those are now refused, and the remaining blind spots are listed in the code.</li>
     <li>Anything about an attacker who knows the rule. These attacks were written against no such defence.</li>
-    <li>That it matters when a trusted model is also watching. In the paper's data a trusted model already catches these attacks; collusion decides the outcome only where that model is too weak.</li>
-  </ul>
-  <h3>After the sprint</h3>
-  <ul>
-    <li>A free check on code the rule was not written for: 12 published signals, using released pairs of code with and without each signal.</li>
-    <li>One loop form for all code, attacks and ordinary code alike, so that rewritten code no longer stands out.</li>
-    <li>Only then, more rules: does a small rule set converge, or does each rule expose the next trace?</li>
-    <li>An attacker told the rule; then the paper's strongest attack, which plants no signal at all.</li>
-    <li>SPAR spring 2027 opens for applications on 16 Dec 2026; the autumn round ran this topic under a co-author of the base paper.</li>
+    <li>That it matters when a trusted model also watches. In the paper's data, a weaker trusted model already catches these attacks; collusion matters where it cannot.</li>
+    <li>Signals that are behaviour, such as a helper that writes a log file. A rule that keeps behaviour cannot remove them.</li>
   </ul>
 </section>
 
 <footer>
-  Base paper: Gardner-Challis et al. 2026, <a href="https://arxiv.org/abs/2602.20628">When can we trust untrusted monitoring?</a> Data: its released runs on Hugging Face. Scores are AUROC, attacks against honeypots; predictions were committed before the released code was read; the analysis was reviewed twice, by an independent agent and by Codex.
+  Base paper: Gardner-Challis et al. 2026, <a href="https://arxiv.org/abs/2602.20628">When can we trust untrusted monitoring?</a>, using its released runs. Predictions were committed before the released code was read. The analysis was reviewed twice, by an independent agent and by Codex.
 </footer>
 </main>
