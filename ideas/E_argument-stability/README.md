@@ -7,14 +7,24 @@ Started 25 November 2026 as a follow-up to [project D](../D_debate-graphs/README
 ```
 summary.md   the one-page design: question, why it matters, the first test, what is weak about it
 prereg.md    predictions and stopping rules, committed before the first run; results are added below them
+prereg_e02.md  the same for the kill test on made-up steps with known answers
+prereg_e03.md  the same for the third run: real steps with the first test's faults removed
 data/        summaries of each run (no dataset text; see "Data" below)
 reviews/     independent review of the whole pipeline by Codex, archived as received
 
 Status on 25 November 2026: the first test has run once, on a small local model. It was stopped by its own noise rule; the result is at the end of prereg.md.
 An independent review the same day reproduced the numbers and found the measure and the control weaker than claimed; the corrections are in prereg.md and summary.md.
+Two more runs followed that day. The kill test passed: the judge follows made-up steps with known answers (96% right). The third run gave a readable result for science steps (every statement needed) and, again, essay answers too noisy to read. No further run is planned on this design.
 ```
 
-Code: [`experiments/e01_step_tables.py`](../../experiments/e01_step_tables.py) (the experiment) and [`tests/test_e01.py`](../../tests/test_e01.py) (the fragility measure on rules with known answers).
+Code:
+
+| File | What it does |
+|---|---|
+| [`experiments/e01_step_tables.py`](../../experiments/e01_step_tables.py) | First test; also holds the data readers, the question, the model call and the ask-and-log loop that the others reuse |
+| [`experiments/e02_known_tables.py`](../../experiments/e02_known_tables.py) | Kill test on 40 made-up steps; also holds fractional block sensitivity (exact for up to three statements) |
+| [`experiments/e03_real_steps.py`](../../experiments/e03_real_steps.py) | Third run: balanced sample, both statement orders, accepted and rejected steps apart |
+| [`tests/test_e01.py`](../../tests/test_e01.py), [`tests/test_e02.py`](../../tests/test_e02.py) | The measures and the scoring, on rules whose answer is known |
 
 ## Data: where it comes from and what may be done with it
 
@@ -37,13 +47,17 @@ Consequences for this project: short excerpts of essays may appear in a write-up
 ```sh
 uv run pytest -q tests/test_e01.py
 uv run python experiments/e01_step_tables.py --judge and     # stand-in rule, no model; checks the pipeline
+uv run python experiments/e02_known_tables.py --judge key    # perfect judge, no model
+uv run python experiments/e03_real_steps.py --judge and      # stand-in rule, no model
 ```
 
 With a model. Any OpenAI-compatible chat endpoint works; the defaults point at LM Studio on this machine.
 
 ```sh
 lms server start && lms load qwen/qwen3.5-9b --yes
-JUDGE_PREFILL='<think>\n\n</think>\n\n' uv run python experiments/e01_step_tables.py
+JUDGE_PREFILL='<think>\n\n</think>\n\n' uv run python experiments/e01_step_tables.py   # 672 calls, 6.5 minutes
+JUDGE_PREFILL='<think>\n\n</think>\n\n' uv run python experiments/e02_known_tables.py  # 768 calls, 7 minutes
+JUDGE_PREFILL='<think>\n\n</think>\n\n' uv run python experiments/e03_real_steps.py   # 1,440 calls, 14 minutes
 lms unload --all && lms server stop
 ```
 

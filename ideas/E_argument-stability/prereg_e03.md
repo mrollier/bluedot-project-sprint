@@ -59,3 +59,36 @@ I expect the essays to fail the noise bar again (about 70%). The kill test showe
 - **That the science steps are a clean "all needed" control.** Some are not minimal; the review found examples.
 
 ---
+
+## Result (25 November 2026, added after the run)
+
+Everything above the line was committed before the run (commit `6daa9d5`). The run took 14.4 minutes for 1,440 calls, inside the estimate. Every answer was a Yes or a No. Summary file: [data/e03_summary_model_58aedb44.json](data/e03_summary_model_58aedb44.json).
+
+| Quantity | Science, predicted | Science, measured | Essays, predicted | Essays, measured |
+|---|---|---|---|---|
+| Clear cells (bar: 0.80) | 0.85 to 0.95 | 0.91 | 0.55 to 0.75 | **0.68, below the bar** |
+| Cells where the two orders agree | 0.90 or more | 0.92 | 0.70 to 0.85 | 0.78 |
+| Steps accepted, of 20 | 15 to 18 | 18 | 8 to 13 | 10 |
+| Block sensitivity, accepted two-statement steps | 1.7 to 2.0 | 2.0 (9 steps) | 1.0 to 1.7 | 1.6 (5 steps), not to be read |
+| Block sensitivity, accepted three-statement steps | 2.0 to 3.0 | 3.0 (9 steps) | 1.0 to 2.0 | 2.4 (5 steps), not to be read |
+
+Nine of ten predictions held. The miss is an essay number that the rules say not to read.
+
+**By the rules:**
+
+- **Science steps: readable.** Rule 1 and rule 2 pass.
+- **Essay steps: not to be read.** Rule 1 fails again: only 68% of cells are clear. Rule 3 (contrast) therefore does not apply, and no contrast is claimed.
+- **Rule 4: no further run on this design.**
+
+**What the science steps show.** All 18 accepted steps came out with the highest possible block sensitivity: 2 for two statements, 3 for three. To this judge, every statement of every accepted science step is needed, and each can break the step on its own. With all statements true the judge said Yes 92% of the time; with one false, 12%; with two false, 1%.
+
+One check on that, not planned beforehand: five of the 45 single-false cells in these steps were even splits (three Yes, three No), which the rules count as a changed verdict. Counted the other way, the means become 1.9 and 2.7 instead of 2.0 and 3.0. The conclusion does not move.
+
+**Where the essay noise sits (not planned beforehand).** With all supports marked true, the judge said Yes 55% of the time, and only 55% of those cells were clear. That is the same 55% as in the first test, on fresh steps, with objections removed and both orders asked. With one support false: Yes 31%, clear 52%. With two false: Yes 8%, clear 85%. So the judge is undecided at the starting point itself: it cannot settle whether a student's reasons "establish" an opinion. It is not undecided about logic; the kill test and the science steps show that.
+
+**What this settles, and what it does not.**
+
+- The first test left two readings open: the judge is too weak, or the question does not fit essay claims. The kill test and this run favour the second. The same judge is repeatable and correct on made-up steps, repeatable on science steps, and undecided on essay steps twice.
+- It does not show that essay arguments are fragile or stable. No number for them exists after three runs.
+- It does not show that a stronger judge would also be undecided. That needs a stronger judge, and the essay licence stands in the way of sending the text to a hosted one.
+- The science result is the expected one. Explanations built as "A and B, therefore C" are judged as "A and B, therefore C". Its use is as a check that the measure works on real text, and as one data point in the theory's own unit: on such steps nothing is gained from stability.
