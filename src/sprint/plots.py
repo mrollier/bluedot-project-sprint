@@ -1,6 +1,7 @@
-"""Shared chart style and a small tree drawing helper for the project D notebooks."""
+"""Shared chart style and a small tree drawing helper for the notebooks."""
 
 import matplotlib.pyplot as plt
+from matplotlib.ticker import FuncFormatter, NullFormatter
 import numpy as np
 
 # categorical colours in fixed order, plus neutral inks
@@ -15,10 +16,25 @@ def style():
         "axes.edgecolor": GRID, "axes.labelcolor": MUTED, "text.color": INK,
         "xtick.color": MUTED, "ytick.color": MUTED, "axes.grid": True, "grid.color": GRID,
         "grid.linewidth": 0.6, "axes.spines.top": False, "axes.spines.right": False,
-        "lines.linewidth": 2, "font.size": 10, "axes.titlesize": 11, "axes.titleweight": "bold",
-        "axes.titlelocation": "left", "legend.frameon": False, "figure.dpi": 110,
+        "lines.linewidth": 2, "font.size": 10.5, "axes.titlesize": 10.5, "axes.titleweight": "normal",
+        "axes.titlecolor": MUTED, "axes.titlelocation": "left", "legend.frameon": False, "figure.dpi": 110,
+        "figure.constrained_layout.use": True,
         "axes.prop_cycle": plt.cycler(color=[BLUE, ORANGE, AQUA, YELLOW, MAGENTA, GREEN, VIOLET, RED]),
     })
+
+
+def headline(text, fig=None):
+    """The finding, in bold above the figure. Panel titles and axis labels say what is plotted."""
+    (fig or plt.gcf()).suptitle(text, x=0.01, ha="left", fontsize=12.5, fontweight="bold", color=INK)
+
+
+def plain_log(ax, x=False, y=False):
+    """Log axes with ordinary numbers on the ticks (0.1, 1, 10) instead of powers of ten."""
+    for on, scale, axis in ((x, ax.set_xscale, ax.xaxis), (y, ax.set_yscale, ax.yaxis)):
+        if on:
+            scale("log")
+            axis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+            axis.set_minor_formatter(NullFormatter())
 
 
 def layout(parent):
