@@ -15,6 +15,7 @@ A reproduction and stress test of Alexander Heckett's "Local Factor Graph Debate
 | Slides | [deck/](deck/project/), one HTML file per slide; private link in the repository README |
 | What was promised before running, and where the work departed from it | [prereg.md](prereg.md), including its amendments section |
 | What independent reviewers found | [reviews/](reviews/) |
+| Where this could go next, and what was wrong with the question | [extensions.md](extensions.md) |
 
 ## What is in this folder
 
