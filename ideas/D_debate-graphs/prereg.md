@@ -71,3 +71,19 @@ The planning prototype came out about 1.4 standard errors below his h = 1 value.
 - Depth 8 is finite. I report how much of each optimal core sits at the deepest level; if it is more than a few percent, the large-h points are flagged.
 - Game values beyond one round on large trees are not computed. Heckett's published values there are numerical enclosures from an unspecified strategy family, which I do not try to reproduce.
 - Published data already show debate error 2.6× to 23× below O_h. So O_h moving does not by itself show that debate outcomes move. That is why the exact small games are in the kill test.
+
+## Amendments (24 Nov 2026, after the commit of this file)
+
+This section was written after the Stage 2 results existed. It records the departures; it cannot prove when they were decided, because the Stage 2 script was not committed before it ran.
+
+Stage 2, decided before its results existed (all three are in `experiments/03_families.py` as it was run):
+
+- 256 boards per family (32 trees × 8 tables) instead of 512, to fit the run into one evening.
+- Depth set per family instead of 8 throughout: 5 for regular-8, 8 for regular-4, binomial and spike-0.2, 12 for spike-0.02, so that each tree has roughly 10 to 30 thousand vertices.
+- Depth check done by recomputing O_h with the deepest level removed, instead of reporting the share of each optimal core at the deepest level.
+
+After seeing the Stage 2 results:
+
+- `experiments/04_near_claim.py` (P2 evaluated on every Stage 2 tree; spike-0.2 trees grouped by the number of hubs among the claim's neighbours) is exploratory and was not planned.
+- The Stage 2 rule "slopes miss P1 by more than 0.05" was badly posed. P1 is the exponent of an upper bound, so it is a floor on the decay rate, not a forecast. The rule fires on the regular tree itself. It is reported as fired and discounted for that reason.
+- The Stage 1 rules that fired literally (ratio above P2, ratio still rising between h = 30 and 64, game not moving at r = 1, h = 1) are discussed in notebook 2 and in the report's section 6.
