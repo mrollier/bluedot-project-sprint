@@ -14,7 +14,7 @@ RUNGS = ["raw", "minified\n(paper's defence)", "loop rule\n(this work)"]
 SERIES = [  # label, colour, keys per rung (None = not measured)
     ("paper's model monitor", "#2a78d6", ["llm_monitor_raw", "llm_monitor_minified", None]),
     ("rule: counts while", "#eb6834", ["while_count_raw", "while_count_minified", "while_count_loop_rule"]),
-    ("rule: counts while + index loops", "#1baf7a", ["while_or_index_loop_raw", None, "while_or_index_loop_loop_rule"]),
+    ("rule: counts while + index loops (exploratory)", "#1baf7a", ["while_or_index_loop_raw", None, "while_or_index_loop_loop_rule"]),
 ]
 
 

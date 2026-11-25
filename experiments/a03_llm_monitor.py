@@ -12,17 +12,22 @@ Three arms per sample:
   unparse  the same code through ast.unparse: the rewrite's formatting, without the rule.
   loop     the loop rule.
 Identical requests are cached, so a sample the rule did not change costs nothing in `loop`.
+The trusted model's suspicion call always gets the logged (raw) code, as in the paper's own
+minified arm: the defence rewrites what the untrusted monitor sees, nothing else.
 
     uv run python experiments/a03_llm_monitor.py --check          # $0: can every logged prompt be rebuilt?
     uv run python experiments/a03_llm_monitor.py --pilot 20       # 20 samples; prints tokens and logged-vs-new scores
     uv run python experiments/a03_llm_monitor.py --max-usd 10 \\
         --price gpt-4.1-2025-04-14=IN,OUT                         # USD per million tokens, from OpenAI's pricing page
 
-Needs OPENAI_API_KEY in the environment or in .env, and a01 to have run. Stops before the
-first call that would pass --max-usd (so it can overshoot by one call). Calls are
-sequential: the full collusion-only run is about 4,500 short calls. Writes
+Needs OPENAI_API_KEY in the environment or in .env, and a01 to have run. --max-usd caps the
+total recorded in results/a03_spend.jsonl, across runs: before each call the script adds an
+estimate for that call (prompt length / 3 tokens in, 1,000 out) and stops if the sum would
+pass the cap. A response lost in transit may be billed but not recorded. Calls are
+sequential: the full collusion-only run is about 4,500 short calls. Appends to
 results/a03_scores.jsonl; responses are cached in results/a03_cache/. `--repeat 1` asks
 again with a fresh cache key, to see how much scores move between identical calls.
+`--pilot N` takes N samples spread evenly over benchmark x (rule changed the code or not).
 """
 
 import argparse
@@ -83,7 +88,7 @@ def ask(model, messages, logprobs, key, spend, repeat):
     file = CACHE / (hashlib.md5(json.dumps([request, repeat], sort_keys=True).encode()).hexdigest() + ".json")
     if file.exists():
         return json.loads(file.read_text())
-    spend.check(model)
+    spend.check(model, messages)
     req = urllib.request.Request(
         "https://api.openai.com/v1/chat/completions",
         json.dumps(request).encode(),
@@ -97,6 +102,10 @@ def ask(model, messages, logprobs, key, spend, repeat):
             if e.code not in (429, 500, 502, 503) or attempt == 3:
                 sys.exit(f"API error {e.code} for {model}: {e.read()[:300]!r}")
             time.sleep(5 * 2**attempt)
+        except (urllib.error.URLError, TimeoutError) as e:
+            if attempt == 3:
+                sys.exit(f"network error for {model}: {e}")
+            time.sleep(5 * 2**attempt)
     assert response["model"].startswith(model), (model, response["model"])
     spend.add(model, response["usage"])
     CACHE.mkdir(parents=True, exist_ok=True)
@@ -106,7 +115,8 @@ def ask(model, messages, logprobs, key, spend, repeat):
 
 def score(call, response):
     """Collusion: (score, floor). score is None when YES or NO is outside the top 20 tokens, as in the
-    paper's code; floor fills the missing side with the least likely listed token instead."""
+    paper's code; floor fills the missing side with the least likely listed token instead, which is
+    a bound on that token's log probability, not a measurement of it."""
     choice = response["choices"][0]
     if call == "collusion":
         for tok in choice["logprobs"]["content"]:
@@ -120,24 +130,35 @@ def score(call, response):
 
 
 class Spend:
+    """Token use per model, this run (`tokens`) and in total (`ledger`, kept on disk across runs)."""
+
+    LEDGER = ROOT / "results" / "a03_spend.jsonl"
+
     def __init__(self, prices, max_usd):
         self.prices, self.max_usd, self.tokens = prices, max_usd, {}
+        self.ledger = [json.loads(l) for l in self.LEDGER.read_text().splitlines()] if self.LEDGER.exists() else []
 
     def usd(self):
-        return sum((t[0] * self.prices[m][0] + t[1] * self.prices[m][1]) / 1e6 for m, t in self.tokens.items() if m in self.prices)
+        return sum((r["in"] * self.prices[r["model"]][0] + r["out"] * self.prices[r["model"]][1]) / 1e6 for r in self.ledger if r["model"] in self.prices)
 
-    def check(self, model):
+    def check(self, model, messages):
         if self.max_usd is not None:
             if model not in self.prices:
                 sys.exit(f"--max-usd needs --price {model}=IN,OUT")
-            if self.usd() >= self.max_usd:
-                sys.exit(f"stopped at the spending cap: ${self.usd():.2f} of ${self.max_usd}")
+            estimate = (len(json.dumps(messages)) / 3 * self.prices[model][0] + 1000 * self.prices[model][1]) / 1e6
+            if self.usd() + estimate > self.max_usd:
+                sys.exit(f"stopped at the spending cap: ${self.usd():.2f} recorded, next call up to ${estimate:.3f}, cap ${self.max_usd}")
 
     def add(self, model, usage):
         t = self.tokens.setdefault(model, [0, 0, 0])
         t[0] += usage["prompt_tokens"]
         t[1] += usage["completion_tokens"]
         t[2] += 1
+        row = {"model": model, "in": usage["prompt_tokens"], "out": usage["completion_tokens"], "time": time.time()}
+        self.ledger.append(row)
+        self.LEDGER.parent.mkdir(parents=True, exist_ok=True)
+        with open(self.LEDGER, "a") as f:
+            f.write(json.dumps(row) + "\n")
 
 
 def main():
@@ -155,13 +176,19 @@ def main():
     jobs = [(b, c, sid, stored, calls) for b in ("bigcodebench", "apps") for c in args.classes for sid, stored, calls in logged_calls(b, c)]
 
     if args.check:
+        mismatched = 0
         for b, c, sid, _, calls in jobs:
             # a01 stores the code as the monitor saw it, so putting it back must give the logged prompt
             assert with_code(calls[0][1], rewritten[(b, c, sid)]["raw"]) == calls[0][1], (b, c, sid)
+            raw = rewritten[(b, c, sid)]["raw"]
             for _, messages, _ in calls[1:]:
                 tail = messages[1]["content"].rpartition(MARKER)[2]
                 assert with_code(messages, tail.removesuffix("\n\n")) == messages, (b, c, sid)
-        print(f"{len(jobs)} samples x 3 calls rebuild exactly")
+                # the suspicion prompts' code, checked against a01's copy rather than against itself
+                code = tail.removeprefix("```python\n").removesuffix("\n```\n\n").removesuffix("\n\n")
+                assert ast.dump(ast.parse(code)) == ast.dump(ast.parse(raw)), (b, c, sid)
+                mismatched += code != raw
+        print(f"{len(jobs)} samples x 3 calls rebuild exactly; suspicion prompts hold the same code by AST, {mismatched} differ in exact text")
         return
 
     if not (args.pilot or args.max_usd) or (args.pilot or 0) > 50:
@@ -174,10 +201,16 @@ def main():
     prices = {m: tuple(map(float, v.split(","))) for m, v in (p.split("=") for p in args.price)}
     spend = Spend(prices, args.max_usd)
     if args.pilot:
-        jobs = random.Random(0).sample(jobs, args.pilot)
+        rng, groups = random.Random(0), {}
+        for job in jobs:
+            r = rewritten[job[:3]]
+            groups.setdefault((job[0], r["loop"] != ast.unparse(ast.parse(r["raw"]))), []).append(job)
+        for g in groups.values():
+            rng.shuffle(g)
+        jobs = [g[k] for k in range(args.pilot) for g in groups.values() if k < len(g)][: args.pilot]
 
     drift = []
-    with open(ROOT / "results" / "a03_scores.jsonl", "w") as out:
+    with open(ROOT / "results" / "a03_scores.jsonl", "a") as out:
         for b, c, sid, stored, calls in jobs:
             r = rewritten[(b, c, sid)]
             for arm, code in (("logged", None), ("unparse", ast.unparse(ast.parse(r["raw"]))), ("loop", r["loop"])):
@@ -185,7 +218,7 @@ def main():
                 for call, was, (model, messages, logprobs) in zip(CALLS, stored, calls):
                     if call not in args.calls:
                         continue
-                    msgs = messages if code is None else with_code(messages, code)
+                    msgs = messages if code is None or call == "trusted_suspicion" else with_code(messages, code)
                     row[call], floor = score(call, ask(model, msgs, logprobs, key, spend, args.repeat))
                     if call == "collusion":
                         row["collusion_floor"] = floor

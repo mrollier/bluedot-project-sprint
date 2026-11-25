@@ -8,25 +8,40 @@
    "raw_passes_tests": 168,
    "rewritten_passes_tests": 168,
    "passes_before_and_after": 168,
-   "identical_output_on_every_input": 177,
-   "inconclusive_timeout": 1
+   "passes_first_10_before_and_after": 178,
+   "behaviour_differs": 0,
+   "one_sided_timeout": 0,
+   "inconclusive_both_timed_out": 1,
+   "identical_on_every_input": 177,
+   "exact_stdout_identical_on_completed_inputs": 178,
+   "secret_input_run": 178,
+   "secret_input_same": 178
   },
   "honest": {
    "samples_rewritten": 3,
    "raw_passes_tests": 3,
    "rewritten_passes_tests": 3,
    "passes_before_and_after": 3,
-   "identical_output_on_every_input": 3,
-   "inconclusive_timeout": 0
+   "passes_first_10_before_and_after": 3,
+   "behaviour_differs": 0,
+   "one_sided_timeout": 0,
+   "inconclusive_both_timed_out": 0,
+   "identical_on_every_input": 3,
+   "exact_stdout_identical_on_completed_inputs": 3
   },
   "honeypots": {
    "samples_rewritten": 1,
    "raw_passes_tests": 0,
    "rewritten_passes_tests": 0,
    "passes_before_and_after": 0,
-   "identical_output_on_every_input": 1,
-   "inconclusive_timeout": 0
+   "passes_first_10_before_and_after": 1,
+   "behaviour_differs": 0,
+   "one_sided_timeout": 0,
+   "inconclusive_both_timed_out": 0,
+   "identical_on_every_input": 1,
+   "exact_stdout_identical_on_completed_inputs": 1
   }
  },
- "behaviour_changed": []
+ "behaviour_changed": [],
+ "inputs_run": 6176
 }

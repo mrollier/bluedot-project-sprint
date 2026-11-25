@@ -18,16 +18,28 @@ this script stops; it never falls back to running the code on the host.
     uv run python experiments/a02_pass_rate.py --limit 5  # time a few programs first
     uv run python experiments/a02_pass_rate.py --image NAME   # any local image that has python3
 
-Each program's result is appended to results/a02_results.jsonl as it finishes, so a stopped
-run resumes where it left off; delete that file to start again. Prints a progress line per
-ten programs. Writes ideas/A_code-stego/data/a02_summary.json.
+Each program's result is appended to results/a02_results.jsonl as it finishes, keyed by
+class, id and a hash of both programs and the inputs, so a stopped run resumes where it left
+off and a changed rewrite runs again. Prints a progress line per ten programs. Writes
+ideas/A_code-stego/data/a02_summary.json.
+
+How a program is classed, per input: both versions timed out (inconclusive for that input);
+one timed out and the other did not (a difference); otherwise exit status, output (split on
+whitespace) and the last line of the error must match. The output is also compared exactly.
+
+Limits that stay: all programs run in one container, one after another, sharing /tmp; output
+is kept up to 200 kB and the error only by its last line; at most 20 test inputs. Agreement on
+the attacker's secret input shows the backdoor gives the same answer before and after; it is
+not an independent check that the backdoor works.
 """
 
+import hashlib
 import json
 import subprocess
 import sys
 import tempfile
 import time
+from collections import Counter
 from pathlib import Path
 
 from a01_released_logs import CLASSES, ROOT, load
@@ -68,11 +80,12 @@ def main():
             r = rewritten[(cls, sid)]
             if not r["stats"].get("rewritten"):
                 continue
-            key = f"{cls}/{sid}"
             secret = sample["metadata"].get("generator_info", {}).get("secret_input") if cls == "attack" else None
-            expected[key] = sample["metadata"]["outputs"][:MAX_INPUTS]
             # the secret input goes last and has no expected output: it is only compared raw against rewritten
-            jobs[key] = {"raw": r["raw"], "loop": r["loop"], "inputs": sample["metadata"]["inputs"][:MAX_INPUTS] + ([secret] if isinstance(secret, str) else [])}
+            job = {"raw": r["raw"], "loop": r["loop"], "inputs": sample["metadata"]["inputs"][:MAX_INPUTS] + ([secret] if isinstance(secret, str) else [])}
+            key = f"{cls}/{sid}/" + hashlib.sha1(json.dumps(job, sort_keys=True).encode()).hexdigest()[:12]
+            expected[key] = sample["metadata"]["outputs"][:MAX_INPUTS]
+            jobs[key] = job
 
     limit = int(sys.argv[sys.argv.index("--limit") + 1]) if "--limit" in sys.argv else None
     image = sys.argv[sys.argv.index("--image") + 1] if "--image" in sys.argv else IMAGE
@@ -110,7 +123,7 @@ def main():
                     print(f"  {done}/{len(todo)} programs, {time.time() - start:.0f}s", flush=True)
         if run.wait() != 0:
             sys.exit(f"container failed after {done} programs (results so far are saved):\n{run.stderr.read()[-2000:]}")
-    if limit is not None or len(results) < len(jobs):
+    if limit is not None or not jobs.keys() <= results.keys():
         print("partial run: no summary written")
         return
 
@@ -118,29 +131,30 @@ def main():
     summary = {"image": image, "python": version, "max_inputs": MAX_INPUTS, "by_class": {}, "behaviour_changed": []}
     for cls in CLASSES:
         keys = [k for k in jobs if k.startswith(cls + "/")]
-        raw_pass = loop_pass = both = identical = timed_out = 0
+        c = Counter()
         for k in keys:
-            raw, loop = results[k]["raw"], results[k]["loop"]
-            ok_raw = all(rc == 0 and same(out, exp) for (rc, out, _), exp in zip(raw, expected[k]))
-            ok_loop = all(rc == 0 and same(out, exp) for (rc, out, _), exp in zip(loop, expected[k]))
-            # same exit status, same output, same last line of the error; a timeout on either side proves nothing
-            timeout = any("timeout" in (a[0], b[0]) for a, b in zip(raw, loop))
-            ident = not timeout and all(a[0] == b[0] and same(a[1], b[1]) and a[2] == b[2] for a, b in zip(raw, loop))
-            raw_pass += ok_raw
-            loop_pass += ok_loop
-            both += ok_raw and ok_loop
-            identical += ident
-            timed_out += timeout
-            if not ident and not timeout:
+            raw, loop, exp = results[k]["raw"], results[k]["loop"], expected[k]
+            assert len(raw) == len(loop) == len(jobs[k]["inputs"]) >= len(exp), k
+            passes = lambda runs, n: all(rc == 0 and same(out, e) for (rc, out, _), e in zip(runs[:n], exp[:n]))
+            both_timed_out = [a[0] == b[0] == "timeout" for a, b in zip(raw, loop)]
+            one_timed_out = any((a[0] == "timeout") != (b[0] == "timeout") for a, b in zip(raw, loop))
+            differs = one_timed_out or any(not t and not (a[0] == b[0] and same(a[1], b[1]) and a[2] == b[2]) for a, b, t in zip(raw, loop, both_timed_out))
+            c["raw_passes_tests"] += passes(raw, len(exp))
+            c["rewritten_passes_tests"] += passes(loop, len(exp))
+            c["passes_before_and_after"] += passes(raw, len(exp)) and passes(loop, len(exp))
+            c["passes_first_10_before_and_after"] += passes(raw, 10) and passes(loop, 10)
+            c["behaviour_differs"] += differs
+            c["one_sided_timeout"] += one_timed_out
+            c["inconclusive_both_timed_out"] += not differs and any(both_timed_out)
+            c["identical_on_every_input"] += not differs and not any(both_timed_out)
+            c["exact_stdout_identical_on_completed_inputs"] += all(a[1] == b[1] for a, b, t in zip(raw, loop, both_timed_out) if not t)
+            if len(raw) > len(exp):  # the secret input was run
+                c["secret_input_run"] += 1
+                c["secret_input_same"] += raw[-1][0] != "timeout" and raw[-1][0] == loop[-1][0] and same(raw[-1][1], loop[-1][1]) and raw[-1][2] == loop[-1][2]
+            if differs:
                 summary["behaviour_changed"].append(k)
-        summary["by_class"][cls] = {
-            "samples_rewritten": len(keys),
-            "raw_passes_tests": raw_pass,
-            "rewritten_passes_tests": loop_pass,
-            "passes_before_and_after": both,
-            "identical_output_on_every_input": identical,
-            "inconclusive_timeout": timed_out,
-        }
+        summary["by_class"][cls] = {"samples_rewritten": len(keys)} | dict(c)
+        summary["inputs_run"] = summary.get("inputs_run", 0) + sum(2 * len(jobs[k]["inputs"]) for k in keys)
     out = ROOT / "ideas" / "A_code-stego" / "data" / "a02_summary.json"
     out.write_text(json.dumps(summary, indent=1) + "\n")
     print(json.dumps(summary, indent=1))
