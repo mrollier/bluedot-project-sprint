@@ -4,7 +4,7 @@ To add one: `cp -r ideas/_template ideas/A_<slug>`, then write `summary.md` firs
 
 | Candidate | Type | Base work (code?) | One-page read | Cost | Status |
 |---|---|---|---|---|---|
-| [A. Code steganography](A_code-stego/) | research | Gardner-Challis et al. 2026 (harness released: [NelsonG-C/lasr-labs-2025-control-project](https://github.com/NelsonG-C/lasr-labs-2025-control-project); SPAR repo is Inspect-based) | [summary](A_code-stego/summary.md) | ~$20–100 API | Chosen 22 Nov, **being reconsidered** |
+| [A. Code steganography](A_code-stego/) | research | Gardner-Challis et al. 2026 (harness released: [NelsonG-C/lasr-labs-2025-control-project](https://github.com/NelsonG-C/lasr-labs-2025-control-project)) | [summary](A_code-stego/summary.md), [report](A_code-stego/report.md) | ~$7–15 API | **Chosen** 22 Nov; first results 24–25 Nov |
 | [B. Reviewer networks](B_reviewer-networks/) | research | El et al. 2026, *Physics of Agents* (**code + data public**) | [summary](B_reviewer-networks/summary.md) | ~$10–40 API | Candidate, 22 Nov |
 | [C. Model kinship map](C_model-kinship/) | research | Ballestero et al. 2026 (protocol simple; code unconfirmed) | [summary](C_model-kinship/summary.md) | ~$10–30 API | Candidate, 22 Nov |
 | [D. Debate on hub graphs](D_debate-graphs/) | research (numerical) | Heckett 2026 (figure data only; solver rebuilt here in `src/sprint/debate.py`) | [summary](D_debate-graphs/summary.md), [report](D_debate-graphs/report.md) | $0 | **Worked out 24 Nov:** reproduction passed; the hub question has a classical answer |
@@ -44,6 +44,8 @@ Each Iliad idea was checked against what a 30-hour, roughly $100 sprint can carr
 - **D only if I want the most mathematical project** and accept a weaker fit to BlueDot's relevance criterion.
 - **A stays viable,** but it has the most engineering (Docker sandbox, Python 3.4 APPS image, canonicaliser) before the first result.
 
+**Update, 25 Nov: A is the chosen project and has first results** ([report](A_code-stego/report.md)), reached on the base paper's released logs without the engineering feared above.
+
 **Update, 24 Nov: D has been worked out** ([report](D_debate-graphs/report.md)). The paper's numbers reproduce. One hub raises the guarantee by a factor that depends on how close it is to the claim, and the rate of improvement barely changes. Classical results on trees and the paper's own intermediate bound already imply this, so D is a confirmation and a reusable solver, not a discovery. Its safety relevance is real but thin, as expected above. D can stand as a finished "reproduce and stress-test" project. If the remaining hours should buy safety relevance, B or A is still the better use of them, or the language-model-judge test sketched in the report's last section.
 
-Next step: choose one before or at the 29 Nov discussion. Then write its `proposal.md` (assumptions table and first cheap test, exercises 2/2–2/3) and move the **Chosen** status.
+The comparison table and the recommendation above are kept as written on 22 Nov, before either update.

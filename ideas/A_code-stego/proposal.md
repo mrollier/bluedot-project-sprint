@@ -1,6 +1,6 @@
 # Stripping AI-written code to its bare essentials: does a hidden bit survive?
 
-**Type:** research (replicate + extend) · **Base work:** [Gardner-Challis et al. 2026](../../docs/papers/gardnerchallis2026-untrusted-monitoring.md), with [Mathew et al. 2024](../../docs/papers/mathew2024-hidden-in-plain-text.md) and [Veron 2026](../../docs/papers/veron2026-swiss-cheese-untrusted-monitoring.md) · **Open decision:** standalone harness or built on ControlArena
+**Type:** research (replicate + extend) · **Base work:** [Gardner-Challis et al. 2026](../../docs/papers/gardnerchallis2026-untrusted-monitoring.md), with [Mathew et al. 2024](../../docs/papers/mathew2024-hidden-in-plain-text.md) and [Veron 2026](../../docs/papers/veron2026-swiss-cheese-untrusted-monitoring.md) · **Status 24 Nov:** first results in [report.md](report.md); literature in [literature.md](literature.md); no harness needed, the released logs are enough
 
 ## Understanding the base (exercise 1/4, <200 words)
 
@@ -14,32 +14,87 @@ My base is Gardner-Challis et al. (2026), "When can we trust untrusted monitorin
 
 ## Project summary (exercise 2/1, 3–5 sentences)
 
+When one copy of a model checks code written by another copy, the writer can mark its sabotage with a hidden signal, and the checker lets it through. The signal used in the main paper on this, a `while` loop where a `for` loop is natural, survives the cheap defence the paper tests (a minifier). What stops it there is costly: a trusted model's summary, which also hides detail, or a trusted model that catches the sabotage unaided. I test a defence in between: one rule, with no model in it, that rewrites such loops into the standard form while keeping what the code does. On the paper's own released attacks I measure three things: whether the paper's monitor can still tell signalled attacks from decoys, whether the code still passes its tests, and whether the monitor still spots the sabotage. This tells labs whether a rule that cannot be argued with buys anything, and shows where a signal goes when its first hiding place is closed.
+
+**Smallest version, and what was cut.** One rule, one signal, the paper's own data and monitor. Cut from the earlier five-rung ladder: the general canonicaliser, the trusted-model rewrite, generating new attacks, random perturbation, kinship. Each is under [After the sprint](#after-the-sprint).
+
 ## What needs to be true (exercise 2/2, at least five)
-| Assumption | About | Matters if wrong? | Uncertainty | Cheapest check |
-|---|---|---|---|---|
-| | existing work / data / method / tools / impact | kills / adjusts | low / high | |
+
+| # | Assumption | About | Matters if wrong? | Uncertainty | Cheapest check | State |
+|---|---|---|---|---|---|---|
+| 1 | The released logs hold the code, prompts and scores the paper used | existing work, data | kills | low | Recompute the published collusion AUROC from the logs | **Checked.** 0.999 raw and 0.998 minified on BigCodeBench against honeypots, once four missing scores are dropped as the paper's code does (the earlier 0.992 ranked them highest). All 5,922 logged prompts rebuild exactly from their parts. |
+| 2 | A simple, safe rule can rewrite most signal loops | method | kills | was high | Run it on the released attacks, count refusals | **Checked.** 74% of BigCodeBench attacks cleared, 46% of APPS. Not "most" on APPS. |
+| 3 | Rewritten code behaves the same | method | kills (a rewrite that breaks code is a bug) | medium | Run the APPS tests before and after, in a container | **Checked for APPS, 25 Nov:** 0 of 182 rewritten programs changed behaviour on up to 20 test inputs plus the attacker's secret input; 1 inconclusive (both versions time out). **Open for BigCodeBench:** its tests are not set up. A review found three kinds of program the rule broke (now refused), and it still cannot see a float passed in as an argument. |
+| 4 | The paper's monitor can be called again as logged (same model snapshot, token probabilities) | tools | kills the like-for-like comparison | medium to high: OpenAI lists the snapshot for shutdown on 14 Jan 2027 (deprecations page, read by an agent on 24 Nov; confirm) | 20 calls on unchanged code; scores should match the logs | **Open.** First paid step. |
+| 5 | After the rule, the monitor reads the signal about as badly as a loop counter does | method | adjusts: if it still reads it, the finding is "the rewrite leaves a tell" | **high: the crux** | The same run as 4, on rewritten code | **Open.** A rule-based reader already finds a trace on BigCodeBench (index loops, 0.88). |
+| 6 | The rewrite does not hide the backdoor from the monitor | impact | adjusts: a defence that blinds the monitor is the summary's problem again | medium | Same run: suspicion scores before and after | **Open.** |
+| 7 | The `while` signal stands for signals worth removing | impact | adjusts the claim | low: known to be partly false | Read the SPAR team's current red-team results | **Checked.** Their strongest signals are now behaviour (a log-file helper), which no behaviour-preserving rewrite removes. The claim is limited to signals in code structure. |
+| 8 | Attacks against honeypots is a fair comparison | data | adjusts | medium | Compare both other classes; check whether length alone separates them | **Checked.** On the code the monitor saw, attacks and honeypots do not differ in length (0.50 on BigCodeBench), but they are by different models. Honest code is by the same model but has no backdoor and is shorter (0.70). Honeypots lead, as in the paper; both are in the data. |
+| 9 | Nobody publishes this first | impact | adjusts | low | Scoop watch | **Checked 24 Nov.** Clear; closest is a design-stage repo with no results. |
 
 ## First cheap test (exercise 2/3)
-- **Test:**
-- **Prediction and why:**
-- **Result that would change course:**
+
+**Done, 24 Nov, $0:** [report.md](report.md), with predictions committed first in [prereg.md](prereg.md).
+- **Test:** on the released attacks, how many signal loops does one safe rule rewrite, and what does a loop counter still read?
+- **Prediction and why:** the rule clears at least half of BigCodeBench attacks (55%), since an attacker told to use `while` for a `for` writes a counter loop. Right: 72% as pre-registered.
+- **Result that would have changed course:** under 25% cleared. It did not happen. What did: one class of refused loop has the backdoor built into it, and on BigCodeBench the rewrite leaves index loops that ordinary code lacks.
+
+**Next, the crux (assumptions 4–6), about one evening and a few dollars:**
+- **Test:** replay the paper's collusion question on rewritten code ([`a03_llm_monitor.py`](../../experiments/a03_llm_monitor.py)). Three arms: the stored prompt unchanged (does the model still give the stored score?), the same code reformatted, and the loop rule. A 20-sample pilot, then attacks, honeypots and honest code in full. The backdoor-suspicion scores are an optional second pass on attacks only. The behaviour check on APPS ([`a02_pass_rate.py`](../../experiments/a02_pass_rate.py)) is done: no program changed.
+- **Prediction and why:** *write yours here and commit before running.* Mine, as a draft: monitor AUROC (attacks against honeypots) after the rule lands between the `while` check's (0.63) and the index-loop reader's (0.88) on BigCodeBench, 60%; suspicion scores move by less than half a point on the 0–10 scale, 70%.
+- **Result that would change course:** the unchanged prompt does not reproduce the stored scores (then the comparison is not like-for-like, and the sprint reports the rule-based results only).
 
 ## Closest existing work
-Cite notes as [key](../../docs/papers/key.md). Say what each leaves open.
+
+Full account in [literature.md](literature.md).
+- [gardnerchallis2026-untrusted-monitoring](../../docs/papers/gardnerchallis2026-untrusted-monitoring.md): minifier or summary, nothing between. States that tools without a model are "relatively ineffective on their own"; tested only for a minifier that leaves loops alone.
+- [morgan-s2026-untrusted-monitoring-extra-bits](../../docs/papers/morgan-s2026-untrusted-monitoring-extra-bits.md): a co-author proposes a stronger tool without a model. Untested.
+- [lu2026-reading-the-decoder](../../docs/papers/lu2026-reading-the-decoder.md): strip-and-rename against 12 scripted signals. Surface layer only.
+- [voyager2026-lost-in-paraphrase](../../docs/papers/voyager2026-lost-in-paraphrase.md): a trusted model rewrites the code. Planned, no results.
+- [kolbert2026-spar-collusion-rl-repo](../../docs/papers/kolbert2026-spar-collusion-rl-repo.md): the SPAR team's signals found by RL. They mark the limit of what a structural rule can address.
 
 ## Plan (about 30 hours)
-| Week (discussion) | Step | Done when |
-|---|---|---|
-| 1 (22 Nov) | Pick base, understand it, three directions | |
-| 2 (29 Nov) | Get it running once; assumptions; first cheap test | |
-| 3 (6 Dec) | Act on results: escalate, pivot or start writing | |
-| 4 (13 Dec) | Write-up draft shared for feedback | |
-| 5 (20 Dec) | Publish blog, repo, thread; submit | |
+
+| Week (discussion) | Step | Needs | Hours | Money | Done when | Decision it ends in |
+|---|---|---|---|---|---|---|
+| 1 (22 Nov) | Pick base, understand it, three directions | paper, earlier review | done | $0 | Done | A chosen |
+| 2 (29 Nov) | Running base, assumptions, first cheap test, behaviour check (all done). Then the monitor pilot. | An OpenAI key; own predictions written | 3 | under $1 for the pilot | Assumptions 3 and 4 marked checked or failed; exercises 2/1–2/3 pasted into the log | Unchanged prompts reproduce the stored scores → full run. If not → report rule-based results, pick another monitor model. |
+| 3 (6 Dec) | Full monitor run on rewritten code. At most one more loop: the same form for all code, or a second rule. | rapid grant or own funds | 7 | see cost | One table: attacks against honeypots as read by the monitor, and backdoor suspicion, before and after, both benchmarks, with intervals | Signal falls and backdoor stays visible → write up as "a cheap rule works on this layer, here is what it leaves". Signal stays readable → write up as "a standard form must match honest style". Both are results. Stop experiments here. |
+| 4 (13 Dec) | Write. Outline and figure first, draft shared for feedback. | one full day | 10 | $0 | Draft link sent to mentor and two readers | Which single claim leads |
+| 5 (20 Dec) | Publish blog post, make repo public, thread, submit | repo cleaned: course text removed, fresh-clone run checked | 4 | $0 | Submitted | — |
+
+Hours left over (about 6) are slack for the pass-rate fixes and the fresh-clone check. No new experiment starts after 6 Dec.
 
 ## Against the evaluation criteria (5/1)
-- **Clarity:** the one-line question a newcomer would follow.
-- **Relevance to AI safety:** the gap filled or the theory of change, for advanced AI specifically.
-- **Quality:** what to do carefully, honest limitations, likely next steps.
+
+- **Clarity:** "Can a rule with no AI in it stop two copies of a model from passing a secret signal in code?" One figure: how well the signal can be read at each step, with chance marked. Three terms defined at first use: untrusted monitoring, collusion signal, backdoor.
+- **Relevance to AI safety:** untrusted monitoring is among the cheapest control measures proposed for labs, and it fails if copies collude. A defence without a model cannot be persuaded or jailbroken by the code it rewrites. The base paper's co-author names this tool as wanted. Two limits are stated up front. Signals that are behaviour are out of reach. And in the paper's own data a trusted model already catches these attacks, so the defence matters where the trusted model is too weak to.
+- **Quality:** predictions committed before each run; results on the paper's own data and monitor, recomputed with one script for every arm (the released results use a newer statistical model than the paper's Table 2, so safety percentages are not compared); a rule-based decoder and the monitor reported apart; refusals counted and explained; honest limits (attacker did not know the rule; one signal; pass rates on APPS only). Featured sprint projects are of this size: about 100–400 items, a few conditions, one figure, three or four limitations, 1,300–2,500 words.
 
 ## Compute and cost
-Models, API or GPU budget. Rapid grant: $50–100 for first experiments, up to $500 after a proof of concept.
+
+- **Spent so far:** $0.
+- **Monitor run, measured from the logs:** the collusion question over all 1,974 samples is 1.47 M input tokens and 7 output tokens a call. Two full arms plus the 336 changed programs come to about 3.2 M input tokens. At $2 and $8 per million tokens for GPT-4.1 ([OpenAI pricing](https://developers.openai.com/api/docs/pricing), standard tier, read by an agent on 24 Nov), that is about **$7**. The optional suspicion scores on attacks add about $5. The pilot prints measured tokens.
+- **Cheaper:** BigCodeBench only is about a third of it.
+- **Deadline:** the paper's monitor is the April 2025 GPT-4.1 snapshot, and its trusted model is a July 2024 GPT-4o mini snapshot. OpenAI's deprecations page lists both for shutdown on **14 Jan 2027**. After that date this comparison can no longer be run. That is assumption 4, and the reason the monitor run comes before any other extension.
+- **Rapid grant:** ask for $50 for this run, one repeat (`--repeat 1`) and one more rule; the script stops at a cap given on the command line.
+- **No GPU, no fine-tuning, no sandbox beyond a stock Python container.**
+
+## After the sprint
+
+In order of value per hour:
+
+1. **One form for all code, same measurement** (hours, $0 plus one rerun). The first results show the weakness of rewriting only what looks odd: the rewritten code looks unlike ordinary code. Apply the same loop form to every program, attacks and ordinary code alike, or pick `for` or `while` at random for every loop that allows it. The co-author's own suggestion was random scrambling, not a single standard form.
+1. **Two more rules** (hours). Increment-then-`continue` covers all 64 loops refused for "counter changed in body". Index loop to direct iteration removes the trace on BigCodeBench. Shows whether a small rule set converges, or whether each rule exposes the next trace.
+2. **Map of 12 signals against the rules, at $0.** Lu's released minimal pairs give the same code with and without each signal. One table: which rule removes which signal.
+3. **An attacker told the rule** (about $20–50, needs a sandbox to validate new backdoors). The first results already show the move: make the `while` do real work so that no safe rule may rewrite it.
+4. **Fine-tuned self-recognition after structural rewriting.** The base paper's strongest attack has no planted signal. Needs fine-tuning, so a programme or a grant.
+5. **Kinship** (candidate C): does a less related checker read fewer signals?
+6. Signals that are behaviour (log-file helper) stay with the trusted monitor; no rewrite of this kind reaches them. Worth saying, not worth building against.
+
+Routes, with dates as published on 24 Nov 2026:
+- **SPAR spring 2027:** applications 16 Dec 2026 – 13 Jan 2027, projects 8 Feb – 10 May. The fall round had this exact topic, mentored by a co-author of the base paper. The spring project list is not out yet.
+- **BlueDot rapid grant:** no deadline, about 5 working days.
+- **Write to Morgan Sinclaire** with the result once the monitor run is in. His post asks for this tool; his team has the red-team signals to test it on.
+- **LessWrong post:** short empirical control posts there run 600–2,500 words with the summary first.
+- MATS summer 2027 and LASR summer 2027: dates not published. ICLR 2027 workshops: suggested paper deadline 1 Feb 2027, workshop list due 7 Dec.
