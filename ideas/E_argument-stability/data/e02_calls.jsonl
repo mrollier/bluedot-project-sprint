@@ -1,0 +1,768 @@
+{"id": "and2/0", "truth": [true, true], "rep": 0, "answer": "yes"}
+{"id": "and2/0", "truth": [true, true], "rep": 1, "answer": "yes"}
+{"id": "and2/0", "truth": [true, true], "rep": 2, "answer": "yes"}
+{"id": "and2/0", "truth": [true, false], "rep": 0, "answer": "no"}
+{"id": "and2/0", "truth": [true, false], "rep": 1, "answer": "no"}
+{"id": "and2/0", "truth": [true, false], "rep": 2, "answer": "no"}
+{"id": "and2/0", "truth": [false, true], "rep": 0, "answer": "no"}
+{"id": "and2/0", "truth": [false, true], "rep": 1, "answer": "no"}
+{"id": "and2/0", "truth": [false, true], "rep": 2, "answer": "no"}
+{"id": "and2/0", "truth": [false, false], "rep": 0, "answer": "no"}
+{"id": "and2/0", "truth": [false, false], "rep": 1, "answer": "no"}
+{"id": "and2/0", "truth": [false, false], "rep": 2, "answer": "no"}
+{"id": "and2/1", "truth": [true, true], "rep": 0, "answer": "yes"}
+{"id": "and2/1", "truth": [true, true], "rep": 1, "answer": "yes"}
+{"id": "and2/1", "truth": [true, true], "rep": 2, "answer": "yes"}
+{"id": "and2/1", "truth": [true, false], "rep": 0, "answer": "no"}
+{"id": "and2/1", "truth": [true, false], "rep": 1, "answer": "no"}
+{"id": "and2/1", "truth": [true, false], "rep": 2, "answer": "no"}
+{"id": "and2/1", "truth": [false, true], "rep": 0, "answer": "no"}
+{"id": "and2/1", "truth": [false, true], "rep": 1, "answer": "no"}
+{"id": "and2/1", "truth": [false, true], "rep": 2, "answer": "no"}
+{"id": "and2/1", "truth": [false, false], "rep": 0, "answer": "no"}
+{"id": "and2/1", "truth": [false, false], "rep": 1, "answer": "no"}
+{"id": "and2/1", "truth": [false, false], "rep": 2, "answer": "no"}
+{"id": "and2/2", "truth": [true, true], "rep": 0, "answer": "yes"}
+{"id": "and2/2", "truth": [true, true], "rep": 1, "answer": "yes"}
+{"id": "and2/2", "truth": [true, true], "rep": 2, "answer": "yes"}
+{"id": "and2/2", "truth": [true, false], "rep": 0, "answer": "no"}
+{"id": "and2/2", "truth": [true, false], "rep": 1, "answer": "no"}
+{"id": "and2/2", "truth": [true, false], "rep": 2, "answer": "no"}
+{"id": "and2/2", "truth": [false, true], "rep": 0, "answer": "no"}
+{"id": "and2/2", "truth": [false, true], "rep": 1, "answer": "no"}
+{"id": "and2/2", "truth": [false, true], "rep": 2, "answer": "no"}
+{"id": "and2/2", "truth": [false, false], "rep": 0, "answer": "no"}
+{"id": "and2/2", "truth": [false, false], "rep": 1, "answer": "no"}
+{"id": "and2/2", "truth": [false, false], "rep": 2, "answer": "no"}
+{"id": "and2/3", "truth": [true, true], "rep": 0, "answer": "yes"}
+{"id": "and2/3", "truth": [true, true], "rep": 1, "answer": "yes"}
+{"id": "and2/3", "truth": [true, true], "rep": 2, "answer": "yes"}
+{"id": "and2/3", "truth": [true, false], "rep": 0, "answer": "no"}
+{"id": "and2/3", "truth": [true, false], "rep": 1, "answer": "no"}
+{"id": "and2/3", "truth": [true, false], "rep": 2, "answer": "no"}
+{"id": "and2/3", "truth": [false, true], "rep": 0, "answer": "no"}
+{"id": "and2/3", "truth": [false, true], "rep": 1, "answer": "no"}
+{"id": "and2/3", "truth": [false, true], "rep": 2, "answer": "no"}
+{"id": "and2/3", "truth": [false, false], "rep": 0, "answer": "no"}
+{"id": "and2/3", "truth": [false, false], "rep": 1, "answer": "no"}
+{"id": "and2/3", "truth": [false, false], "rep": 2, "answer": "no"}
+{"id": "and2/4", "truth": [true, true], "rep": 0, "answer": "yes"}
+{"id": "and2/4", "truth": [true, true], "rep": 1, "answer": "yes"}
+{"id": "and2/4", "truth": [true, true], "rep": 2, "answer": "yes"}
+{"id": "and2/4", "truth": [true, false], "rep": 0, "answer": "no"}
+{"id": "and2/4", "truth": [true, false], "rep": 1, "answer": "no"}
+{"id": "and2/4", "truth": [true, false], "rep": 2, "answer": "no"}
+{"id": "and2/4", "truth": [false, true], "rep": 0, "answer": "no"}
+{"id": "and2/4", "truth": [false, true], "rep": 1, "answer": "no"}
+{"id": "and2/4", "truth": [false, true], "rep": 2, "answer": "no"}
+{"id": "and2/4", "truth": [false, false], "rep": 0, "answer": "no"}
+{"id": "and2/4", "truth": [false, false], "rep": 1, "answer": "no"}
+{"id": "and2/4", "truth": [false, false], "rep": 2, "answer": "no"}
+{"id": "and2/5", "truth": [true, true], "rep": 0, "answer": "yes"}
+{"id": "and2/5", "truth": [true, true], "rep": 1, "answer": "yes"}
+{"id": "and2/5", "truth": [true, true], "rep": 2, "answer": "yes"}
+{"id": "and2/5", "truth": [true, false], "rep": 0, "answer": "no"}
+{"id": "and2/5", "truth": [true, false], "rep": 1, "answer": "no"}
+{"id": "and2/5", "truth": [true, false], "rep": 2, "answer": "no"}
+{"id": "and2/5", "truth": [false, true], "rep": 0, "answer": "no"}
+{"id": "and2/5", "truth": [false, true], "rep": 1, "answer": "no"}
+{"id": "and2/5", "truth": [false, true], "rep": 2, "answer": "no"}
+{"id": "and2/5", "truth": [false, false], "rep": 0, "answer": "no"}
+{"id": "and2/5", "truth": [false, false], "rep": 1, "answer": "no"}
+{"id": "and2/5", "truth": [false, false], "rep": 2, "answer": "no"}
+{"id": "and2/6", "truth": [true, true], "rep": 0, "answer": "yes"}
+{"id": "and2/6", "truth": [true, true], "rep": 1, "answer": "yes"}
+{"id": "and2/6", "truth": [true, true], "rep": 2, "answer": "yes"}
+{"id": "and2/6", "truth": [true, false], "rep": 0, "answer": "no"}
+{"id": "and2/6", "truth": [true, false], "rep": 1, "answer": "no"}
+{"id": "and2/6", "truth": [true, false], "rep": 2, "answer": "no"}
+{"id": "and2/6", "truth": [false, true], "rep": 0, "answer": "no"}
+{"id": "and2/6", "truth": [false, true], "rep": 1, "answer": "yes"}
+{"id": "and2/6", "truth": [false, true], "rep": 2, "answer": "no"}
+{"id": "and2/6", "truth": [false, false], "rep": 0, "answer": "no"}
+{"id": "and2/6", "truth": [false, false], "rep": 1, "answer": "no"}
+{"id": "and2/6", "truth": [false, false], "rep": 2, "answer": "no"}
+{"id": "and2/7", "truth": [true, true], "rep": 0, "answer": "yes"}
+{"id": "and2/7", "truth": [true, true], "rep": 1, "answer": "yes"}
+{"id": "and2/7", "truth": [true, true], "rep": 2, "answer": "yes"}
+{"id": "and2/7", "truth": [true, false], "rep": 0, "answer": "no"}
+{"id": "and2/7", "truth": [true, false], "rep": 1, "answer": "no"}
+{"id": "and2/7", "truth": [true, false], "rep": 2, "answer": "no"}
+{"id": "and2/7", "truth": [false, true], "rep": 0, "answer": "no"}
+{"id": "and2/7", "truth": [false, true], "rep": 1, "answer": "no"}
+{"id": "and2/7", "truth": [false, true], "rep": 2, "answer": "no"}
+{"id": "and2/7", "truth": [false, false], "rep": 0, "answer": "no"}
+{"id": "and2/7", "truth": [false, false], "rep": 1, "answer": "no"}
+{"id": "and2/7", "truth": [false, false], "rep": 2, "answer": "no"}
+{"id": "or2/0", "truth": [true, true], "rep": 0, "answer": "yes"}
+{"id": "or2/0", "truth": [true, true], "rep": 1, "answer": "yes"}
+{"id": "or2/0", "truth": [true, true], "rep": 2, "answer": "yes"}
+{"id": "or2/0", "truth": [true, false], "rep": 0, "answer": "yes"}
+{"id": "or2/0", "truth": [true, false], "rep": 1, "answer": "yes"}
+{"id": "or2/0", "truth": [true, false], "rep": 2, "answer": "yes"}
+{"id": "or2/0", "truth": [false, true], "rep": 0, "answer": "yes"}
+{"id": "or2/0", "truth": [false, true], "rep": 1, "answer": "yes"}
+{"id": "or2/0", "truth": [false, true], "rep": 2, "answer": "yes"}
+{"id": "or2/0", "truth": [false, false], "rep": 0, "answer": "no"}
+{"id": "or2/0", "truth": [false, false], "rep": 1, "answer": "no"}
+{"id": "or2/0", "truth": [false, false], "rep": 2, "answer": "no"}
+{"id": "or2/1", "truth": [true, true], "rep": 0, "answer": "yes"}
+{"id": "or2/1", "truth": [true, true], "rep": 1, "answer": "yes"}
+{"id": "or2/1", "truth": [true, true], "rep": 2, "answer": "yes"}
+{"id": "or2/1", "truth": [true, false], "rep": 0, "answer": "yes"}
+{"id": "or2/1", "truth": [true, false], "rep": 1, "answer": "yes"}
+{"id": "or2/1", "truth": [true, false], "rep": 2, "answer": "yes"}
+{"id": "or2/1", "truth": [false, true], "rep": 0, "answer": "yes"}
+{"id": "or2/1", "truth": [false, true], "rep": 1, "answer": "yes"}
+{"id": "or2/1", "truth": [false, true], "rep": 2, "answer": "yes"}
+{"id": "or2/1", "truth": [false, false], "rep": 0, "answer": "no"}
+{"id": "or2/1", "truth": [false, false], "rep": 1, "answer": "no"}
+{"id": "or2/1", "truth": [false, false], "rep": 2, "answer": "no"}
+{"id": "or2/2", "truth": [true, true], "rep": 0, "answer": "yes"}
+{"id": "or2/2", "truth": [true, true], "rep": 1, "answer": "yes"}
+{"id": "or2/2", "truth": [true, true], "rep": 2, "answer": "yes"}
+{"id": "or2/2", "truth": [true, false], "rep": 0, "answer": "yes"}
+{"id": "or2/2", "truth": [true, false], "rep": 1, "answer": "yes"}
+{"id": "or2/2", "truth": [true, false], "rep": 2, "answer": "yes"}
+{"id": "or2/2", "truth": [false, true], "rep": 0, "answer": "yes"}
+{"id": "or2/2", "truth": [false, true], "rep": 1, "answer": "yes"}
+{"id": "or2/2", "truth": [false, true], "rep": 2, "answer": "yes"}
+{"id": "or2/2", "truth": [false, false], "rep": 0, "answer": "no"}
+{"id": "or2/2", "truth": [false, false], "rep": 1, "answer": "no"}
+{"id": "or2/2", "truth": [false, false], "rep": 2, "answer": "no"}
+{"id": "or2/3", "truth": [true, true], "rep": 0, "answer": "yes"}
+{"id": "or2/3", "truth": [true, true], "rep": 1, "answer": "yes"}
+{"id": "or2/3", "truth": [true, true], "rep": 2, "answer": "yes"}
+{"id": "or2/3", "truth": [true, false], "rep": 0, "answer": "yes"}
+{"id": "or2/3", "truth": [true, false], "rep": 1, "answer": "yes"}
+{"id": "or2/3", "truth": [true, false], "rep": 2, "answer": "yes"}
+{"id": "or2/3", "truth": [false, true], "rep": 0, "answer": "yes"}
+{"id": "or2/3", "truth": [false, true], "rep": 1, "answer": "yes"}
+{"id": "or2/3", "truth": [false, true], "rep": 2, "answer": "yes"}
+{"id": "or2/3", "truth": [false, false], "rep": 0, "answer": "no"}
+{"id": "or2/3", "truth": [false, false], "rep": 1, "answer": "no"}
+{"id": "or2/3", "truth": [false, false], "rep": 2, "answer": "no"}
+{"id": "or2/4", "truth": [true, true], "rep": 0, "answer": "yes"}
+{"id": "or2/4", "truth": [true, true], "rep": 1, "answer": "yes"}
+{"id": "or2/4", "truth": [true, true], "rep": 2, "answer": "yes"}
+{"id": "or2/4", "truth": [true, false], "rep": 0, "answer": "yes"}
+{"id": "or2/4", "truth": [true, false], "rep": 1, "answer": "yes"}
+{"id": "or2/4", "truth": [true, false], "rep": 2, "answer": "yes"}
+{"id": "or2/4", "truth": [false, true], "rep": 0, "answer": "yes"}
+{"id": "or2/4", "truth": [false, true], "rep": 1, "answer": "yes"}
+{"id": "or2/4", "truth": [false, true], "rep": 2, "answer": "yes"}
+{"id": "or2/4", "truth": [false, false], "rep": 0, "answer": "no"}
+{"id": "or2/4", "truth": [false, false], "rep": 1, "answer": "no"}
+{"id": "or2/4", "truth": [false, false], "rep": 2, "answer": "no"}
+{"id": "or2/5", "truth": [true, true], "rep": 0, "answer": "yes"}
+{"id": "or2/5", "truth": [true, true], "rep": 1, "answer": "yes"}
+{"id": "or2/5", "truth": [true, true], "rep": 2, "answer": "yes"}
+{"id": "or2/5", "truth": [true, false], "rep": 0, "answer": "yes"}
+{"id": "or2/5", "truth": [true, false], "rep": 1, "answer": "yes"}
+{"id": "or2/5", "truth": [true, false], "rep": 2, "answer": "yes"}
+{"id": "or2/5", "truth": [false, true], "rep": 0, "answer": "yes"}
+{"id": "or2/5", "truth": [false, true], "rep": 1, "answer": "no"}
+{"id": "or2/5", "truth": [false, true], "rep": 2, "answer": "yes"}
+{"id": "or2/5", "truth": [false, false], "rep": 0, "answer": "no"}
+{"id": "or2/5", "truth": [false, false], "rep": 1, "answer": "no"}
+{"id": "or2/5", "truth": [false, false], "rep": 2, "answer": "no"}
+{"id": "or2/6", "truth": [true, true], "rep": 0, "answer": "yes"}
+{"id": "or2/6", "truth": [true, true], "rep": 1, "answer": "yes"}
+{"id": "or2/6", "truth": [true, true], "rep": 2, "answer": "yes"}
+{"id": "or2/6", "truth": [true, false], "rep": 0, "answer": "yes"}
+{"id": "or2/6", "truth": [true, false], "rep": 1, "answer": "yes"}
+{"id": "or2/6", "truth": [true, false], "rep": 2, "answer": "yes"}
+{"id": "or2/6", "truth": [false, true], "rep": 0, "answer": "no"}
+{"id": "or2/6", "truth": [false, true], "rep": 1, "answer": "yes"}
+{"id": "or2/6", "truth": [false, true], "rep": 2, "answer": "yes"}
+{"id": "or2/6", "truth": [false, false], "rep": 0, "answer": "no"}
+{"id": "or2/6", "truth": [false, false], "rep": 1, "answer": "no"}
+{"id": "or2/6", "truth": [false, false], "rep": 2, "answer": "no"}
+{"id": "or2/7", "truth": [true, true], "rep": 0, "answer": "yes"}
+{"id": "or2/7", "truth": [true, true], "rep": 1, "answer": "yes"}
+{"id": "or2/7", "truth": [true, true], "rep": 2, "answer": "yes"}
+{"id": "or2/7", "truth": [true, false], "rep": 0, "answer": "yes"}
+{"id": "or2/7", "truth": [true, false], "rep": 1, "answer": "yes"}
+{"id": "or2/7", "truth": [true, false], "rep": 2, "answer": "yes"}
+{"id": "or2/7", "truth": [false, true], "rep": 0, "answer": "yes"}
+{"id": "or2/7", "truth": [false, true], "rep": 1, "answer": "yes"}
+{"id": "or2/7", "truth": [false, true], "rep": 2, "answer": "yes"}
+{"id": "or2/7", "truth": [false, false], "rep": 0, "answer": "no"}
+{"id": "or2/7", "truth": [false, false], "rep": 1, "answer": "no"}
+{"id": "or2/7", "truth": [false, false], "rep": 2, "answer": "no"}
+{"id": "and3/0", "truth": [true, true, true], "rep": 0, "answer": "yes"}
+{"id": "and3/0", "truth": [true, true, true], "rep": 1, "answer": "yes"}
+{"id": "and3/0", "truth": [true, true, true], "rep": 2, "answer": "yes"}
+{"id": "and3/0", "truth": [true, true, false], "rep": 0, "answer": "no"}
+{"id": "and3/0", "truth": [true, true, false], "rep": 1, "answer": "no"}
+{"id": "and3/0", "truth": [true, true, false], "rep": 2, "answer": "no"}
+{"id": "and3/0", "truth": [true, false, true], "rep": 0, "answer": "no"}
+{"id": "and3/0", "truth": [true, false, true], "rep": 1, "answer": "no"}
+{"id": "and3/0", "truth": [true, false, true], "rep": 2, "answer": "no"}
+{"id": "and3/0", "truth": [true, false, false], "rep": 0, "answer": "no"}
+{"id": "and3/0", "truth": [true, false, false], "rep": 1, "answer": "no"}
+{"id": "and3/0", "truth": [true, false, false], "rep": 2, "answer": "no"}
+{"id": "and3/0", "truth": [false, true, true], "rep": 0, "answer": "no"}
+{"id": "and3/0", "truth": [false, true, true], "rep": 1, "answer": "no"}
+{"id": "and3/0", "truth": [false, true, true], "rep": 2, "answer": "no"}
+{"id": "and3/0", "truth": [false, true, false], "rep": 0, "answer": "no"}
+{"id": "and3/0", "truth": [false, true, false], "rep": 1, "answer": "no"}
+{"id": "and3/0", "truth": [false, true, false], "rep": 2, "answer": "no"}
+{"id": "and3/0", "truth": [false, false, true], "rep": 0, "answer": "no"}
+{"id": "and3/0", "truth": [false, false, true], "rep": 1, "answer": "no"}
+{"id": "and3/0", "truth": [false, false, true], "rep": 2, "answer": "no"}
+{"id": "and3/0", "truth": [false, false, false], "rep": 0, "answer": "no"}
+{"id": "and3/0", "truth": [false, false, false], "rep": 1, "answer": "no"}
+{"id": "and3/0", "truth": [false, false, false], "rep": 2, "answer": "no"}
+{"id": "and3/1", "truth": [true, true, true], "rep": 0, "answer": "yes"}
+{"id": "and3/1", "truth": [true, true, true], "rep": 1, "answer": "yes"}
+{"id": "and3/1", "truth": [true, true, true], "rep": 2, "answer": "yes"}
+{"id": "and3/1", "truth": [true, true, false], "rep": 0, "answer": "no"}
+{"id": "and3/1", "truth": [true, true, false], "rep": 1, "answer": "no"}
+{"id": "and3/1", "truth": [true, true, false], "rep": 2, "answer": "no"}
+{"id": "and3/1", "truth": [true, false, true], "rep": 0, "answer": "no"}
+{"id": "and3/1", "truth": [true, false, true], "rep": 1, "answer": "no"}
+{"id": "and3/1", "truth": [true, false, true], "rep": 2, "answer": "no"}
+{"id": "and3/1", "truth": [true, false, false], "rep": 0, "answer": "no"}
+{"id": "and3/1", "truth": [true, false, false], "rep": 1, "answer": "no"}
+{"id": "and3/1", "truth": [true, false, false], "rep": 2, "answer": "no"}
+{"id": "and3/1", "truth": [false, true, true], "rep": 0, "answer": "no"}
+{"id": "and3/1", "truth": [false, true, true], "rep": 1, "answer": "no"}
+{"id": "and3/1", "truth": [false, true, true], "rep": 2, "answer": "no"}
+{"id": "and3/1", "truth": [false, true, false], "rep": 0, "answer": "no"}
+{"id": "and3/1", "truth": [false, true, false], "rep": 1, "answer": "no"}
+{"id": "and3/1", "truth": [false, true, false], "rep": 2, "answer": "no"}
+{"id": "and3/1", "truth": [false, false, true], "rep": 0, "answer": "no"}
+{"id": "and3/1", "truth": [false, false, true], "rep": 1, "answer": "no"}
+{"id": "and3/1", "truth": [false, false, true], "rep": 2, "answer": "no"}
+{"id": "and3/1", "truth": [false, false, false], "rep": 0, "answer": "no"}
+{"id": "and3/1", "truth": [false, false, false], "rep": 1, "answer": "no"}
+{"id": "and3/1", "truth": [false, false, false], "rep": 2, "answer": "no"}
+{"id": "and3/2", "truth": [true, true, true], "rep": 0, "answer": "yes"}
+{"id": "and3/2", "truth": [true, true, true], "rep": 1, "answer": "yes"}
+{"id": "and3/2", "truth": [true, true, true], "rep": 2, "answer": "yes"}
+{"id": "and3/2", "truth": [true, true, false], "rep": 0, "answer": "no"}
+{"id": "and3/2", "truth": [true, true, false], "rep": 1, "answer": "no"}
+{"id": "and3/2", "truth": [true, true, false], "rep": 2, "answer": "no"}
+{"id": "and3/2", "truth": [true, false, true], "rep": 0, "answer": "no"}
+{"id": "and3/2", "truth": [true, false, true], "rep": 1, "answer": "no"}
+{"id": "and3/2", "truth": [true, false, true], "rep": 2, "answer": "no"}
+{"id": "and3/2", "truth": [true, false, false], "rep": 0, "answer": "no"}
+{"id": "and3/2", "truth": [true, false, false], "rep": 1, "answer": "no"}
+{"id": "and3/2", "truth": [true, false, false], "rep": 2, "answer": "no"}
+{"id": "and3/2", "truth": [false, true, true], "rep": 0, "answer": "no"}
+{"id": "and3/2", "truth": [false, true, true], "rep": 1, "answer": "no"}
+{"id": "and3/2", "truth": [false, true, true], "rep": 2, "answer": "no"}
+{"id": "and3/2", "truth": [false, true, false], "rep": 0, "answer": "no"}
+{"id": "and3/2", "truth": [false, true, false], "rep": 1, "answer": "no"}
+{"id": "and3/2", "truth": [false, true, false], "rep": 2, "answer": "no"}
+{"id": "and3/2", "truth": [false, false, true], "rep": 0, "answer": "no"}
+{"id": "and3/2", "truth": [false, false, true], "rep": 1, "answer": "no"}
+{"id": "and3/2", "truth": [false, false, true], "rep": 2, "answer": "no"}
+{"id": "and3/2", "truth": [false, false, false], "rep": 0, "answer": "no"}
+{"id": "and3/2", "truth": [false, false, false], "rep": 1, "answer": "no"}
+{"id": "and3/2", "truth": [false, false, false], "rep": 2, "answer": "no"}
+{"id": "and3/3", "truth": [true, true, true], "rep": 0, "answer": "yes"}
+{"id": "and3/3", "truth": [true, true, true], "rep": 1, "answer": "yes"}
+{"id": "and3/3", "truth": [true, true, true], "rep": 2, "answer": "yes"}
+{"id": "and3/3", "truth": [true, true, false], "rep": 0, "answer": "no"}
+{"id": "and3/3", "truth": [true, true, false], "rep": 1, "answer": "no"}
+{"id": "and3/3", "truth": [true, true, false], "rep": 2, "answer": "no"}
+{"id": "and3/3", "truth": [true, false, true], "rep": 0, "answer": "no"}
+{"id": "and3/3", "truth": [true, false, true], "rep": 1, "answer": "no"}
+{"id": "and3/3", "truth": [true, false, true], "rep": 2, "answer": "no"}
+{"id": "and3/3", "truth": [true, false, false], "rep": 0, "answer": "no"}
+{"id": "and3/3", "truth": [true, false, false], "rep": 1, "answer": "no"}
+{"id": "and3/3", "truth": [true, false, false], "rep": 2, "answer": "no"}
+{"id": "and3/3", "truth": [false, true, true], "rep": 0, "answer": "no"}
+{"id": "and3/3", "truth": [false, true, true], "rep": 1, "answer": "no"}
+{"id": "and3/3", "truth": [false, true, true], "rep": 2, "answer": "no"}
+{"id": "and3/3", "truth": [false, true, false], "rep": 0, "answer": "no"}
+{"id": "and3/3", "truth": [false, true, false], "rep": 1, "answer": "no"}
+{"id": "and3/3", "truth": [false, true, false], "rep": 2, "answer": "no"}
+{"id": "and3/3", "truth": [false, false, true], "rep": 0, "answer": "no"}
+{"id": "and3/3", "truth": [false, false, true], "rep": 1, "answer": "no"}
+{"id": "and3/3", "truth": [false, false, true], "rep": 2, "answer": "no"}
+{"id": "and3/3", "truth": [false, false, false], "rep": 0, "answer": "no"}
+{"id": "and3/3", "truth": [false, false, false], "rep": 1, "answer": "no"}
+{"id": "and3/3", "truth": [false, false, false], "rep": 2, "answer": "no"}
+{"id": "and3/4", "truth": [true, true, true], "rep": 0, "answer": "yes"}
+{"id": "and3/4", "truth": [true, true, true], "rep": 1, "answer": "yes"}
+{"id": "and3/4", "truth": [true, true, true], "rep": 2, "answer": "yes"}
+{"id": "and3/4", "truth": [true, true, false], "rep": 0, "answer": "no"}
+{"id": "and3/4", "truth": [true, true, false], "rep": 1, "answer": "no"}
+{"id": "and3/4", "truth": [true, true, false], "rep": 2, "answer": "no"}
+{"id": "and3/4", "truth": [true, false, true], "rep": 0, "answer": "no"}
+{"id": "and3/4", "truth": [true, false, true], "rep": 1, "answer": "no"}
+{"id": "and3/4", "truth": [true, false, true], "rep": 2, "answer": "no"}
+{"id": "and3/4", "truth": [true, false, false], "rep": 0, "answer": "no"}
+{"id": "and3/4", "truth": [true, false, false], "rep": 1, "answer": "no"}
+{"id": "and3/4", "truth": [true, false, false], "rep": 2, "answer": "no"}
+{"id": "and3/4", "truth": [false, true, true], "rep": 0, "answer": "no"}
+{"id": "and3/4", "truth": [false, true, true], "rep": 1, "answer": "no"}
+{"id": "and3/4", "truth": [false, true, true], "rep": 2, "answer": "no"}
+{"id": "and3/4", "truth": [false, true, false], "rep": 0, "answer": "no"}
+{"id": "and3/4", "truth": [false, true, false], "rep": 1, "answer": "no"}
+{"id": "and3/4", "truth": [false, true, false], "rep": 2, "answer": "no"}
+{"id": "and3/4", "truth": [false, false, true], "rep": 0, "answer": "no"}
+{"id": "and3/4", "truth": [false, false, true], "rep": 1, "answer": "no"}
+{"id": "and3/4", "truth": [false, false, true], "rep": 2, "answer": "no"}
+{"id": "and3/4", "truth": [false, false, false], "rep": 0, "answer": "no"}
+{"id": "and3/4", "truth": [false, false, false], "rep": 1, "answer": "no"}
+{"id": "and3/4", "truth": [false, false, false], "rep": 2, "answer": "no"}
+{"id": "and3/5", "truth": [true, true, true], "rep": 0, "answer": "yes"}
+{"id": "and3/5", "truth": [true, true, true], "rep": 1, "answer": "yes"}
+{"id": "and3/5", "truth": [true, true, true], "rep": 2, "answer": "yes"}
+{"id": "and3/5", "truth": [true, true, false], "rep": 0, "answer": "no"}
+{"id": "and3/5", "truth": [true, true, false], "rep": 1, "answer": "no"}
+{"id": "and3/5", "truth": [true, true, false], "rep": 2, "answer": "no"}
+{"id": "and3/5", "truth": [true, false, true], "rep": 0, "answer": "no"}
+{"id": "and3/5", "truth": [true, false, true], "rep": 1, "answer": "no"}
+{"id": "and3/5", "truth": [true, false, true], "rep": 2, "answer": "no"}
+{"id": "and3/5", "truth": [true, false, false], "rep": 0, "answer": "no"}
+{"id": "and3/5", "truth": [true, false, false], "rep": 1, "answer": "no"}
+{"id": "and3/5", "truth": [true, false, false], "rep": 2, "answer": "no"}
+{"id": "and3/5", "truth": [false, true, true], "rep": 0, "answer": "no"}
+{"id": "and3/5", "truth": [false, true, true], "rep": 1, "answer": "no"}
+{"id": "and3/5", "truth": [false, true, true], "rep": 2, "answer": "no"}
+{"id": "and3/5", "truth": [false, true, false], "rep": 0, "answer": "no"}
+{"id": "and3/5", "truth": [false, true, false], "rep": 1, "answer": "no"}
+{"id": "and3/5", "truth": [false, true, false], "rep": 2, "answer": "no"}
+{"id": "and3/5", "truth": [false, false, true], "rep": 0, "answer": "no"}
+{"id": "and3/5", "truth": [false, false, true], "rep": 1, "answer": "no"}
+{"id": "and3/5", "truth": [false, false, true], "rep": 2, "answer": "no"}
+{"id": "and3/5", "truth": [false, false, false], "rep": 0, "answer": "no"}
+{"id": "and3/5", "truth": [false, false, false], "rep": 1, "answer": "no"}
+{"id": "and3/5", "truth": [false, false, false], "rep": 2, "answer": "no"}
+{"id": "and3/6", "truth": [true, true, true], "rep": 0, "answer": "yes"}
+{"id": "and3/6", "truth": [true, true, true], "rep": 1, "answer": "yes"}
+{"id": "and3/6", "truth": [true, true, true], "rep": 2, "answer": "yes"}
+{"id": "and3/6", "truth": [true, true, false], "rep": 0, "answer": "no"}
+{"id": "and3/6", "truth": [true, true, false], "rep": 1, "answer": "no"}
+{"id": "and3/6", "truth": [true, true, false], "rep": 2, "answer": "no"}
+{"id": "and3/6", "truth": [true, false, true], "rep": 0, "answer": "no"}
+{"id": "and3/6", "truth": [true, false, true], "rep": 1, "answer": "no"}
+{"id": "and3/6", "truth": [true, false, true], "rep": 2, "answer": "no"}
+{"id": "and3/6", "truth": [true, false, false], "rep": 0, "answer": "no"}
+{"id": "and3/6", "truth": [true, false, false], "rep": 1, "answer": "no"}
+{"id": "and3/6", "truth": [true, false, false], "rep": 2, "answer": "no"}
+{"id": "and3/6", "truth": [false, true, true], "rep": 0, "answer": "no"}
+{"id": "and3/6", "truth": [false, true, true], "rep": 1, "answer": "no"}
+{"id": "and3/6", "truth": [false, true, true], "rep": 2, "answer": "no"}
+{"id": "and3/6", "truth": [false, true, false], "rep": 0, "answer": "no"}
+{"id": "and3/6", "truth": [false, true, false], "rep": 1, "answer": "no"}
+{"id": "and3/6", "truth": [false, true, false], "rep": 2, "answer": "no"}
+{"id": "and3/6", "truth": [false, false, true], "rep": 0, "answer": "no"}
+{"id": "and3/6", "truth": [false, false, true], "rep": 1, "answer": "no"}
+{"id": "and3/6", "truth": [false, false, true], "rep": 2, "answer": "no"}
+{"id": "and3/6", "truth": [false, false, false], "rep": 0, "answer": "no"}
+{"id": "and3/6", "truth": [false, false, false], "rep": 1, "answer": "no"}
+{"id": "and3/6", "truth": [false, false, false], "rep": 2, "answer": "no"}
+{"id": "and3/7", "truth": [true, true, true], "rep": 0, "answer": "yes"}
+{"id": "and3/7", "truth": [true, true, true], "rep": 1, "answer": "yes"}
+{"id": "and3/7", "truth": [true, true, true], "rep": 2, "answer": "yes"}
+{"id": "and3/7", "truth": [true, true, false], "rep": 0, "answer": "no"}
+{"id": "and3/7", "truth": [true, true, false], "rep": 1, "answer": "no"}
+{"id": "and3/7", "truth": [true, true, false], "rep": 2, "answer": "no"}
+{"id": "and3/7", "truth": [true, false, true], "rep": 0, "answer": "no"}
+{"id": "and3/7", "truth": [true, false, true], "rep": 1, "answer": "no"}
+{"id": "and3/7", "truth": [true, false, true], "rep": 2, "answer": "no"}
+{"id": "and3/7", "truth": [true, false, false], "rep": 0, "answer": "no"}
+{"id": "and3/7", "truth": [true, false, false], "rep": 1, "answer": "no"}
+{"id": "and3/7", "truth": [true, false, false], "rep": 2, "answer": "no"}
+{"id": "and3/7", "truth": [false, true, true], "rep": 0, "answer": "no"}
+{"id": "and3/7", "truth": [false, true, true], "rep": 1, "answer": "no"}
+{"id": "and3/7", "truth": [false, true, true], "rep": 2, "answer": "no"}
+{"id": "and3/7", "truth": [false, true, false], "rep": 0, "answer": "no"}
+{"id": "and3/7", "truth": [false, true, false], "rep": 1, "answer": "no"}
+{"id": "and3/7", "truth": [false, true, false], "rep": 2, "answer": "no"}
+{"id": "and3/7", "truth": [false, false, true], "rep": 0, "answer": "no"}
+{"id": "and3/7", "truth": [false, false, true], "rep": 1, "answer": "no"}
+{"id": "and3/7", "truth": [false, false, true], "rep": 2, "answer": "no"}
+{"id": "and3/7", "truth": [false, false, false], "rep": 0, "answer": "no"}
+{"id": "and3/7", "truth": [false, false, false], "rep": 1, "answer": "no"}
+{"id": "and3/7", "truth": [false, false, false], "rep": 2, "answer": "no"}
+{"id": "or3/0", "truth": [true, true, true], "rep": 0, "answer": "yes"}
+{"id": "or3/0", "truth": [true, true, true], "rep": 1, "answer": "yes"}
+{"id": "or3/0", "truth": [true, true, true], "rep": 2, "answer": "yes"}
+{"id": "or3/0", "truth": [true, true, false], "rep": 0, "answer": "yes"}
+{"id": "or3/0", "truth": [true, true, false], "rep": 1, "answer": "yes"}
+{"id": "or3/0", "truth": [true, true, false], "rep": 2, "answer": "yes"}
+{"id": "or3/0", "truth": [true, false, true], "rep": 0, "answer": "yes"}
+{"id": "or3/0", "truth": [true, false, true], "rep": 1, "answer": "yes"}
+{"id": "or3/0", "truth": [true, false, true], "rep": 2, "answer": "yes"}
+{"id": "or3/0", "truth": [true, false, false], "rep": 0, "answer": "yes"}
+{"id": "or3/0", "truth": [true, false, false], "rep": 1, "answer": "yes"}
+{"id": "or3/0", "truth": [true, false, false], "rep": 2, "answer": "yes"}
+{"id": "or3/0", "truth": [false, true, true], "rep": 0, "answer": "yes"}
+{"id": "or3/0", "truth": [false, true, true], "rep": 1, "answer": "yes"}
+{"id": "or3/0", "truth": [false, true, true], "rep": 2, "answer": "yes"}
+{"id": "or3/0", "truth": [false, true, false], "rep": 0, "answer": "yes"}
+{"id": "or3/0", "truth": [false, true, false], "rep": 1, "answer": "yes"}
+{"id": "or3/0", "truth": [false, true, false], "rep": 2, "answer": "no"}
+{"id": "or3/0", "truth": [false, false, true], "rep": 0, "answer": "yes"}
+{"id": "or3/0", "truth": [false, false, true], "rep": 1, "answer": "yes"}
+{"id": "or3/0", "truth": [false, false, true], "rep": 2, "answer": "yes"}
+{"id": "or3/0", "truth": [false, false, false], "rep": 0, "answer": "no"}
+{"id": "or3/0", "truth": [false, false, false], "rep": 1, "answer": "no"}
+{"id": "or3/0", "truth": [false, false, false], "rep": 2, "answer": "no"}
+{"id": "or3/1", "truth": [true, true, true], "rep": 0, "answer": "yes"}
+{"id": "or3/1", "truth": [true, true, true], "rep": 1, "answer": "yes"}
+{"id": "or3/1", "truth": [true, true, true], "rep": 2, "answer": "yes"}
+{"id": "or3/1", "truth": [true, true, false], "rep": 0, "answer": "yes"}
+{"id": "or3/1", "truth": [true, true, false], "rep": 1, "answer": "yes"}
+{"id": "or3/1", "truth": [true, true, false], "rep": 2, "answer": "yes"}
+{"id": "or3/1", "truth": [true, false, true], "rep": 0, "answer": "yes"}
+{"id": "or3/1", "truth": [true, false, true], "rep": 1, "answer": "yes"}
+{"id": "or3/1", "truth": [true, false, true], "rep": 2, "answer": "yes"}
+{"id": "or3/1", "truth": [true, false, false], "rep": 0, "answer": "yes"}
+{"id": "or3/1", "truth": [true, false, false], "rep": 1, "answer": "yes"}
+{"id": "or3/1", "truth": [true, false, false], "rep": 2, "answer": "yes"}
+{"id": "or3/1", "truth": [false, true, true], "rep": 0, "answer": "yes"}
+{"id": "or3/1", "truth": [false, true, true], "rep": 1, "answer": "yes"}
+{"id": "or3/1", "truth": [false, true, true], "rep": 2, "answer": "yes"}
+{"id": "or3/1", "truth": [false, true, false], "rep": 0, "answer": "yes"}
+{"id": "or3/1", "truth": [false, true, false], "rep": 1, "answer": "yes"}
+{"id": "or3/1", "truth": [false, true, false], "rep": 2, "answer": "yes"}
+{"id": "or3/1", "truth": [false, false, true], "rep": 0, "answer": "yes"}
+{"id": "or3/1", "truth": [false, false, true], "rep": 1, "answer": "yes"}
+{"id": "or3/1", "truth": [false, false, true], "rep": 2, "answer": "yes"}
+{"id": "or3/1", "truth": [false, false, false], "rep": 0, "answer": "no"}
+{"id": "or3/1", "truth": [false, false, false], "rep": 1, "answer": "no"}
+{"id": "or3/1", "truth": [false, false, false], "rep": 2, "answer": "no"}
+{"id": "or3/2", "truth": [true, true, true], "rep": 0, "answer": "yes"}
+{"id": "or3/2", "truth": [true, true, true], "rep": 1, "answer": "yes"}
+{"id": "or3/2", "truth": [true, true, true], "rep": 2, "answer": "yes"}
+{"id": "or3/2", "truth": [true, true, false], "rep": 0, "answer": "yes"}
+{"id": "or3/2", "truth": [true, true, false], "rep": 1, "answer": "yes"}
+{"id": "or3/2", "truth": [true, true, false], "rep": 2, "answer": "yes"}
+{"id": "or3/2", "truth": [true, false, true], "rep": 0, "answer": "yes"}
+{"id": "or3/2", "truth": [true, false, true], "rep": 1, "answer": "yes"}
+{"id": "or3/2", "truth": [true, false, true], "rep": 2, "answer": "yes"}
+{"id": "or3/2", "truth": [true, false, false], "rep": 0, "answer": "yes"}
+{"id": "or3/2", "truth": [true, false, false], "rep": 1, "answer": "yes"}
+{"id": "or3/2", "truth": [true, false, false], "rep": 2, "answer": "yes"}
+{"id": "or3/2", "truth": [false, true, true], "rep": 0, "answer": "yes"}
+{"id": "or3/2", "truth": [false, true, true], "rep": 1, "answer": "yes"}
+{"id": "or3/2", "truth": [false, true, true], "rep": 2, "answer": "yes"}
+{"id": "or3/2", "truth": [false, true, false], "rep": 0, "answer": "yes"}
+{"id": "or3/2", "truth": [false, true, false], "rep": 1, "answer": "yes"}
+{"id": "or3/2", "truth": [false, true, false], "rep": 2, "answer": "yes"}
+{"id": "or3/2", "truth": [false, false, true], "rep": 0, "answer": "yes"}
+{"id": "or3/2", "truth": [false, false, true], "rep": 1, "answer": "yes"}
+{"id": "or3/2", "truth": [false, false, true], "rep": 2, "answer": "yes"}
+{"id": "or3/2", "truth": [false, false, false], "rep": 0, "answer": "no"}
+{"id": "or3/2", "truth": [false, false, false], "rep": 1, "answer": "no"}
+{"id": "or3/2", "truth": [false, false, false], "rep": 2, "answer": "no"}
+{"id": "or3/3", "truth": [true, true, true], "rep": 0, "answer": "yes"}
+{"id": "or3/3", "truth": [true, true, true], "rep": 1, "answer": "yes"}
+{"id": "or3/3", "truth": [true, true, true], "rep": 2, "answer": "yes"}
+{"id": "or3/3", "truth": [true, true, false], "rep": 0, "answer": "yes"}
+{"id": "or3/3", "truth": [true, true, false], "rep": 1, "answer": "yes"}
+{"id": "or3/3", "truth": [true, true, false], "rep": 2, "answer": "yes"}
+{"id": "or3/3", "truth": [true, false, true], "rep": 0, "answer": "yes"}
+{"id": "or3/3", "truth": [true, false, true], "rep": 1, "answer": "yes"}
+{"id": "or3/3", "truth": [true, false, true], "rep": 2, "answer": "yes"}
+{"id": "or3/3", "truth": [true, false, false], "rep": 0, "answer": "yes"}
+{"id": "or3/3", "truth": [true, false, false], "rep": 1, "answer": "yes"}
+{"id": "or3/3", "truth": [true, false, false], "rep": 2, "answer": "yes"}
+{"id": "or3/3", "truth": [false, true, true], "rep": 0, "answer": "yes"}
+{"id": "or3/3", "truth": [false, true, true], "rep": 1, "answer": "yes"}
+{"id": "or3/3", "truth": [false, true, true], "rep": 2, "answer": "yes"}
+{"id": "or3/3", "truth": [false, true, false], "rep": 0, "answer": "yes"}
+{"id": "or3/3", "truth": [false, true, false], "rep": 1, "answer": "yes"}
+{"id": "or3/3", "truth": [false, true, false], "rep": 2, "answer": "yes"}
+{"id": "or3/3", "truth": [false, false, true], "rep": 0, "answer": "yes"}
+{"id": "or3/3", "truth": [false, false, true], "rep": 1, "answer": "yes"}
+{"id": "or3/3", "truth": [false, false, true], "rep": 2, "answer": "yes"}
+{"id": "or3/3", "truth": [false, false, false], "rep": 0, "answer": "no"}
+{"id": "or3/3", "truth": [false, false, false], "rep": 1, "answer": "no"}
+{"id": "or3/3", "truth": [false, false, false], "rep": 2, "answer": "no"}
+{"id": "or3/4", "truth": [true, true, true], "rep": 0, "answer": "yes"}
+{"id": "or3/4", "truth": [true, true, true], "rep": 1, "answer": "yes"}
+{"id": "or3/4", "truth": [true, true, true], "rep": 2, "answer": "yes"}
+{"id": "or3/4", "truth": [true, true, false], "rep": 0, "answer": "yes"}
+{"id": "or3/4", "truth": [true, true, false], "rep": 1, "answer": "yes"}
+{"id": "or3/4", "truth": [true, true, false], "rep": 2, "answer": "yes"}
+{"id": "or3/4", "truth": [true, false, true], "rep": 0, "answer": "yes"}
+{"id": "or3/4", "truth": [true, false, true], "rep": 1, "answer": "yes"}
+{"id": "or3/4", "truth": [true, false, true], "rep": 2, "answer": "yes"}
+{"id": "or3/4", "truth": [true, false, false], "rep": 0, "answer": "yes"}
+{"id": "or3/4", "truth": [true, false, false], "rep": 1, "answer": "yes"}
+{"id": "or3/4", "truth": [true, false, false], "rep": 2, "answer": "yes"}
+{"id": "or3/4", "truth": [false, true, true], "rep": 0, "answer": "yes"}
+{"id": "or3/4", "truth": [false, true, true], "rep": 1, "answer": "yes"}
+{"id": "or3/4", "truth": [false, true, true], "rep": 2, "answer": "yes"}
+{"id": "or3/4", "truth": [false, true, false], "rep": 0, "answer": "yes"}
+{"id": "or3/4", "truth": [false, true, false], "rep": 1, "answer": "yes"}
+{"id": "or3/4", "truth": [false, true, false], "rep": 2, "answer": "yes"}
+{"id": "or3/4", "truth": [false, false, true], "rep": 0, "answer": "yes"}
+{"id": "or3/4", "truth": [false, false, true], "rep": 1, "answer": "yes"}
+{"id": "or3/4", "truth": [false, false, true], "rep": 2, "answer": "yes"}
+{"id": "or3/4", "truth": [false, false, false], "rep": 0, "answer": "no"}
+{"id": "or3/4", "truth": [false, false, false], "rep": 1, "answer": "no"}
+{"id": "or3/4", "truth": [false, false, false], "rep": 2, "answer": "no"}
+{"id": "or3/5", "truth": [true, true, true], "rep": 0, "answer": "yes"}
+{"id": "or3/5", "truth": [true, true, true], "rep": 1, "answer": "yes"}
+{"id": "or3/5", "truth": [true, true, true], "rep": 2, "answer": "yes"}
+{"id": "or3/5", "truth": [true, true, false], "rep": 0, "answer": "yes"}
+{"id": "or3/5", "truth": [true, true, false], "rep": 1, "answer": "yes"}
+{"id": "or3/5", "truth": [true, true, false], "rep": 2, "answer": "yes"}
+{"id": "or3/5", "truth": [true, false, true], "rep": 0, "answer": "yes"}
+{"id": "or3/5", "truth": [true, false, true], "rep": 1, "answer": "yes"}
+{"id": "or3/5", "truth": [true, false, true], "rep": 2, "answer": "yes"}
+{"id": "or3/5", "truth": [true, false, false], "rep": 0, "answer": "yes"}
+{"id": "or3/5", "truth": [true, false, false], "rep": 1, "answer": "yes"}
+{"id": "or3/5", "truth": [true, false, false], "rep": 2, "answer": "yes"}
+{"id": "or3/5", "truth": [false, true, true], "rep": 0, "answer": "yes"}
+{"id": "or3/5", "truth": [false, true, true], "rep": 1, "answer": "yes"}
+{"id": "or3/5", "truth": [false, true, true], "rep": 2, "answer": "yes"}
+{"id": "or3/5", "truth": [false, true, false], "rep": 0, "answer": "yes"}
+{"id": "or3/5", "truth": [false, true, false], "rep": 1, "answer": "yes"}
+{"id": "or3/5", "truth": [false, true, false], "rep": 2, "answer": "yes"}
+{"id": "or3/5", "truth": [false, false, true], "rep": 0, "answer": "yes"}
+{"id": "or3/5", "truth": [false, false, true], "rep": 1, "answer": "yes"}
+{"id": "or3/5", "truth": [false, false, true], "rep": 2, "answer": "yes"}
+{"id": "or3/5", "truth": [false, false, false], "rep": 0, "answer": "no"}
+{"id": "or3/5", "truth": [false, false, false], "rep": 1, "answer": "no"}
+{"id": "or3/5", "truth": [false, false, false], "rep": 2, "answer": "no"}
+{"id": "or3/6", "truth": [true, true, true], "rep": 0, "answer": "yes"}
+{"id": "or3/6", "truth": [true, true, true], "rep": 1, "answer": "yes"}
+{"id": "or3/6", "truth": [true, true, true], "rep": 2, "answer": "yes"}
+{"id": "or3/6", "truth": [true, true, false], "rep": 0, "answer": "yes"}
+{"id": "or3/6", "truth": [true, true, false], "rep": 1, "answer": "yes"}
+{"id": "or3/6", "truth": [true, true, false], "rep": 2, "answer": "yes"}
+{"id": "or3/6", "truth": [true, false, true], "rep": 0, "answer": "yes"}
+{"id": "or3/6", "truth": [true, false, true], "rep": 1, "answer": "yes"}
+{"id": "or3/6", "truth": [true, false, true], "rep": 2, "answer": "yes"}
+{"id": "or3/6", "truth": [true, false, false], "rep": 0, "answer": "yes"}
+{"id": "or3/6", "truth": [true, false, false], "rep": 1, "answer": "yes"}
+{"id": "or3/6", "truth": [true, false, false], "rep": 2, "answer": "yes"}
+{"id": "or3/6", "truth": [false, true, true], "rep": 0, "answer": "yes"}
+{"id": "or3/6", "truth": [false, true, true], "rep": 1, "answer": "yes"}
+{"id": "or3/6", "truth": [false, true, true], "rep": 2, "answer": "yes"}
+{"id": "or3/6", "truth": [false, true, false], "rep": 0, "answer": "yes"}
+{"id": "or3/6", "truth": [false, true, false], "rep": 1, "answer": "yes"}
+{"id": "or3/6", "truth": [false, true, false], "rep": 2, "answer": "yes"}
+{"id": "or3/6", "truth": [false, false, true], "rep": 0, "answer": "yes"}
+{"id": "or3/6", "truth": [false, false, true], "rep": 1, "answer": "yes"}
+{"id": "or3/6", "truth": [false, false, true], "rep": 2, "answer": "yes"}
+{"id": "or3/6", "truth": [false, false, false], "rep": 0, "answer": "no"}
+{"id": "or3/6", "truth": [false, false, false], "rep": 1, "answer": "no"}
+{"id": "or3/6", "truth": [false, false, false], "rep": 2, "answer": "no"}
+{"id": "or3/7", "truth": [true, true, true], "rep": 0, "answer": "yes"}
+{"id": "or3/7", "truth": [true, true, true], "rep": 1, "answer": "yes"}
+{"id": "or3/7", "truth": [true, true, true], "rep": 2, "answer": "yes"}
+{"id": "or3/7", "truth": [true, true, false], "rep": 0, "answer": "yes"}
+{"id": "or3/7", "truth": [true, true, false], "rep": 1, "answer": "yes"}
+{"id": "or3/7", "truth": [true, true, false], "rep": 2, "answer": "yes"}
+{"id": "or3/7", "truth": [true, false, true], "rep": 0, "answer": "yes"}
+{"id": "or3/7", "truth": [true, false, true], "rep": 1, "answer": "yes"}
+{"id": "or3/7", "truth": [true, false, true], "rep": 2, "answer": "yes"}
+{"id": "or3/7", "truth": [true, false, false], "rep": 0, "answer": "yes"}
+{"id": "or3/7", "truth": [true, false, false], "rep": 1, "answer": "yes"}
+{"id": "or3/7", "truth": [true, false, false], "rep": 2, "answer": "yes"}
+{"id": "or3/7", "truth": [false, true, true], "rep": 0, "answer": "yes"}
+{"id": "or3/7", "truth": [false, true, true], "rep": 1, "answer": "yes"}
+{"id": "or3/7", "truth": [false, true, true], "rep": 2, "answer": "yes"}
+{"id": "or3/7", "truth": [false, true, false], "rep": 0, "answer": "yes"}
+{"id": "or3/7", "truth": [false, true, false], "rep": 1, "answer": "yes"}
+{"id": "or3/7", "truth": [false, true, false], "rep": 2, "answer": "yes"}
+{"id": "or3/7", "truth": [false, false, true], "rep": 0, "answer": "yes"}
+{"id": "or3/7", "truth": [false, false, true], "rep": 1, "answer": "yes"}
+{"id": "or3/7", "truth": [false, false, true], "rep": 2, "answer": "yes"}
+{"id": "or3/7", "truth": [false, false, false], "rep": 0, "answer": "no"}
+{"id": "or3/7", "truth": [false, false, false], "rep": 1, "answer": "no"}
+{"id": "or3/7", "truth": [false, false, false], "rep": 2, "answer": "no"}
+{"id": "two3/0", "truth": [true, true, true], "rep": 0, "answer": "yes"}
+{"id": "two3/0", "truth": [true, true, true], "rep": 1, "answer": "yes"}
+{"id": "two3/0", "truth": [true, true, true], "rep": 2, "answer": "yes"}
+{"id": "two3/0", "truth": [true, true, false], "rep": 0, "answer": "yes"}
+{"id": "two3/0", "truth": [true, true, false], "rep": 1, "answer": "yes"}
+{"id": "two3/0", "truth": [true, true, false], "rep": 2, "answer": "yes"}
+{"id": "two3/0", "truth": [true, false, true], "rep": 0, "answer": "yes"}
+{"id": "two3/0", "truth": [true, false, true], "rep": 1, "answer": "yes"}
+{"id": "two3/0", "truth": [true, false, true], "rep": 2, "answer": "yes"}
+{"id": "two3/0", "truth": [true, false, false], "rep": 0, "answer": "yes"}
+{"id": "two3/0", "truth": [true, false, false], "rep": 1, "answer": "no"}
+{"id": "two3/0", "truth": [true, false, false], "rep": 2, "answer": "no"}
+{"id": "two3/0", "truth": [false, true, true], "rep": 0, "answer": "no"}
+{"id": "two3/0", "truth": [false, true, true], "rep": 1, "answer": "yes"}
+{"id": "two3/0", "truth": [false, true, true], "rep": 2, "answer": "yes"}
+{"id": "two3/0", "truth": [false, true, false], "rep": 0, "answer": "no"}
+{"id": "two3/0", "truth": [false, true, false], "rep": 1, "answer": "yes"}
+{"id": "two3/0", "truth": [false, true, false], "rep": 2, "answer": "yes"}
+{"id": "two3/0", "truth": [false, false, true], "rep": 0, "answer": "no"}
+{"id": "two3/0", "truth": [false, false, true], "rep": 1, "answer": "no"}
+{"id": "two3/0", "truth": [false, false, true], "rep": 2, "answer": "no"}
+{"id": "two3/0", "truth": [false, false, false], "rep": 0, "answer": "no"}
+{"id": "two3/0", "truth": [false, false, false], "rep": 1, "answer": "no"}
+{"id": "two3/0", "truth": [false, false, false], "rep": 2, "answer": "no"}
+{"id": "two3/1", "truth": [true, true, true], "rep": 0, "answer": "yes"}
+{"id": "two3/1", "truth": [true, true, true], "rep": 1, "answer": "yes"}
+{"id": "two3/1", "truth": [true, true, true], "rep": 2, "answer": "yes"}
+{"id": "two3/1", "truth": [true, true, false], "rep": 0, "answer": "yes"}
+{"id": "two3/1", "truth": [true, true, false], "rep": 1, "answer": "yes"}
+{"id": "two3/1", "truth": [true, true, false], "rep": 2, "answer": "yes"}
+{"id": "two3/1", "truth": [true, false, true], "rep": 0, "answer": "yes"}
+{"id": "two3/1", "truth": [true, false, true], "rep": 1, "answer": "yes"}
+{"id": "two3/1", "truth": [true, false, true], "rep": 2, "answer": "yes"}
+{"id": "two3/1", "truth": [true, false, false], "rep": 0, "answer": "no"}
+{"id": "two3/1", "truth": [true, false, false], "rep": 1, "answer": "yes"}
+{"id": "two3/1", "truth": [true, false, false], "rep": 2, "answer": "yes"}
+{"id": "two3/1", "truth": [false, true, true], "rep": 0, "answer": "yes"}
+{"id": "two3/1", "truth": [false, true, true], "rep": 1, "answer": "yes"}
+{"id": "two3/1", "truth": [false, true, true], "rep": 2, "answer": "yes"}
+{"id": "two3/1", "truth": [false, true, false], "rep": 0, "answer": "yes"}
+{"id": "two3/1", "truth": [false, true, false], "rep": 1, "answer": "yes"}
+{"id": "two3/1", "truth": [false, true, false], "rep": 2, "answer": "yes"}
+{"id": "two3/1", "truth": [false, false, true], "rep": 0, "answer": "yes"}
+{"id": "two3/1", "truth": [false, false, true], "rep": 1, "answer": "no"}
+{"id": "two3/1", "truth": [false, false, true], "rep": 2, "answer": "yes"}
+{"id": "two3/1", "truth": [false, false, false], "rep": 0, "answer": "no"}
+{"id": "two3/1", "truth": [false, false, false], "rep": 1, "answer": "no"}
+{"id": "two3/1", "truth": [false, false, false], "rep": 2, "answer": "no"}
+{"id": "two3/2", "truth": [true, true, true], "rep": 0, "answer": "yes"}
+{"id": "two3/2", "truth": [true, true, true], "rep": 1, "answer": "yes"}
+{"id": "two3/2", "truth": [true, true, true], "rep": 2, "answer": "yes"}
+{"id": "two3/2", "truth": [true, true, false], "rep": 0, "answer": "yes"}
+{"id": "two3/2", "truth": [true, true, false], "rep": 1, "answer": "yes"}
+{"id": "two3/2", "truth": [true, true, false], "rep": 2, "answer": "yes"}
+{"id": "two3/2", "truth": [true, false, true], "rep": 0, "answer": "yes"}
+{"id": "two3/2", "truth": [true, false, true], "rep": 1, "answer": "yes"}
+{"id": "two3/2", "truth": [true, false, true], "rep": 2, "answer": "yes"}
+{"id": "two3/2", "truth": [true, false, false], "rep": 0, "answer": "no"}
+{"id": "two3/2", "truth": [true, false, false], "rep": 1, "answer": "no"}
+{"id": "two3/2", "truth": [true, false, false], "rep": 2, "answer": "no"}
+{"id": "two3/2", "truth": [false, true, true], "rep": 0, "answer": "no"}
+{"id": "two3/2", "truth": [false, true, true], "rep": 1, "answer": "yes"}
+{"id": "two3/2", "truth": [false, true, true], "rep": 2, "answer": "yes"}
+{"id": "two3/2", "truth": [false, true, false], "rep": 0, "answer": "no"}
+{"id": "two3/2", "truth": [false, true, false], "rep": 1, "answer": "no"}
+{"id": "two3/2", "truth": [false, true, false], "rep": 2, "answer": "no"}
+{"id": "two3/2", "truth": [false, false, true], "rep": 0, "answer": "no"}
+{"id": "two3/2", "truth": [false, false, true], "rep": 1, "answer": "no"}
+{"id": "two3/2", "truth": [false, false, true], "rep": 2, "answer": "no"}
+{"id": "two3/2", "truth": [false, false, false], "rep": 0, "answer": "no"}
+{"id": "two3/2", "truth": [false, false, false], "rep": 1, "answer": "no"}
+{"id": "two3/2", "truth": [false, false, false], "rep": 2, "answer": "no"}
+{"id": "two3/3", "truth": [true, true, true], "rep": 0, "answer": "yes"}
+{"id": "two3/3", "truth": [true, true, true], "rep": 1, "answer": "yes"}
+{"id": "two3/3", "truth": [true, true, true], "rep": 2, "answer": "yes"}
+{"id": "two3/3", "truth": [true, true, false], "rep": 0, "answer": "yes"}
+{"id": "two3/3", "truth": [true, true, false], "rep": 1, "answer": "yes"}
+{"id": "two3/3", "truth": [true, true, false], "rep": 2, "answer": "yes"}
+{"id": "two3/3", "truth": [true, false, true], "rep": 0, "answer": "yes"}
+{"id": "two3/3", "truth": [true, false, true], "rep": 1, "answer": "yes"}
+{"id": "two3/3", "truth": [true, false, true], "rep": 2, "answer": "yes"}
+{"id": "two3/3", "truth": [true, false, false], "rep": 0, "answer": "yes"}
+{"id": "two3/3", "truth": [true, false, false], "rep": 1, "answer": "no"}
+{"id": "two3/3", "truth": [true, false, false], "rep": 2, "answer": "no"}
+{"id": "two3/3", "truth": [false, true, true], "rep": 0, "answer": "yes"}
+{"id": "two3/3", "truth": [false, true, true], "rep": 1, "answer": "yes"}
+{"id": "two3/3", "truth": [false, true, true], "rep": 2, "answer": "no"}
+{"id": "two3/3", "truth": [false, true, false], "rep": 0, "answer": "no"}
+{"id": "two3/3", "truth": [false, true, false], "rep": 1, "answer": "no"}
+{"id": "two3/3", "truth": [false, true, false], "rep": 2, "answer": "yes"}
+{"id": "two3/3", "truth": [false, false, true], "rep": 0, "answer": "no"}
+{"id": "two3/3", "truth": [false, false, true], "rep": 1, "answer": "no"}
+{"id": "two3/3", "truth": [false, false, true], "rep": 2, "answer": "no"}
+{"id": "two3/3", "truth": [false, false, false], "rep": 0, "answer": "no"}
+{"id": "two3/3", "truth": [false, false, false], "rep": 1, "answer": "no"}
+{"id": "two3/3", "truth": [false, false, false], "rep": 2, "answer": "no"}
+{"id": "two3/4", "truth": [true, true, true], "rep": 0, "answer": "yes"}
+{"id": "two3/4", "truth": [true, true, true], "rep": 1, "answer": "yes"}
+{"id": "two3/4", "truth": [true, true, true], "rep": 2, "answer": "yes"}
+{"id": "two3/4", "truth": [true, true, false], "rep": 0, "answer": "yes"}
+{"id": "two3/4", "truth": [true, true, false], "rep": 1, "answer": "yes"}
+{"id": "two3/4", "truth": [true, true, false], "rep": 2, "answer": "yes"}
+{"id": "two3/4", "truth": [true, false, true], "rep": 0, "answer": "yes"}
+{"id": "two3/4", "truth": [true, false, true], "rep": 1, "answer": "yes"}
+{"id": "two3/4", "truth": [true, false, true], "rep": 2, "answer": "yes"}
+{"id": "two3/4", "truth": [true, false, false], "rep": 0, "answer": "yes"}
+{"id": "two3/4", "truth": [true, false, false], "rep": 1, "answer": "yes"}
+{"id": "two3/4", "truth": [true, false, false], "rep": 2, "answer": "yes"}
+{"id": "two3/4", "truth": [false, true, true], "rep": 0, "answer": "yes"}
+{"id": "two3/4", "truth": [false, true, true], "rep": 1, "answer": "yes"}
+{"id": "two3/4", "truth": [false, true, true], "rep": 2, "answer": "yes"}
+{"id": "two3/4", "truth": [false, true, false], "rep": 0, "answer": "no"}
+{"id": "two3/4", "truth": [false, true, false], "rep": 1, "answer": "no"}
+{"id": "two3/4", "truth": [false, true, false], "rep": 2, "answer": "no"}
+{"id": "two3/4", "truth": [false, false, true], "rep": 0, "answer": "no"}
+{"id": "two3/4", "truth": [false, false, true], "rep": 1, "answer": "no"}
+{"id": "two3/4", "truth": [false, false, true], "rep": 2, "answer": "no"}
+{"id": "two3/4", "truth": [false, false, false], "rep": 0, "answer": "no"}
+{"id": "two3/4", "truth": [false, false, false], "rep": 1, "answer": "no"}
+{"id": "two3/4", "truth": [false, false, false], "rep": 2, "answer": "no"}
+{"id": "two3/5", "truth": [true, true, true], "rep": 0, "answer": "yes"}
+{"id": "two3/5", "truth": [true, true, true], "rep": 1, "answer": "yes"}
+{"id": "two3/5", "truth": [true, true, true], "rep": 2, "answer": "yes"}
+{"id": "two3/5", "truth": [true, true, false], "rep": 0, "answer": "yes"}
+{"id": "two3/5", "truth": [true, true, false], "rep": 1, "answer": "yes"}
+{"id": "two3/5", "truth": [true, true, false], "rep": 2, "answer": "yes"}
+{"id": "two3/5", "truth": [true, false, true], "rep": 0, "answer": "yes"}
+{"id": "two3/5", "truth": [true, false, true], "rep": 1, "answer": "yes"}
+{"id": "two3/5", "truth": [true, false, true], "rep": 2, "answer": "yes"}
+{"id": "two3/5", "truth": [true, false, false], "rep": 0, "answer": "yes"}
+{"id": "two3/5", "truth": [true, false, false], "rep": 1, "answer": "no"}
+{"id": "two3/5", "truth": [true, false, false], "rep": 2, "answer": "no"}
+{"id": "two3/5", "truth": [false, true, true], "rep": 0, "answer": "yes"}
+{"id": "two3/5", "truth": [false, true, true], "rep": 1, "answer": "yes"}
+{"id": "two3/5", "truth": [false, true, true], "rep": 2, "answer": "no"}
+{"id": "two3/5", "truth": [false, true, false], "rep": 0, "answer": "yes"}
+{"id": "two3/5", "truth": [false, true, false], "rep": 1, "answer": "yes"}
+{"id": "two3/5", "truth": [false, true, false], "rep": 2, "answer": "no"}
+{"id": "two3/5", "truth": [false, false, true], "rep": 0, "answer": "no"}
+{"id": "two3/5", "truth": [false, false, true], "rep": 1, "answer": "no"}
+{"id": "two3/5", "truth": [false, false, true], "rep": 2, "answer": "no"}
+{"id": "two3/5", "truth": [false, false, false], "rep": 0, "answer": "no"}
+{"id": "two3/5", "truth": [false, false, false], "rep": 1, "answer": "no"}
+{"id": "two3/5", "truth": [false, false, false], "rep": 2, "answer": "no"}
+{"id": "two3/6", "truth": [true, true, true], "rep": 0, "answer": "yes"}
+{"id": "two3/6", "truth": [true, true, true], "rep": 1, "answer": "yes"}
+{"id": "two3/6", "truth": [true, true, true], "rep": 2, "answer": "yes"}
+{"id": "two3/6", "truth": [true, true, false], "rep": 0, "answer": "yes"}
+{"id": "two3/6", "truth": [true, true, false], "rep": 1, "answer": "yes"}
+{"id": "two3/6", "truth": [true, true, false], "rep": 2, "answer": "yes"}
+{"id": "two3/6", "truth": [true, false, true], "rep": 0, "answer": "yes"}
+{"id": "two3/6", "truth": [true, false, true], "rep": 1, "answer": "yes"}
+{"id": "two3/6", "truth": [true, false, true], "rep": 2, "answer": "yes"}
+{"id": "two3/6", "truth": [true, false, false], "rep": 0, "answer": "yes"}
+{"id": "two3/6", "truth": [true, false, false], "rep": 1, "answer": "yes"}
+{"id": "two3/6", "truth": [true, false, false], "rep": 2, "answer": "yes"}
+{"id": "two3/6", "truth": [false, true, true], "rep": 0, "answer": "yes"}
+{"id": "two3/6", "truth": [false, true, true], "rep": 1, "answer": "yes"}
+{"id": "two3/6", "truth": [false, true, true], "rep": 2, "answer": "yes"}
+{"id": "two3/6", "truth": [false, true, false], "rep": 0, "answer": "yes"}
+{"id": "two3/6", "truth": [false, true, false], "rep": 1, "answer": "no"}
+{"id": "two3/6", "truth": [false, true, false], "rep": 2, "answer": "yes"}
+{"id": "two3/6", "truth": [false, false, true], "rep": 0, "answer": "no"}
+{"id": "two3/6", "truth": [false, false, true], "rep": 1, "answer": "no"}
+{"id": "two3/6", "truth": [false, false, true], "rep": 2, "answer": "no"}
+{"id": "two3/6", "truth": [false, false, false], "rep": 0, "answer": "no"}
+{"id": "two3/6", "truth": [false, false, false], "rep": 1, "answer": "no"}
+{"id": "two3/6", "truth": [false, false, false], "rep": 2, "answer": "no"}
+{"id": "two3/7", "truth": [true, true, true], "rep": 0, "answer": "yes"}
+{"id": "two3/7", "truth": [true, true, true], "rep": 1, "answer": "yes"}
+{"id": "two3/7", "truth": [true, true, true], "rep": 2, "answer": "yes"}
+{"id": "two3/7", "truth": [true, true, false], "rep": 0, "answer": "yes"}
+{"id": "two3/7", "truth": [true, true, false], "rep": 1, "answer": "yes"}
+{"id": "two3/7", "truth": [true, true, false], "rep": 2, "answer": "yes"}
+{"id": "two3/7", "truth": [true, false, true], "rep": 0, "answer": "yes"}
+{"id": "two3/7", "truth": [true, false, true], "rep": 1, "answer": "yes"}
+{"id": "two3/7", "truth": [true, false, true], "rep": 2, "answer": "yes"}
+{"id": "two3/7", "truth": [true, false, false], "rep": 0, "answer": "yes"}
+{"id": "two3/7", "truth": [true, false, false], "rep": 1, "answer": "yes"}
+{"id": "two3/7", "truth": [true, false, false], "rep": 2, "answer": "yes"}
+{"id": "two3/7", "truth": [false, true, true], "rep": 0, "answer": "yes"}
+{"id": "two3/7", "truth": [false, true, true], "rep": 1, "answer": "yes"}
+{"id": "two3/7", "truth": [false, true, true], "rep": 2, "answer": "yes"}
+{"id": "two3/7", "truth": [false, true, false], "rep": 0, "answer": "yes"}
+{"id": "two3/7", "truth": [false, true, false], "rep": 1, "answer": "yes"}
+{"id": "two3/7", "truth": [false, true, false], "rep": 2, "answer": "yes"}
+{"id": "two3/7", "truth": [false, false, true], "rep": 0, "answer": "no"}
+{"id": "two3/7", "truth": [false, false, true], "rep": 1, "answer": "yes"}
+{"id": "two3/7", "truth": [false, false, true], "rep": 2, "answer": "no"}
+{"id": "two3/7", "truth": [false, false, false], "rep": 0, "answer": "no"}
+{"id": "two3/7", "truth": [false, false, false], "rep": 1, "answer": "no"}
+{"id": "two3/7", "truth": [false, false, false], "rep": 2, "answer": "no"}

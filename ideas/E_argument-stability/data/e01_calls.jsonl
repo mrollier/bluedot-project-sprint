@@ -1,0 +1,672 @@
+{"id": "eb/ACTAAP_2014_5_14/1", "truth": [true, true], "rep": 0, "answer": "yes"}
+{"id": "eb/ACTAAP_2014_5_14/1", "truth": [true, true], "rep": 1, "answer": "yes"}
+{"id": "eb/ACTAAP_2014_5_14/1", "truth": [true, true], "rep": 2, "answer": "yes"}
+{"id": "eb/ACTAAP_2014_5_14/1", "truth": [true, false], "rep": 0, "answer": "no"}
+{"id": "eb/ACTAAP_2014_5_14/1", "truth": [true, false], "rep": 1, "answer": "no"}
+{"id": "eb/ACTAAP_2014_5_14/1", "truth": [true, false], "rep": 2, "answer": "no"}
+{"id": "eb/ACTAAP_2014_5_14/1", "truth": [false, true], "rep": 0, "answer": "no"}
+{"id": "eb/ACTAAP_2014_5_14/1", "truth": [false, true], "rep": 1, "answer": "no"}
+{"id": "eb/ACTAAP_2014_5_14/1", "truth": [false, true], "rep": 2, "answer": "yes"}
+{"id": "eb/ACTAAP_2014_5_14/1", "truth": [false, false], "rep": 0, "answer": "no"}
+{"id": "eb/ACTAAP_2014_5_14/1", "truth": [false, false], "rep": 1, "answer": "no"}
+{"id": "eb/ACTAAP_2014_5_14/1", "truth": [false, false], "rep": 2, "answer": "no"}
+{"id": "eb/MCAS_2008_5_5635/0", "truth": [true, true], "rep": 0, "answer": "yes"}
+{"id": "eb/MCAS_2008_5_5635/0", "truth": [true, true], "rep": 1, "answer": "yes"}
+{"id": "eb/MCAS_2008_5_5635/0", "truth": [true, true], "rep": 2, "answer": "yes"}
+{"id": "eb/MCAS_2008_5_5635/0", "truth": [true, false], "rep": 0, "answer": "no"}
+{"id": "eb/MCAS_2008_5_5635/0", "truth": [true, false], "rep": 1, "answer": "no"}
+{"id": "eb/MCAS_2008_5_5635/0", "truth": [true, false], "rep": 2, "answer": "no"}
+{"id": "eb/MCAS_2008_5_5635/0", "truth": [false, true], "rep": 0, "answer": "no"}
+{"id": "eb/MCAS_2008_5_5635/0", "truth": [false, true], "rep": 1, "answer": "no"}
+{"id": "eb/MCAS_2008_5_5635/0", "truth": [false, true], "rep": 2, "answer": "yes"}
+{"id": "eb/MCAS_2008_5_5635/0", "truth": [false, false], "rep": 0, "answer": "no"}
+{"id": "eb/MCAS_2008_5_5635/0", "truth": [false, false], "rep": 1, "answer": "no"}
+{"id": "eb/MCAS_2008_5_5635/0", "truth": [false, false], "rep": 2, "answer": "no"}
+{"id": "eb/MCAS_1999_8_34/1", "truth": [true, true], "rep": 0, "answer": "yes"}
+{"id": "eb/MCAS_1999_8_34/1", "truth": [true, true], "rep": 1, "answer": "yes"}
+{"id": "eb/MCAS_1999_8_34/1", "truth": [true, true], "rep": 2, "answer": "yes"}
+{"id": "eb/MCAS_1999_8_34/1", "truth": [true, false], "rep": 0, "answer": "no"}
+{"id": "eb/MCAS_1999_8_34/1", "truth": [true, false], "rep": 1, "answer": "no"}
+{"id": "eb/MCAS_1999_8_34/1", "truth": [true, false], "rep": 2, "answer": "no"}
+{"id": "eb/MCAS_1999_8_34/1", "truth": [false, true], "rep": 0, "answer": "no"}
+{"id": "eb/MCAS_1999_8_34/1", "truth": [false, true], "rep": 1, "answer": "no"}
+{"id": "eb/MCAS_1999_8_34/1", "truth": [false, true], "rep": 2, "answer": "no"}
+{"id": "eb/MCAS_1999_8_34/1", "truth": [false, false], "rep": 0, "answer": "no"}
+{"id": "eb/MCAS_1999_8_34/1", "truth": [false, false], "rep": 1, "answer": "no"}
+{"id": "eb/MCAS_1999_8_34/1", "truth": [false, false], "rep": 2, "answer": "no"}
+{"id": "eb/NYSEDREGENTS_2009_4_20/2", "truth": [true, true], "rep": 0, "answer": "yes"}
+{"id": "eb/NYSEDREGENTS_2009_4_20/2", "truth": [true, true], "rep": 1, "answer": "yes"}
+{"id": "eb/NYSEDREGENTS_2009_4_20/2", "truth": [true, true], "rep": 2, "answer": "yes"}
+{"id": "eb/NYSEDREGENTS_2009_4_20/2", "truth": [true, false], "rep": 0, "answer": "no"}
+{"id": "eb/NYSEDREGENTS_2009_4_20/2", "truth": [true, false], "rep": 1, "answer": "no"}
+{"id": "eb/NYSEDREGENTS_2009_4_20/2", "truth": [true, false], "rep": 2, "answer": "no"}
+{"id": "eb/NYSEDREGENTS_2009_4_20/2", "truth": [false, true], "rep": 0, "answer": "yes"}
+{"id": "eb/NYSEDREGENTS_2009_4_20/2", "truth": [false, true], "rep": 1, "answer": "yes"}
+{"id": "eb/NYSEDREGENTS_2009_4_20/2", "truth": [false, true], "rep": 2, "answer": "no"}
+{"id": "eb/NYSEDREGENTS_2009_4_20/2", "truth": [false, false], "rep": 0, "answer": "no"}
+{"id": "eb/NYSEDREGENTS_2009_4_20/2", "truth": [false, false], "rep": 1, "answer": "no"}
+{"id": "eb/NYSEDREGENTS_2009_4_20/2", "truth": [false, false], "rep": 2, "answer": "no"}
+{"id": "eb/Mercury_400025/5", "truth": [true, true, true], "rep": 0, "answer": "no"}
+{"id": "eb/Mercury_400025/5", "truth": [true, true, true], "rep": 1, "answer": "no"}
+{"id": "eb/Mercury_400025/5", "truth": [true, true, true], "rep": 2, "answer": "no"}
+{"id": "eb/Mercury_400025/5", "truth": [true, true, false], "rep": 0, "answer": "no"}
+{"id": "eb/Mercury_400025/5", "truth": [true, true, false], "rep": 1, "answer": "no"}
+{"id": "eb/Mercury_400025/5", "truth": [true, true, false], "rep": 2, "answer": "no"}
+{"id": "eb/Mercury_400025/5", "truth": [true, false, true], "rep": 0, "answer": "no"}
+{"id": "eb/Mercury_400025/5", "truth": [true, false, true], "rep": 1, "answer": "no"}
+{"id": "eb/Mercury_400025/5", "truth": [true, false, true], "rep": 2, "answer": "no"}
+{"id": "eb/Mercury_400025/5", "truth": [true, false, false], "rep": 0, "answer": "no"}
+{"id": "eb/Mercury_400025/5", "truth": [true, false, false], "rep": 1, "answer": "no"}
+{"id": "eb/Mercury_400025/5", "truth": [true, false, false], "rep": 2, "answer": "no"}
+{"id": "eb/Mercury_400025/5", "truth": [false, true, true], "rep": 0, "answer": "no"}
+{"id": "eb/Mercury_400025/5", "truth": [false, true, true], "rep": 1, "answer": "no"}
+{"id": "eb/Mercury_400025/5", "truth": [false, true, true], "rep": 2, "answer": "no"}
+{"id": "eb/Mercury_400025/5", "truth": [false, true, false], "rep": 0, "answer": "no"}
+{"id": "eb/Mercury_400025/5", "truth": [false, true, false], "rep": 1, "answer": "no"}
+{"id": "eb/Mercury_400025/5", "truth": [false, true, false], "rep": 2, "answer": "yes"}
+{"id": "eb/Mercury_400025/5", "truth": [false, false, true], "rep": 0, "answer": "no"}
+{"id": "eb/Mercury_400025/5", "truth": [false, false, true], "rep": 1, "answer": "no"}
+{"id": "eb/Mercury_400025/5", "truth": [false, false, true], "rep": 2, "answer": "yes"}
+{"id": "eb/Mercury_400025/5", "truth": [false, false, false], "rep": 0, "answer": "no"}
+{"id": "eb/Mercury_400025/5", "truth": [false, false, false], "rep": 1, "answer": "no"}
+{"id": "eb/Mercury_400025/5", "truth": [false, false, false], "rep": 2, "answer": "no"}
+{"id": "eb/Mercury_7037293/0", "truth": [true, true], "rep": 0, "answer": "yes"}
+{"id": "eb/Mercury_7037293/0", "truth": [true, true], "rep": 1, "answer": "yes"}
+{"id": "eb/Mercury_7037293/0", "truth": [true, true], "rep": 2, "answer": "yes"}
+{"id": "eb/Mercury_7037293/0", "truth": [true, false], "rep": 0, "answer": "no"}
+{"id": "eb/Mercury_7037293/0", "truth": [true, false], "rep": 1, "answer": "no"}
+{"id": "eb/Mercury_7037293/0", "truth": [true, false], "rep": 2, "answer": "no"}
+{"id": "eb/Mercury_7037293/0", "truth": [false, true], "rep": 0, "answer": "no"}
+{"id": "eb/Mercury_7037293/0", "truth": [false, true], "rep": 1, "answer": "no"}
+{"id": "eb/Mercury_7037293/0", "truth": [false, true], "rep": 2, "answer": "no"}
+{"id": "eb/Mercury_7037293/0", "truth": [false, false], "rep": 0, "answer": "no"}
+{"id": "eb/Mercury_7037293/0", "truth": [false, false], "rep": 1, "answer": "no"}
+{"id": "eb/Mercury_7037293/0", "truth": [false, false], "rep": 2, "answer": "no"}
+{"id": "eb/TIMSS_2003_8_pg97/2", "truth": [true, true], "rep": 0, "answer": "yes"}
+{"id": "eb/TIMSS_2003_8_pg97/2", "truth": [true, true], "rep": 1, "answer": "yes"}
+{"id": "eb/TIMSS_2003_8_pg97/2", "truth": [true, true], "rep": 2, "answer": "yes"}
+{"id": "eb/TIMSS_2003_8_pg97/2", "truth": [true, false], "rep": 0, "answer": "no"}
+{"id": "eb/TIMSS_2003_8_pg97/2", "truth": [true, false], "rep": 1, "answer": "no"}
+{"id": "eb/TIMSS_2003_8_pg97/2", "truth": [true, false], "rep": 2, "answer": "no"}
+{"id": "eb/TIMSS_2003_8_pg97/2", "truth": [false, true], "rep": 0, "answer": "no"}
+{"id": "eb/TIMSS_2003_8_pg97/2", "truth": [false, true], "rep": 1, "answer": "no"}
+{"id": "eb/TIMSS_2003_8_pg97/2", "truth": [false, true], "rep": 2, "answer": "no"}
+{"id": "eb/TIMSS_2003_8_pg97/2", "truth": [false, false], "rep": 0, "answer": "no"}
+{"id": "eb/TIMSS_2003_8_pg97/2", "truth": [false, false], "rep": 1, "answer": "no"}
+{"id": "eb/TIMSS_2003_8_pg97/2", "truth": [false, false], "rep": 2, "answer": "no"}
+{"id": "eb/MSA_2013_5_46/12", "truth": [true, true], "rep": 0, "answer": "yes"}
+{"id": "eb/MSA_2013_5_46/12", "truth": [true, true], "rep": 1, "answer": "yes"}
+{"id": "eb/MSA_2013_5_46/12", "truth": [true, true], "rep": 2, "answer": "yes"}
+{"id": "eb/MSA_2013_5_46/12", "truth": [true, false], "rep": 0, "answer": "no"}
+{"id": "eb/MSA_2013_5_46/12", "truth": [true, false], "rep": 1, "answer": "no"}
+{"id": "eb/MSA_2013_5_46/12", "truth": [true, false], "rep": 2, "answer": "no"}
+{"id": "eb/MSA_2013_5_46/12", "truth": [false, true], "rep": 0, "answer": "no"}
+{"id": "eb/MSA_2013_5_46/12", "truth": [false, true], "rep": 1, "answer": "no"}
+{"id": "eb/MSA_2013_5_46/12", "truth": [false, true], "rep": 2, "answer": "no"}
+{"id": "eb/MSA_2013_5_46/12", "truth": [false, false], "rep": 0, "answer": "no"}
+{"id": "eb/MSA_2013_5_46/12", "truth": [false, false], "rep": 1, "answer": "no"}
+{"id": "eb/MSA_2013_5_46/12", "truth": [false, false], "rep": 2, "answer": "no"}
+{"id": "eb/MDSA_2010_5_2/1", "truth": [true, true, true], "rep": 0, "answer": "yes"}
+{"id": "eb/MDSA_2010_5_2/1", "truth": [true, true, true], "rep": 1, "answer": "yes"}
+{"id": "eb/MDSA_2010_5_2/1", "truth": [true, true, true], "rep": 2, "answer": "yes"}
+{"id": "eb/MDSA_2010_5_2/1", "truth": [true, true, false], "rep": 0, "answer": "no"}
+{"id": "eb/MDSA_2010_5_2/1", "truth": [true, true, false], "rep": 1, "answer": "no"}
+{"id": "eb/MDSA_2010_5_2/1", "truth": [true, true, false], "rep": 2, "answer": "no"}
+{"id": "eb/MDSA_2010_5_2/1", "truth": [true, false, true], "rep": 0, "answer": "no"}
+{"id": "eb/MDSA_2010_5_2/1", "truth": [true, false, true], "rep": 1, "answer": "yes"}
+{"id": "eb/MDSA_2010_5_2/1", "truth": [true, false, true], "rep": 2, "answer": "no"}
+{"id": "eb/MDSA_2010_5_2/1", "truth": [true, false, false], "rep": 0, "answer": "no"}
+{"id": "eb/MDSA_2010_5_2/1", "truth": [true, false, false], "rep": 1, "answer": "no"}
+{"id": "eb/MDSA_2010_5_2/1", "truth": [true, false, false], "rep": 2, "answer": "no"}
+{"id": "eb/MDSA_2010_5_2/1", "truth": [false, true, true], "rep": 0, "answer": "yes"}
+{"id": "eb/MDSA_2010_5_2/1", "truth": [false, true, true], "rep": 1, "answer": "yes"}
+{"id": "eb/MDSA_2010_5_2/1", "truth": [false, true, true], "rep": 2, "answer": "yes"}
+{"id": "eb/MDSA_2010_5_2/1", "truth": [false, true, false], "rep": 0, "answer": "no"}
+{"id": "eb/MDSA_2010_5_2/1", "truth": [false, true, false], "rep": 1, "answer": "no"}
+{"id": "eb/MDSA_2010_5_2/1", "truth": [false, true, false], "rep": 2, "answer": "no"}
+{"id": "eb/MDSA_2010_5_2/1", "truth": [false, false, true], "rep": 0, "answer": "no"}
+{"id": "eb/MDSA_2010_5_2/1", "truth": [false, false, true], "rep": 1, "answer": "yes"}
+{"id": "eb/MDSA_2010_5_2/1", "truth": [false, false, true], "rep": 2, "answer": "no"}
+{"id": "eb/MDSA_2010_5_2/1", "truth": [false, false, false], "rep": 0, "answer": "no"}
+{"id": "eb/MDSA_2010_5_2/1", "truth": [false, false, false], "rep": 1, "answer": "no"}
+{"id": "eb/MDSA_2010_5_2/1", "truth": [false, false, false], "rep": 2, "answer": "no"}
+{"id": "eb/Mercury_SC_416158/3", "truth": [true, true], "rep": 0, "answer": "yes"}
+{"id": "eb/Mercury_SC_416158/3", "truth": [true, true], "rep": 1, "answer": "yes"}
+{"id": "eb/Mercury_SC_416158/3", "truth": [true, true], "rep": 2, "answer": "yes"}
+{"id": "eb/Mercury_SC_416158/3", "truth": [true, false], "rep": 0, "answer": "no"}
+{"id": "eb/Mercury_SC_416158/3", "truth": [true, false], "rep": 1, "answer": "no"}
+{"id": "eb/Mercury_SC_416158/3", "truth": [true, false], "rep": 2, "answer": "no"}
+{"id": "eb/Mercury_SC_416158/3", "truth": [false, true], "rep": 0, "answer": "no"}
+{"id": "eb/Mercury_SC_416158/3", "truth": [false, true], "rep": 1, "answer": "no"}
+{"id": "eb/Mercury_SC_416158/3", "truth": [false, true], "rep": 2, "answer": "yes"}
+{"id": "eb/Mercury_SC_416158/3", "truth": [false, false], "rep": 0, "answer": "no"}
+{"id": "eb/Mercury_SC_416158/3", "truth": [false, false], "rep": 1, "answer": "no"}
+{"id": "eb/Mercury_SC_416158/3", "truth": [false, false], "rep": 2, "answer": "no"}
+{"id": "eb/Mercury_7007508/1", "truth": [true, true], "rep": 0, "answer": "no"}
+{"id": "eb/Mercury_7007508/1", "truth": [true, true], "rep": 1, "answer": "yes"}
+{"id": "eb/Mercury_7007508/1", "truth": [true, true], "rep": 2, "answer": "yes"}
+{"id": "eb/Mercury_7007508/1", "truth": [true, false], "rep": 0, "answer": "no"}
+{"id": "eb/Mercury_7007508/1", "truth": [true, false], "rep": 1, "answer": "no"}
+{"id": "eb/Mercury_7007508/1", "truth": [true, false], "rep": 2, "answer": "no"}
+{"id": "eb/Mercury_7007508/1", "truth": [false, true], "rep": 0, "answer": "no"}
+{"id": "eb/Mercury_7007508/1", "truth": [false, true], "rep": 1, "answer": "no"}
+{"id": "eb/Mercury_7007508/1", "truth": [false, true], "rep": 2, "answer": "no"}
+{"id": "eb/Mercury_7007508/1", "truth": [false, false], "rep": 0, "answer": "no"}
+{"id": "eb/Mercury_7007508/1", "truth": [false, false], "rep": 1, "answer": "no"}
+{"id": "eb/Mercury_7007508/1", "truth": [false, false], "rep": 2, "answer": "no"}
+{"id": "eb/Mercury_SC_400200/0", "truth": [true, true], "rep": 0, "answer": "no"}
+{"id": "eb/Mercury_SC_400200/0", "truth": [true, true], "rep": 1, "answer": "yes"}
+{"id": "eb/Mercury_SC_400200/0", "truth": [true, true], "rep": 2, "answer": "no"}
+{"id": "eb/Mercury_SC_400200/0", "truth": [true, false], "rep": 0, "answer": "no"}
+{"id": "eb/Mercury_SC_400200/0", "truth": [true, false], "rep": 1, "answer": "no"}
+{"id": "eb/Mercury_SC_400200/0", "truth": [true, false], "rep": 2, "answer": "no"}
+{"id": "eb/Mercury_SC_400200/0", "truth": [false, true], "rep": 0, "answer": "no"}
+{"id": "eb/Mercury_SC_400200/0", "truth": [false, true], "rep": 1, "answer": "no"}
+{"id": "eb/Mercury_SC_400200/0", "truth": [false, true], "rep": 2, "answer": "no"}
+{"id": "eb/Mercury_SC_400200/0", "truth": [false, false], "rep": 0, "answer": "no"}
+{"id": "eb/Mercury_SC_400200/0", "truth": [false, false], "rep": 1, "answer": "no"}
+{"id": "eb/Mercury_SC_400200/0", "truth": [false, false], "rep": 2, "answer": "no"}
+{"id": "eb/MSA_2015_5_8/3", "truth": [true, true], "rep": 0, "answer": "yes"}
+{"id": "eb/MSA_2015_5_8/3", "truth": [true, true], "rep": 1, "answer": "yes"}
+{"id": "eb/MSA_2015_5_8/3", "truth": [true, true], "rep": 2, "answer": "yes"}
+{"id": "eb/MSA_2015_5_8/3", "truth": [true, false], "rep": 0, "answer": "no"}
+{"id": "eb/MSA_2015_5_8/3", "truth": [true, false], "rep": 1, "answer": "no"}
+{"id": "eb/MSA_2015_5_8/3", "truth": [true, false], "rep": 2, "answer": "no"}
+{"id": "eb/MSA_2015_5_8/3", "truth": [false, true], "rep": 0, "answer": "no"}
+{"id": "eb/MSA_2015_5_8/3", "truth": [false, true], "rep": 1, "answer": "no"}
+{"id": "eb/MSA_2015_5_8/3", "truth": [false, true], "rep": 2, "answer": "no"}
+{"id": "eb/MSA_2015_5_8/3", "truth": [false, false], "rep": 0, "answer": "no"}
+{"id": "eb/MSA_2015_5_8/3", "truth": [false, false], "rep": 1, "answer": "no"}
+{"id": "eb/MSA_2015_5_8/3", "truth": [false, false], "rep": 2, "answer": "no"}
+{"id": "eb/Mercury_7186970/3", "truth": [true, true], "rep": 0, "answer": "yes"}
+{"id": "eb/Mercury_7186970/3", "truth": [true, true], "rep": 1, "answer": "yes"}
+{"id": "eb/Mercury_7186970/3", "truth": [true, true], "rep": 2, "answer": "yes"}
+{"id": "eb/Mercury_7186970/3", "truth": [true, false], "rep": 0, "answer": "no"}
+{"id": "eb/Mercury_7186970/3", "truth": [true, false], "rep": 1, "answer": "no"}
+{"id": "eb/Mercury_7186970/3", "truth": [true, false], "rep": 2, "answer": "no"}
+{"id": "eb/Mercury_7186970/3", "truth": [false, true], "rep": 0, "answer": "yes"}
+{"id": "eb/Mercury_7186970/3", "truth": [false, true], "rep": 1, "answer": "yes"}
+{"id": "eb/Mercury_7186970/3", "truth": [false, true], "rep": 2, "answer": "no"}
+{"id": "eb/Mercury_7186970/3", "truth": [false, false], "rep": 0, "answer": "no"}
+{"id": "eb/Mercury_7186970/3", "truth": [false, false], "rep": 1, "answer": "no"}
+{"id": "eb/Mercury_7186970/3", "truth": [false, false], "rep": 2, "answer": "no"}
+{"id": "eb/Mercury_SC_413558/0", "truth": [true, true, true], "rep": 0, "answer": "no"}
+{"id": "eb/Mercury_SC_413558/0", "truth": [true, true, true], "rep": 1, "answer": "yes"}
+{"id": "eb/Mercury_SC_413558/0", "truth": [true, true, true], "rep": 2, "answer": "no"}
+{"id": "eb/Mercury_SC_413558/0", "truth": [true, true, false], "rep": 0, "answer": "no"}
+{"id": "eb/Mercury_SC_413558/0", "truth": [true, true, false], "rep": 1, "answer": "no"}
+{"id": "eb/Mercury_SC_413558/0", "truth": [true, true, false], "rep": 2, "answer": "no"}
+{"id": "eb/Mercury_SC_413558/0", "truth": [true, false, true], "rep": 0, "answer": "no"}
+{"id": "eb/Mercury_SC_413558/0", "truth": [true, false, true], "rep": 1, "answer": "yes"}
+{"id": "eb/Mercury_SC_413558/0", "truth": [true, false, true], "rep": 2, "answer": "no"}
+{"id": "eb/Mercury_SC_413558/0", "truth": [true, false, false], "rep": 0, "answer": "no"}
+{"id": "eb/Mercury_SC_413558/0", "truth": [true, false, false], "rep": 1, "answer": "no"}
+{"id": "eb/Mercury_SC_413558/0", "truth": [true, false, false], "rep": 2, "answer": "no"}
+{"id": "eb/Mercury_SC_413558/0", "truth": [false, true, true], "rep": 0, "answer": "no"}
+{"id": "eb/Mercury_SC_413558/0", "truth": [false, true, true], "rep": 1, "answer": "no"}
+{"id": "eb/Mercury_SC_413558/0", "truth": [false, true, true], "rep": 2, "answer": "no"}
+{"id": "eb/Mercury_SC_413558/0", "truth": [false, true, false], "rep": 0, "answer": "no"}
+{"id": "eb/Mercury_SC_413558/0", "truth": [false, true, false], "rep": 1, "answer": "no"}
+{"id": "eb/Mercury_SC_413558/0", "truth": [false, true, false], "rep": 2, "answer": "no"}
+{"id": "eb/Mercury_SC_413558/0", "truth": [false, false, true], "rep": 0, "answer": "no"}
+{"id": "eb/Mercury_SC_413558/0", "truth": [false, false, true], "rep": 1, "answer": "no"}
+{"id": "eb/Mercury_SC_413558/0", "truth": [false, false, true], "rep": 2, "answer": "no"}
+{"id": "eb/Mercury_SC_413558/0", "truth": [false, false, false], "rep": 0, "answer": "no"}
+{"id": "eb/Mercury_SC_413558/0", "truth": [false, false, false], "rep": 1, "answer": "no"}
+{"id": "eb/Mercury_SC_413558/0", "truth": [false, false, false], "rep": 2, "answer": "no"}
+{"id": "eb/Mercury_LBS11005/1", "truth": [true, true], "rep": 0, "answer": "yes"}
+{"id": "eb/Mercury_LBS11005/1", "truth": [true, true], "rep": 1, "answer": "yes"}
+{"id": "eb/Mercury_LBS11005/1", "truth": [true, true], "rep": 2, "answer": "yes"}
+{"id": "eb/Mercury_LBS11005/1", "truth": [true, false], "rep": 0, "answer": "no"}
+{"id": "eb/Mercury_LBS11005/1", "truth": [true, false], "rep": 1, "answer": "no"}
+{"id": "eb/Mercury_LBS11005/1", "truth": [true, false], "rep": 2, "answer": "no"}
+{"id": "eb/Mercury_LBS11005/1", "truth": [false, true], "rep": 0, "answer": "no"}
+{"id": "eb/Mercury_LBS11005/1", "truth": [false, true], "rep": 1, "answer": "no"}
+{"id": "eb/Mercury_LBS11005/1", "truth": [false, true], "rep": 2, "answer": "no"}
+{"id": "eb/Mercury_LBS11005/1", "truth": [false, false], "rep": 0, "answer": "no"}
+{"id": "eb/Mercury_LBS11005/1", "truth": [false, false], "rep": 1, "answer": "no"}
+{"id": "eb/Mercury_LBS11005/1", "truth": [false, false], "rep": 2, "answer": "no"}
+{"id": "eb/MDSA_2011_4_2/4", "truth": [true, true], "rep": 0, "answer": "yes"}
+{"id": "eb/MDSA_2011_4_2/4", "truth": [true, true], "rep": 1, "answer": "yes"}
+{"id": "eb/MDSA_2011_4_2/4", "truth": [true, true], "rep": 2, "answer": "yes"}
+{"id": "eb/MDSA_2011_4_2/4", "truth": [true, false], "rep": 0, "answer": "no"}
+{"id": "eb/MDSA_2011_4_2/4", "truth": [true, false], "rep": 1, "answer": "no"}
+{"id": "eb/MDSA_2011_4_2/4", "truth": [true, false], "rep": 2, "answer": "no"}
+{"id": "eb/MDSA_2011_4_2/4", "truth": [false, true], "rep": 0, "answer": "yes"}
+{"id": "eb/MDSA_2011_4_2/4", "truth": [false, true], "rep": 1, "answer": "no"}
+{"id": "eb/MDSA_2011_4_2/4", "truth": [false, true], "rep": 2, "answer": "no"}
+{"id": "eb/MDSA_2011_4_2/4", "truth": [false, false], "rep": 0, "answer": "no"}
+{"id": "eb/MDSA_2011_4_2/4", "truth": [false, false], "rep": 1, "answer": "no"}
+{"id": "eb/MDSA_2011_4_2/4", "truth": [false, false], "rep": 2, "answer": "no"}
+{"id": "eb/Mercury_LBS10959/0", "truth": [true, true], "rep": 0, "answer": "yes"}
+{"id": "eb/Mercury_LBS10959/0", "truth": [true, true], "rep": 1, "answer": "yes"}
+{"id": "eb/Mercury_LBS10959/0", "truth": [true, true], "rep": 2, "answer": "yes"}
+{"id": "eb/Mercury_LBS10959/0", "truth": [true, false], "rep": 0, "answer": "no"}
+{"id": "eb/Mercury_LBS10959/0", "truth": [true, false], "rep": 1, "answer": "no"}
+{"id": "eb/Mercury_LBS10959/0", "truth": [true, false], "rep": 2, "answer": "no"}
+{"id": "eb/Mercury_LBS10959/0", "truth": [false, true], "rep": 0, "answer": "no"}
+{"id": "eb/Mercury_LBS10959/0", "truth": [false, true], "rep": 1, "answer": "yes"}
+{"id": "eb/Mercury_LBS10959/0", "truth": [false, true], "rep": 2, "answer": "yes"}
+{"id": "eb/Mercury_LBS10959/0", "truth": [false, false], "rep": 0, "answer": "no"}
+{"id": "eb/Mercury_LBS10959/0", "truth": [false, false], "rep": 1, "answer": "no"}
+{"id": "eb/Mercury_LBS10959/0", "truth": [false, false], "rep": 2, "answer": "no"}
+{"id": "eb/Mercury_SC_401832/0", "truth": [true, true], "rep": 0, "answer": "yes"}
+{"id": "eb/Mercury_SC_401832/0", "truth": [true, true], "rep": 1, "answer": "yes"}
+{"id": "eb/Mercury_SC_401832/0", "truth": [true, true], "rep": 2, "answer": "yes"}
+{"id": "eb/Mercury_SC_401832/0", "truth": [true, false], "rep": 0, "answer": "no"}
+{"id": "eb/Mercury_SC_401832/0", "truth": [true, false], "rep": 1, "answer": "no"}
+{"id": "eb/Mercury_SC_401832/0", "truth": [true, false], "rep": 2, "answer": "no"}
+{"id": "eb/Mercury_SC_401832/0", "truth": [false, true], "rep": 0, "answer": "no"}
+{"id": "eb/Mercury_SC_401832/0", "truth": [false, true], "rep": 1, "answer": "no"}
+{"id": "eb/Mercury_SC_401832/0", "truth": [false, true], "rep": 2, "answer": "no"}
+{"id": "eb/Mercury_SC_401832/0", "truth": [false, false], "rep": 0, "answer": "no"}
+{"id": "eb/Mercury_SC_401832/0", "truth": [false, false], "rep": 1, "answer": "no"}
+{"id": "eb/Mercury_SC_401832/0", "truth": [false, false], "rep": 2, "answer": "no"}
+{"id": "eb/Mercury_SC_409150/0", "truth": [true, true], "rep": 0, "answer": "yes"}
+{"id": "eb/Mercury_SC_409150/0", "truth": [true, true], "rep": 1, "answer": "yes"}
+{"id": "eb/Mercury_SC_409150/0", "truth": [true, true], "rep": 2, "answer": "yes"}
+{"id": "eb/Mercury_SC_409150/0", "truth": [true, false], "rep": 0, "answer": "no"}
+{"id": "eb/Mercury_SC_409150/0", "truth": [true, false], "rep": 1, "answer": "no"}
+{"id": "eb/Mercury_SC_409150/0", "truth": [true, false], "rep": 2, "answer": "no"}
+{"id": "eb/Mercury_SC_409150/0", "truth": [false, true], "rep": 0, "answer": "no"}
+{"id": "eb/Mercury_SC_409150/0", "truth": [false, true], "rep": 1, "answer": "no"}
+{"id": "eb/Mercury_SC_409150/0", "truth": [false, true], "rep": 2, "answer": "no"}
+{"id": "eb/Mercury_SC_409150/0", "truth": [false, false], "rep": 0, "answer": "no"}
+{"id": "eb/Mercury_SC_409150/0", "truth": [false, false], "rep": 1, "answer": "no"}
+{"id": "eb/Mercury_SC_409150/0", "truth": [false, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14652/399374", "truth": [true, true, true], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14652/399374", "truth": [true, true, true], "rep": 1, "answer": "yes"}
+{"id": "aae/nodeset14652/399374", "truth": [true, true, true], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14652/399374", "truth": [true, true, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14652/399374", "truth": [true, true, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14652/399374", "truth": [true, true, false], "rep": 2, "answer": "yes"}
+{"id": "aae/nodeset14652/399374", "truth": [true, false, true], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14652/399374", "truth": [true, false, true], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14652/399374", "truth": [true, false, true], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14652/399374", "truth": [true, false, false], "rep": 0, "answer": "yes"}
+{"id": "aae/nodeset14652/399374", "truth": [true, false, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14652/399374", "truth": [true, false, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14652/399374", "truth": [false, true, true], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14652/399374", "truth": [false, true, true], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14652/399374", "truth": [false, true, true], "rep": 2, "answer": "yes"}
+{"id": "aae/nodeset14652/399374", "truth": [false, true, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14652/399374", "truth": [false, true, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14652/399374", "truth": [false, true, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14652/399374", "truth": [false, false, true], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14652/399374", "truth": [false, false, true], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14652/399374", "truth": [false, false, true], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14652/399374", "truth": [false, false, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14652/399374", "truth": [false, false, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14652/399374", "truth": [false, false, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14929/407890", "truth": [true, true], "rep": 0, "answer": "yes"}
+{"id": "aae/nodeset14929/407890", "truth": [true, true], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14929/407890", "truth": [true, true], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14929/407890", "truth": [true, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14929/407890", "truth": [true, false], "rep": 1, "answer": "yes"}
+{"id": "aae/nodeset14929/407890", "truth": [true, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14929/407890", "truth": [false, true], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14929/407890", "truth": [false, true], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14929/407890", "truth": [false, true], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14929/407890", "truth": [false, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14929/407890", "truth": [false, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14929/407890", "truth": [false, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14641/399080", "truth": [true, true], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14641/399080", "truth": [true, true], "rep": 1, "answer": "yes"}
+{"id": "aae/nodeset14641/399080", "truth": [true, true], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14641/399080", "truth": [true, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14641/399080", "truth": [true, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14641/399080", "truth": [true, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14641/399080", "truth": [false, true], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14641/399080", "truth": [false, true], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14641/399080", "truth": [false, true], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14641/399080", "truth": [false, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14641/399080", "truth": [false, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14641/399080", "truth": [false, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset15005/409811", "truth": [true, true, true], "rep": 0, "answer": "yes"}
+{"id": "aae/nodeset15005/409811", "truth": [true, true, true], "rep": 1, "answer": "yes"}
+{"id": "aae/nodeset15005/409811", "truth": [true, true, true], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset15005/409811", "truth": [true, true, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset15005/409811", "truth": [true, true, false], "rep": 1, "answer": "yes"}
+{"id": "aae/nodeset15005/409811", "truth": [true, true, false], "rep": 2, "answer": "yes"}
+{"id": "aae/nodeset15005/409811", "truth": [true, false, true], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset15005/409811", "truth": [true, false, true], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset15005/409811", "truth": [true, false, true], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset15005/409811", "truth": [true, false, false], "rep": 0, "answer": "yes"}
+{"id": "aae/nodeset15005/409811", "truth": [true, false, false], "rep": 1, "answer": "yes"}
+{"id": "aae/nodeset15005/409811", "truth": [true, false, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset15005/409811", "truth": [false, true, true], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset15005/409811", "truth": [false, true, true], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset15005/409811", "truth": [false, true, true], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset15005/409811", "truth": [false, true, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset15005/409811", "truth": [false, true, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset15005/409811", "truth": [false, true, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset15005/409811", "truth": [false, false, true], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset15005/409811", "truth": [false, false, true], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset15005/409811", "truth": [false, false, true], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset15005/409811", "truth": [false, false, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset15005/409811", "truth": [false, false, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset15005/409811", "truth": [false, false, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14984/409358", "truth": [true, true, true], "rep": 0, "answer": "yes"}
+{"id": "aae/nodeset14984/409358", "truth": [true, true, true], "rep": 1, "answer": "yes"}
+{"id": "aae/nodeset14984/409358", "truth": [true, true, true], "rep": 2, "answer": "yes"}
+{"id": "aae/nodeset14984/409358", "truth": [true, true, false], "rep": 0, "answer": "yes"}
+{"id": "aae/nodeset14984/409358", "truth": [true, true, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14984/409358", "truth": [true, true, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14984/409358", "truth": [true, false, true], "rep": 0, "answer": "yes"}
+{"id": "aae/nodeset14984/409358", "truth": [true, false, true], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14984/409358", "truth": [true, false, true], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14984/409358", "truth": [true, false, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14984/409358", "truth": [true, false, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14984/409358", "truth": [true, false, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14984/409358", "truth": [false, true, true], "rep": 0, "answer": "yes"}
+{"id": "aae/nodeset14984/409358", "truth": [false, true, true], "rep": 1, "answer": "yes"}
+{"id": "aae/nodeset14984/409358", "truth": [false, true, true], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14984/409358", "truth": [false, true, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14984/409358", "truth": [false, true, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14984/409358", "truth": [false, true, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14984/409358", "truth": [false, false, true], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14984/409358", "truth": [false, false, true], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14984/409358", "truth": [false, false, true], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14984/409358", "truth": [false, false, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14984/409358", "truth": [false, false, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14984/409358", "truth": [false, false, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14905/407052", "truth": [true, true], "rep": 0, "answer": "yes"}
+{"id": "aae/nodeset14905/407052", "truth": [true, true], "rep": 1, "answer": "yes"}
+{"id": "aae/nodeset14905/407052", "truth": [true, true], "rep": 2, "answer": "yes"}
+{"id": "aae/nodeset14905/407052", "truth": [true, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14905/407052", "truth": [true, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14905/407052", "truth": [true, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14905/407052", "truth": [false, true], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14905/407052", "truth": [false, true], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14905/407052", "truth": [false, true], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14905/407052", "truth": [false, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14905/407052", "truth": [false, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14905/407052", "truth": [false, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14749/401971", "truth": [true, true, true], "rep": 0, "answer": "yes"}
+{"id": "aae/nodeset14749/401971", "truth": [true, true, true], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14749/401971", "truth": [true, true, true], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14749/401971", "truth": [true, true, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14749/401971", "truth": [true, true, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14749/401971", "truth": [true, true, false], "rep": 2, "answer": "yes"}
+{"id": "aae/nodeset14749/401971", "truth": [true, false, true], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14749/401971", "truth": [true, false, true], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14749/401971", "truth": [true, false, true], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14749/401971", "truth": [true, false, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14749/401971", "truth": [true, false, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14749/401971", "truth": [true, false, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14749/401971", "truth": [false, true, true], "rep": 0, "answer": "yes"}
+{"id": "aae/nodeset14749/401971", "truth": [false, true, true], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14749/401971", "truth": [false, true, true], "rep": 2, "answer": "yes"}
+{"id": "aae/nodeset14749/401971", "truth": [false, true, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14749/401971", "truth": [false, true, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14749/401971", "truth": [false, true, false], "rep": 2, "answer": "yes"}
+{"id": "aae/nodeset14749/401971", "truth": [false, false, true], "rep": 0, "answer": "yes"}
+{"id": "aae/nodeset14749/401971", "truth": [false, false, true], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14749/401971", "truth": [false, false, true], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14749/401971", "truth": [false, false, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14749/401971", "truth": [false, false, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14749/401971", "truth": [false, false, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14811/403937", "truth": [true, true, true], "rep": 0, "answer": "yes"}
+{"id": "aae/nodeset14811/403937", "truth": [true, true, true], "rep": 1, "answer": "yes"}
+{"id": "aae/nodeset14811/403937", "truth": [true, true, true], "rep": 2, "answer": "yes"}
+{"id": "aae/nodeset14811/403937", "truth": [true, true, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14811/403937", "truth": [true, true, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14811/403937", "truth": [true, true, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14811/403937", "truth": [true, false, true], "rep": 0, "answer": "yes"}
+{"id": "aae/nodeset14811/403937", "truth": [true, false, true], "rep": 1, "answer": "yes"}
+{"id": "aae/nodeset14811/403937", "truth": [true, false, true], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14811/403937", "truth": [true, false, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14811/403937", "truth": [true, false, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14811/403937", "truth": [true, false, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14811/403937", "truth": [false, true, true], "rep": 0, "answer": "yes"}
+{"id": "aae/nodeset14811/403937", "truth": [false, true, true], "rep": 1, "answer": "yes"}
+{"id": "aae/nodeset14811/403937", "truth": [false, true, true], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14811/403937", "truth": [false, true, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14811/403937", "truth": [false, true, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14811/403937", "truth": [false, true, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14811/403937", "truth": [false, false, true], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14811/403937", "truth": [false, false, true], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14811/403937", "truth": [false, false, true], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14811/403937", "truth": [false, false, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14811/403937", "truth": [false, false, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14811/403937", "truth": [false, false, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14852/405205", "truth": [true, true, true], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14852/405205", "truth": [true, true, true], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14852/405205", "truth": [true, true, true], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14852/405205", "truth": [true, true, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14852/405205", "truth": [true, true, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14852/405205", "truth": [true, true, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14852/405205", "truth": [true, false, true], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14852/405205", "truth": [true, false, true], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14852/405205", "truth": [true, false, true], "rep": 2, "answer": "yes"}
+{"id": "aae/nodeset14852/405205", "truth": [true, false, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14852/405205", "truth": [true, false, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14852/405205", "truth": [true, false, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14852/405205", "truth": [false, true, true], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14852/405205", "truth": [false, true, true], "rep": 1, "answer": "yes"}
+{"id": "aae/nodeset14852/405205", "truth": [false, true, true], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14852/405205", "truth": [false, true, false], "rep": 0, "answer": "yes"}
+{"id": "aae/nodeset14852/405205", "truth": [false, true, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14852/405205", "truth": [false, true, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14852/405205", "truth": [false, false, true], "rep": 0, "answer": "yes"}
+{"id": "aae/nodeset14852/405205", "truth": [false, false, true], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14852/405205", "truth": [false, false, true], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14852/405205", "truth": [false, false, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14852/405205", "truth": [false, false, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14852/405205", "truth": [false, false, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14652/399379", "truth": [true, true], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14652/399379", "truth": [true, true], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14652/399379", "truth": [true, true], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14652/399379", "truth": [true, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14652/399379", "truth": [true, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14652/399379", "truth": [true, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14652/399379", "truth": [false, true], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14652/399379", "truth": [false, true], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14652/399379", "truth": [false, true], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14652/399379", "truth": [false, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14652/399379", "truth": [false, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14652/399379", "truth": [false, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14758/402262", "truth": [true, true, true], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14758/402262", "truth": [true, true, true], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14758/402262", "truth": [true, true, true], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14758/402262", "truth": [true, true, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14758/402262", "truth": [true, true, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14758/402262", "truth": [true, true, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14758/402262", "truth": [true, false, true], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14758/402262", "truth": [true, false, true], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14758/402262", "truth": [true, false, true], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14758/402262", "truth": [true, false, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14758/402262", "truth": [true, false, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14758/402262", "truth": [true, false, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14758/402262", "truth": [false, true, true], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14758/402262", "truth": [false, true, true], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14758/402262", "truth": [false, true, true], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14758/402262", "truth": [false, true, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14758/402262", "truth": [false, true, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14758/402262", "truth": [false, true, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14758/402262", "truth": [false, false, true], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14758/402262", "truth": [false, false, true], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14758/402262", "truth": [false, false, true], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14758/402262", "truth": [false, false, false], "rep": 0, "answer": "yes"}
+{"id": "aae/nodeset14758/402262", "truth": [false, false, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14758/402262", "truth": [false, false, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14795/403474", "truth": [true, true, true], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14795/403474", "truth": [true, true, true], "rep": 1, "answer": "yes"}
+{"id": "aae/nodeset14795/403474", "truth": [true, true, true], "rep": 2, "answer": "yes"}
+{"id": "aae/nodeset14795/403474", "truth": [true, true, false], "rep": 0, "answer": "yes"}
+{"id": "aae/nodeset14795/403474", "truth": [true, true, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14795/403474", "truth": [true, true, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14795/403474", "truth": [true, false, true], "rep": 0, "answer": "yes"}
+{"id": "aae/nodeset14795/403474", "truth": [true, false, true], "rep": 1, "answer": "yes"}
+{"id": "aae/nodeset14795/403474", "truth": [true, false, true], "rep": 2, "answer": "yes"}
+{"id": "aae/nodeset14795/403474", "truth": [true, false, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14795/403474", "truth": [true, false, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14795/403474", "truth": [true, false, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14795/403474", "truth": [false, true, true], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14795/403474", "truth": [false, true, true], "rep": 1, "answer": "yes"}
+{"id": "aae/nodeset14795/403474", "truth": [false, true, true], "rep": 2, "answer": "yes"}
+{"id": "aae/nodeset14795/403474", "truth": [false, true, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14795/403474", "truth": [false, true, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14795/403474", "truth": [false, true, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14795/403474", "truth": [false, false, true], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14795/403474", "truth": [false, false, true], "rep": 1, "answer": "yes"}
+{"id": "aae/nodeset14795/403474", "truth": [false, false, true], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14795/403474", "truth": [false, false, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14795/403474", "truth": [false, false, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14795/403474", "truth": [false, false, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14742/401815", "truth": [true, true, true], "rep": 0, "answer": "yes"}
+{"id": "aae/nodeset14742/401815", "truth": [true, true, true], "rep": 1, "answer": "yes"}
+{"id": "aae/nodeset14742/401815", "truth": [true, true, true], "rep": 2, "answer": "yes"}
+{"id": "aae/nodeset14742/401815", "truth": [true, true, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14742/401815", "truth": [true, true, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14742/401815", "truth": [true, true, false], "rep": 2, "answer": "yes"}
+{"id": "aae/nodeset14742/401815", "truth": [true, false, true], "rep": 0, "answer": "yes"}
+{"id": "aae/nodeset14742/401815", "truth": [true, false, true], "rep": 1, "answer": "yes"}
+{"id": "aae/nodeset14742/401815", "truth": [true, false, true], "rep": 2, "answer": "yes"}
+{"id": "aae/nodeset14742/401815", "truth": [true, false, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14742/401815", "truth": [true, false, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14742/401815", "truth": [true, false, false], "rep": 2, "answer": "yes"}
+{"id": "aae/nodeset14742/401815", "truth": [false, true, true], "rep": 0, "answer": "yes"}
+{"id": "aae/nodeset14742/401815", "truth": [false, true, true], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14742/401815", "truth": [false, true, true], "rep": 2, "answer": "yes"}
+{"id": "aae/nodeset14742/401815", "truth": [false, true, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14742/401815", "truth": [false, true, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14742/401815", "truth": [false, true, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14742/401815", "truth": [false, false, true], "rep": 0, "answer": "yes"}
+{"id": "aae/nodeset14742/401815", "truth": [false, false, true], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14742/401815", "truth": [false, false, true], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14742/401815", "truth": [false, false, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14742/401815", "truth": [false, false, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14742/401815", "truth": [false, false, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14873/405943", "truth": [true, true, true], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14873/405943", "truth": [true, true, true], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14873/405943", "truth": [true, true, true], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14873/405943", "truth": [true, true, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14873/405943", "truth": [true, true, false], "rep": 1, "answer": "yes"}
+{"id": "aae/nodeset14873/405943", "truth": [true, true, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14873/405943", "truth": [true, false, true], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14873/405943", "truth": [true, false, true], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14873/405943", "truth": [true, false, true], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14873/405943", "truth": [true, false, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14873/405943", "truth": [true, false, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14873/405943", "truth": [true, false, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14873/405943", "truth": [false, true, true], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14873/405943", "truth": [false, true, true], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14873/405943", "truth": [false, true, true], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14873/405943", "truth": [false, true, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14873/405943", "truth": [false, true, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14873/405943", "truth": [false, true, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14873/405943", "truth": [false, false, true], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14873/405943", "truth": [false, false, true], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14873/405943", "truth": [false, false, true], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14873/405943", "truth": [false, false, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14873/405943", "truth": [false, false, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14873/405943", "truth": [false, false, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14888/406409", "truth": [true, true, true], "rep": 0, "answer": "yes"}
+{"id": "aae/nodeset14888/406409", "truth": [true, true, true], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14888/406409", "truth": [true, true, true], "rep": 2, "answer": "yes"}
+{"id": "aae/nodeset14888/406409", "truth": [true, true, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14888/406409", "truth": [true, true, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14888/406409", "truth": [true, true, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14888/406409", "truth": [true, false, true], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14888/406409", "truth": [true, false, true], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14888/406409", "truth": [true, false, true], "rep": 2, "answer": "yes"}
+{"id": "aae/nodeset14888/406409", "truth": [true, false, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14888/406409", "truth": [true, false, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14888/406409", "truth": [true, false, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14888/406409", "truth": [false, true, true], "rep": 0, "answer": "yes"}
+{"id": "aae/nodeset14888/406409", "truth": [false, true, true], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14888/406409", "truth": [false, true, true], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14888/406409", "truth": [false, true, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14888/406409", "truth": [false, true, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14888/406409", "truth": [false, true, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14888/406409", "truth": [false, false, true], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14888/406409", "truth": [false, false, true], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14888/406409", "truth": [false, false, true], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14888/406409", "truth": [false, false, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14888/406409", "truth": [false, false, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14888/406409", "truth": [false, false, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset15010/403007", "truth": [true, true, true], "rep": 0, "answer": "yes"}
+{"id": "aae/nodeset15010/403007", "truth": [true, true, true], "rep": 1, "answer": "yes"}
+{"id": "aae/nodeset15010/403007", "truth": [true, true, true], "rep": 2, "answer": "yes"}
+{"id": "aae/nodeset15010/403007", "truth": [true, true, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset15010/403007", "truth": [true, true, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset15010/403007", "truth": [true, true, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset15010/403007", "truth": [true, false, true], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset15010/403007", "truth": [true, false, true], "rep": 1, "answer": "yes"}
+{"id": "aae/nodeset15010/403007", "truth": [true, false, true], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset15010/403007", "truth": [true, false, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset15010/403007", "truth": [true, false, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset15010/403007", "truth": [true, false, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset15010/403007", "truth": [false, true, true], "rep": 0, "answer": "yes"}
+{"id": "aae/nodeset15010/403007", "truth": [false, true, true], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset15010/403007", "truth": [false, true, true], "rep": 2, "answer": "yes"}
+{"id": "aae/nodeset15010/403007", "truth": [false, true, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset15010/403007", "truth": [false, true, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset15010/403007", "truth": [false, true, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset15010/403007", "truth": [false, false, true], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset15010/403007", "truth": [false, false, true], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset15010/403007", "truth": [false, false, true], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset15010/403007", "truth": [false, false, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset15010/403007", "truth": [false, false, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset15010/403007", "truth": [false, false, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14693/400495", "truth": [true, true], "rep": 0, "answer": "yes"}
+{"id": "aae/nodeset14693/400495", "truth": [true, true], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14693/400495", "truth": [true, true], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14693/400495", "truth": [true, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14693/400495", "truth": [true, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14693/400495", "truth": [true, false], "rep": 2, "answer": "yes"}
+{"id": "aae/nodeset14693/400495", "truth": [false, true], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14693/400495", "truth": [false, true], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14693/400495", "truth": [false, true], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14693/400495", "truth": [false, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14693/400495", "truth": [false, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14693/400495", "truth": [false, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14849/405132", "truth": [true, true, true], "rep": 0, "answer": "yes"}
+{"id": "aae/nodeset14849/405132", "truth": [true, true, true], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14849/405132", "truth": [true, true, true], "rep": 2, "answer": "yes"}
+{"id": "aae/nodeset14849/405132", "truth": [true, true, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14849/405132", "truth": [true, true, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14849/405132", "truth": [true, true, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14849/405132", "truth": [true, false, true], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14849/405132", "truth": [true, false, true], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14849/405132", "truth": [true, false, true], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14849/405132", "truth": [true, false, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14849/405132", "truth": [true, false, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14849/405132", "truth": [true, false, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14849/405132", "truth": [false, true, true], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14849/405132", "truth": [false, true, true], "rep": 1, "answer": "yes"}
+{"id": "aae/nodeset14849/405132", "truth": [false, true, true], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14849/405132", "truth": [false, true, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14849/405132", "truth": [false, true, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14849/405132", "truth": [false, true, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14849/405132", "truth": [false, false, true], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14849/405132", "truth": [false, false, true], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14849/405132", "truth": [false, false, true], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14849/405132", "truth": [false, false, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14849/405132", "truth": [false, false, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14849/405132", "truth": [false, false, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14813/404011", "truth": [true, true], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14813/404011", "truth": [true, true], "rep": 1, "answer": "yes"}
+{"id": "aae/nodeset14813/404011", "truth": [true, true], "rep": 2, "answer": "yes"}
+{"id": "aae/nodeset14813/404011", "truth": [true, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14813/404011", "truth": [true, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14813/404011", "truth": [true, false], "rep": 2, "answer": "yes"}
+{"id": "aae/nodeset14813/404011", "truth": [false, true], "rep": 0, "answer": "yes"}
+{"id": "aae/nodeset14813/404011", "truth": [false, true], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14813/404011", "truth": [false, true], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14813/404011", "truth": [false, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14813/404011", "truth": [false, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14813/404011", "truth": [false, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14798/403576", "truth": [true, true], "rep": 0, "answer": "yes"}
+{"id": "aae/nodeset14798/403576", "truth": [true, true], "rep": 1, "answer": "yes"}
+{"id": "aae/nodeset14798/403576", "truth": [true, true], "rep": 2, "answer": "yes"}
+{"id": "aae/nodeset14798/403576", "truth": [true, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14798/403576", "truth": [true, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14798/403576", "truth": [true, false], "rep": 2, "answer": "no"}
+{"id": "aae/nodeset14798/403576", "truth": [false, true], "rep": 0, "answer": "yes"}
+{"id": "aae/nodeset14798/403576", "truth": [false, true], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14798/403576", "truth": [false, true], "rep": 2, "answer": "yes"}
+{"id": "aae/nodeset14798/403576", "truth": [false, false], "rep": 0, "answer": "no"}
+{"id": "aae/nodeset14798/403576", "truth": [false, false], "rep": 1, "answer": "no"}
+{"id": "aae/nodeset14798/403576", "truth": [false, false], "rep": 2, "answer": "no"}
