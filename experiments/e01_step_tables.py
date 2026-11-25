@@ -12,7 +12,8 @@ Design, predictions and stopping rules: ideas/E_argument-stability/prereg.md
 
 The judge is any OpenAI-compatible chat endpoint, set through environment variables:
 JUDGE_URL (default: LM Studio on this machine), JUDGE_MODEL, JUDGE_KEY (optional), and
-JUDGE_PREFILL (optional text that starts the reply; used to switch off "thinking").
+JUDGE_PREFILL (optional text that starts the reply; used to switch off "thinking") and
+JUDGE_MAX_TOKENS (default 4; raise it when the model is allowed to think first).
 
 Data are read from results/e_data/ (not in git; see the pre-registration for sources).
 Every call is appended to results/e01_calls_<run>.jsonl (answers only, no dataset text), so a
@@ -87,7 +88,7 @@ def ask_model(text):
     msgs = [{"role": "user", "content": text}]
     if os.environ.get("JUDGE_PREFILL"):
         msgs.append({"role": "assistant", "content": os.environ["JUDGE_PREFILL"].encode().decode("unicode_escape")})
-    body = {"model": MODEL, "messages": msgs, "max_tokens": 4, "temperature": 1.0}
+    body = {"model": MODEL, "messages": msgs, "max_tokens": int(os.environ.get("JUDGE_MAX_TOKENS", 4)), "temperature": 1.0}
     head = {"Content-Type": "application/json"}
     if os.environ.get("JUDGE_KEY"):
         head["Authorization"] = "Bearer " + os.environ["JUDGE_KEY"]
@@ -129,6 +130,34 @@ def summarise(steps, answers):
     return out
 
 
+def run_name(judge):
+    """Name of a run. A model run is named after everything that shapes an answer, so a different
+    judge or wording never resumes an old log."""
+    if judge != "model":
+        return judge
+    return "model_" + hashlib.md5(repr((MODEL, os.environ.get("JUDGE_PREFILL"), os.environ.get("JUDGE_MAX_TOKENS"),
+                                         inspect.getsource(prompt), inspect.getsource(ask_model))).encode()).hexdigest()[:8]
+
+
+def collect(steps, repeats, log, judge):
+    """Ask judge(step, truth) for every true/false combination, `repeats` times; resumes from the log.
+    Returns (step id, truth tuple) -> list of verdicts."""
+    done = {(r["id"], tuple(r["truth"]), r["rep"]): r["answer"] for r in map(json.loads, open(log))} if log.exists() else {}
+    todo = [(s, t, k) for s in steps for t in itertools.product((True, False), repeat=len(s["parts"])) for k in range(repeats)]
+    with open(log, "a") as f:
+        for n, (s, t, k) in enumerate(todo, 1):
+            if (s["id"], t, k) not in done:
+                done[s["id"], t, k] = judge(s, t)
+                f.write(json.dumps({"id": s["id"], "truth": t, "rep": k, "answer": done[s["id"], t, k]}) + "\n")
+                f.flush()
+            if n % 100 == 0:
+                print(f"{n} of {len(todo)} calls done", file=sys.stderr, flush=True)
+    answers = defaultdict(list)
+    for s, t, k in todo:
+        answers[s["id"], t].append(done[s["id"], t, k])
+    return answers
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--judge", default="model", choices=["model", "and"])
@@ -138,22 +167,8 @@ if __name__ == "__main__":
     rng = random.Random(0)
     steps = [s for pool in (list(entailment_steps()), list(essay_steps()))
              for s in rng.sample([x for x in pool if len(x["parts"]) in (2, 3)], a.steps)]
-    run = a.judge if a.judge == "and" else "model_" + hashlib.md5(repr(
-        (MODEL, os.environ.get("JUDGE_PREFILL"), inspect.getsource(prompt), inspect.getsource(ask_model))).encode()).hexdigest()[:8]
-    log = ROOT / "results" / f"e01_calls_{run}.jsonl"
-    done = {(r["id"], tuple(r["truth"]), r["rep"]): r["answer"] for r in map(json.loads, open(log))} if log.exists() else {}
-    todo = [(s, t, k) for s in steps for t in itertools.product((True, False), repeat=len(s["parts"])) for k in range(a.repeats)]
-    with open(log, "a") as f:
-        for n, (s, t, k) in enumerate(todo, 1):
-            if (s["id"], t, k) not in done:
-                done[s["id"], t, k] = rule_and(s, t) if a.judge == "and" else ask_model(prompt(s, t))
-                f.write(json.dumps({"id": s["id"], "truth": t, "rep": k, "answer": done[s["id"], t, k]}) + "\n")
-                f.flush()
-            if n % 100 == 0:
-                print(f"{n} of {len(todo)} calls done", file=sys.stderr, flush=True)
-    answers = defaultdict(list)
-    for s, t, k in todo:
-        answers[s["id"], t].append(done[s["id"], t, k])
+    run = run_name(a.judge)
+    answers = collect(steps, a.repeats, ROOT / "results" / f"e01_calls_{run}.jsonl", rule_and if a.judge == "and" else lambda s, t: ask_model(prompt(s, t)))
     res = {"judge": a.judge if a.judge == "and" else MODEL,
            "repeats": a.repeats, **summarise(steps, answers)}
     OUT.mkdir(parents=True, exist_ok=True)
