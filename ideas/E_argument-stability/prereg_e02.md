@@ -67,3 +67,34 @@ No other variation (a different wording of the question, a different order, more
 - One wording, one statement order (the order in which the claim names the subjects), eight subjects, one model.
 
 ---
+
+## Result (25 November 2026, added after the run)
+
+Everything above the line was committed before the run (commit `ace04c0`). The run took 7.1 minutes for 768 calls, inside the estimate. Every answer was a Yes or a No. Summary file: [data/e02_summary_model_58aedb44.json](data/e02_summary_model_58aedb44.json).
+
+**Verdict by the rules: pass.** I predicted a fail, and was wrong.
+
+| Quantity | Predicted | Measured | Pass bar |
+|---|---|---|---|
+| Repeatability, all cells | 0.85 to 0.95 | 0.93 | 0.80 |
+| Cells right, and2 / and3 | 0.90 or more | 1.00 / 1.00 | 0.80 each |
+| Cells right, or2 / or3 | 0.50 to 0.80 | **1.00 / 1.00** | 0.80 each |
+| Cells right, two3 | 0.60 to 0.85 | 0.84 | 0.80 |
+| Cells right, all | 0.75 to 0.88 | **0.96** | 0.90 |
+
+Two of five predictions missed, both because the judge did better than I expected. A judge that ignores the claim cannot exceed 0.75.
+
+What the run shows:
+
+- **The judge reads the claim.** With identical statements and identical TRUE/FALSE marks it answered differently for "both" and for "at least one", and got all 192 of those cells right.
+- **There is no "any false is fatal" reflex.** Of the 88 cells with a FALSE in them where Yes was still right, the judge answered No on none. The question's wording does not push it towards requiring every statement. So the first test's high fragility on the science steps was not produced by the wording alone.
+- **The stability numbers come back right where the table is right:** fragility and block sensitivity equal their true values for all 32 "all needed" and "any one enough" steps.
+
+What it shows against the judge:
+
+- **Counting is its weak point, and the pass on "two of three" is thin.** That rule's 0.84 is carried by the easy cells. On the 24 cells where exactly one statement is true (right answer: No), 42% of the 72 single answers were a wrong Yes. Only 2 of the 8 "two of three" steps had a fully right table, and the recovered block sensitivity was 1.1 against a true 1.5.
+- **Position matters.** A lone true statement in first or second place drew a wrong Yes in 14 and 13 of 24 answers; in last place, 3 of 24. This was not a planned analysis; I looked because the errors were concentrated. It means statement order has to be controlled in any further run.
+
+What this does not show: that the judge can be trusted on real steps. Real arguments from essays weigh several reasons, which is closer to "two of three" than to "both", and that is exactly where this judge is unreliable.
+
+**Next, by rule 1:** a redesigned measurement on real steps with its own predictions, [prereg_e03.md](prereg_e03.md).
