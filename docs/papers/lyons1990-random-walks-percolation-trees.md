@@ -1,0 +1,38 @@
+# Random walks and percolation on trees
+Russell Lyons (1990), Annals of Probability 18(3):931–958. DOI 10.1214/aop/1176990730. Author's copy (scanned): https://rdlyons.pages.iu.edu/pdf/rwpt.pdf
+
+## Summary
+The paper defines the branching number br(Γ) of an infinite, locally finite, rooted tree Γ. It is an "average number of branches per vertex" that makes sense for any tree, however irregular, and it equals the exponential of the Hausdorff dimension of the tree's boundary. The paper then shows that this one number marks the phase transition of several random processes on the tree. A random walk that is pushed back towards the root with strength λ is transient when λ < br(Γ) and recurrent when λ > br(Γ). If each edge is kept independently with probability p, the root can be connected to infinitely many vertices exactly when p·br(Γ) > 1, so the critical probability is 1/br(Γ). A Galton–Watson tree with mean offspring number m > 1 has branching number m almost surely, given that it survives. A last theorem extends the percolation result to trees whose edges carry independent random weights that multiply along paths. I read all 28 pages from the scan on the author's page on 24 Nov 2026, as page images, since the scan has no text layer.
+
+## Key numbers
+- **Setting (Section 2).** A tree is a countable, connected, locally finite graph without cycles and with a root 0. |σ| is the number of edges from 0 to σ. A cutset Π is a finite set of vertices, none an ancestor of another, that separates the root from infinity. Π → ∞ means the distance from the root to the nearest vertex of Π goes to infinity.
+- **Definition of the branching number (p. 935).** br Γ = inf{λ > 0 : inf over cutsets Π of Σ_{σ∈Π} λ^(−|σ|) = 0}. The paper gives two equivalent forms with lim inf as Π → ∞ in place of the infimum. So λ > br Γ means there are cutsets whose weighted size Σ λ^(−|σ|) is as small as you like.
+- **Growth (p. 935).** gr Γ = lim inf M_n^(1/n), where M_n is the number of vertices at distance n. Always br Γ ≤ gr Γ, and neither depends on the root. They are equal for spherically symmetric trees. A tree where every vertex has n children has br = n. If every vertex has between n₁ and n₂ children, br lies in [n₁, n₂].
+- **br is not the arithmetic mean (p. 935–936).** A tree whose vertices have 2 children at even depth and 3 at odd depth has br = √6. A tree can have gr = 2 and br = 1.
+- **Flows (Proposition 2.1, from Furstenberg).** br Γ is also the supremum of the λ for which the tree carries a nonzero flow from the root that is at most λ^(−|σ|) on the edge into σ (via max-flow min-cut).
+- **Random walk (Theorem 4.3).** For the walk that steps back with weight λ and to each child with weight 1: transient if λ < br Γ, recurrent if λ > br Γ. At λ = br Γ either can happen (Remark, p. 944).
+- **Percolation (Theorem 6.2).** "For any tree Γ, p_c(Γ) = 1/br Γ." Edges are kept independently with probability p. If p·br Γ < 1 the root's cluster is finite almost surely. If p·br Γ > 1 it is infinite with positive probability. The first half is a first-moment bound: the expected number of cutset vertices joined to the root is Σ_{σ∈Π} p^|σ| (equation 6.2). The second half is a second-moment argument with a flow of finite energy.
+- **Clusters (Corollary 6.3).** For p > 1/br Γ, the largest branching number among the percolation clusters is p·br Γ almost surely.
+- **Galton–Watson trees (Proposition 6.4).** If the mean offspring number m = Σ k·p_k is greater than 1, then, given that the process does not die out, the family tree has branching number m almost surely, and its growth also equals m. No moment condition beyond m > 1 is needed. Hawkes (1981) had this under Σ k (log k)² p_k < ∞. Proposition 6.5 gives the multitype version: m is the largest eigenvalue of the mean matrix.
+- **Random edge weights (Theorem 6.6).** Give each edge an independent nonnegative weight A_σ with mean p, and let C(σ) be the product of the weights on the path from the root to σ. If p·br Γ < 1, then almost surely the tree admits no flow bounded by C (equivalently, cutset sums Σ_{σ∈Π} C(σ) can be made arbitrarily small). If p·br Γ > 1, E[A_σ²] ≤ p, and the weights are bounded by some λ < p·br Γ, then with positive probability it does admit flow. Weights in [0, 1] satisfy E[A²] ≤ E[A] = p automatically.
+- **Cross-check.** Lyons and Peres, *Probability on Trees and Networks* (version of 8 Nov 2016, https://rdlyons.pages.iu.edu/prbtree/), state the same results as Theorem 5.15 (p_c(T) = 1/br T, attributed to Lyons 1990) and Corollary 5.10 (br T = m almost surely given nonextinction).
+- **Errata.** The author's errata sheet (dated 24 Feb 1993, https://rdlyons.pages.iu.edu/errata/rwpt.ps, read only roughly because it is raw PostScript) corrects a value in an example on p. 936, the proof of Proposition 3.1 and details on pp. 941–948. It does not touch Theorem 6.2 or Proposition 6.4.
+
+## Critique
+- Every result is a yes/no threshold on an infinite tree. Nothing says what happens exactly at p = 1/br Γ, and nothing gives a rate: how small a cutset sum can be made with a cutset of a given size.
+- br Γ is a property of the tree at infinity. Changing the tree in any finite region, for example putting a hub next to the root, leaves it unchanged. (This follows from the definition; the paper only states independence of the root.)
+- Edges must be independent. Theorem 6.6 needs extra conditions for the positive direction.
+- The paper has no spins, no fields and no boundary conditions. The link to the Ising model is in the companion paper, [lyons1989-ising-percolation-trees](lyons1989-ising-percolation-trees.md).
+
+## Relevance
+Candidate **D** (ideas/D_debate-graphs). Heckett's condition is branching × attenuation < 1 with branching taken as the maximum degree minus one. This paper says that for the closest classical problems the right notion of branching on an irregular tree is br, and for a random tree that is the *mean* number of children, not the maximum. A Galton–Watson tree where most vertices have 2 children and a few rare hubs have 7 has br just above 2.
+
+What transfers:
+- The definition of br is an infimum over cutsets of a sum of path weights. Heckett's routing certificate is also a sum over paths of products of per-edge factors tanh(|J_e|/2). His bound takes the best connected core of a given size, which is the finite-budget version of taking the best cutset.
+- Theorem 6.6 covers independent random factors that multiply along paths, and factors of the form tanh(|J_e|/2) meet its conditions. It suggests a concrete guess for D to test: the threshold for a path-product certificate on a random tree is br × E[tanh(|J|/2)] = 1, that is, mean offspring × mean attenuation. This is my inference, not a statement in the paper, and Heckett's α_m(σ) may not be a plain mean of tanh.
+- On a regular tree the first-moment sum over a sphere of radius n is (b·a)^n for b children and attenuation a. With a budget h ≈ b^n this is h^(−log(1/(b·a))/log b), the same form as Heckett's exponent γ. (My arithmetic.) A natural guess for irregular trees replaces b by br, since Galton–Watson trees have growth equal to br.
+
+What does not transfer:
+- The classical results are thresholds, not decay exponents. On an irregular tree the exponent depends on how many vertices a good cutset costs, which br alone does not fix.
+- br ignores any finite part of the tree, yet D expects hubs near the target claim to matter most at finite budget. The classical theory cannot see that effect at all.
+- There are no fields here. Heckett's model has random fields and signed couplings, and his error is a worst-case spread, not a percolation probability.
