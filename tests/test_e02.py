@@ -35,3 +35,16 @@ def test_perfect_judge_scores_perfectly_and_blind_judge_does_not():
     # the best judge that sees only the TRUE/FALSE marks: all-true yes, all-false no, otherwise "at least half true"
     blind = K.score(steps, ask(lambda s, t: "yes" if 2 * sum(t) > len(t) else "no"))
     assert blind["all"]["share_of_cells_right"] <= 0.75
+
+
+def test_e03_scoring_joins_both_orders():
+    spec3 = importlib.util.spec_from_file_location("e03", Path(__file__).parent.parent / "experiments" / "e03_real_steps.py")
+    R = importlib.util.module_from_spec(spec3)
+    spec3.loader.exec_module(R)
+    step = {"id": "eb/x", "claim": "c", "parts": [("a", "for"), ("b", "for"), ("c", "for")]}
+    # a judge for which only the statement "a" matters, whichever position it is shown in
+    answers = {(s["id"], t): ["yes" if t[[p[0] for p in s["parts"]].index("a")] else "no"] * 3
+               for s in R.both_orders([step]) for t in itertools.product((True, False), repeat=3)}
+    row = R.score([step], answers)["per_step"][0]
+    assert row["accepted"] and row["block_sensitivity"] == 1 and row["fragility"] == 1 / 3
+    assert row["clear_cells"] == 1 and row["cells_where_orders_agree"] == 1
