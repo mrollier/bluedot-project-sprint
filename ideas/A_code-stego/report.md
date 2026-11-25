@@ -53,6 +53,21 @@ The figure gives the same thing as one number per reader: AUROC, the chance that
 
 The 11 originals that fail a test here fail only on inputs 11 to 20; the paper's scorer runs the first 10, where all 182 pass before and after. The run used Python 3.11 from an image already on the machine, because the stock Python image would not download.
 
+## Reproduce
+
+From the repository root, after `uv sync`:
+
+```sh
+uv run pytest tests/test_loops.py                  # the rule's own checks
+uv run python experiments/a01_released_logs.py     # downloads ~135 MB to results/a01_cache/; writes data/a01_summary.json
+uv run python experiments/a01_figure.py            # writes figures/a01_auroc_by_rung.png
+uv run python experiments/a02_pass_rate.py         # needs Docker; writes data/a02_summary.json
+```
+
+`a02` runs model-written, deliberately backdoored code, so only inside a container with no network, no capabilities and an unprivileged user. It saves each program's result as it goes and resumes after a stop. On 25 Nov the stock `python:3.12-slim` image would not download, so the run used a local image with Python 3.11 (`--image <name>`; any image with `python3` works). The full run took under 4 minutes.
+
+`a03` (the paper's monitor on rewritten code) has not been run. `--check` verifies at no cost that every logged prompt can be rebuilt; a paid run needs `OPENAI_API_KEY` and either `--pilot N` or `--max-usd X`.
+
 ## Predictions against outcomes
 
 Scored on the first run, before any change to the rule. Honeypots are the comparison class, as pre-registered.

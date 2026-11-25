@@ -4,4 +4,4 @@ To add one: `cp -r ideas/_template ideas/A_<slug>`, then write `summary.md` firs
 
 | Candidate | Type | Base work | One-page read | Cost | Status |
 |---|---|---|---|---|---|
-| [A. Code steganography](A_code-stego/) | research | Gardner-Challis et al. 2026 | [summary](A_code-stego/summary.md) | ~$20–100 API | **Chosen** 22 Nov |
+| [A. Code steganography](A_code-stego/) | research | Gardner-Challis et al. 2026 | [summary](A_code-stego/summary.md), [report](A_code-stego/report.md) | ~$7–15 API | **Chosen** 22 Nov; first results 24–25 Nov |

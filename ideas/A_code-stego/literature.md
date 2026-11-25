@@ -1,6 +1,6 @@
 # Literature: A, code steganography
 
-State on 24 Nov 2026. This adds to the October review in `ILIAD Project 1` (58 notes, to 23 Oct); it does not repeat it. Every key links to a note in [docs/papers/](../../docs/papers/README.md).
+State on 24 Nov 2026. This adds to the October review in `ILIAD Project 1` (58 notes, to 23 Oct); it does not repeat it. Every key links to a note in [docs/papers/](../../docs/papers/README.md). The five research agents' full notes from 24 Nov, with every source and access date, are in [research/](research/).
 
 **How far to trust each line.** ✔ = I re-opened the source for the claim on 24 Nov. No signal = read by a research agent that day, with a note written from the source, and not re-checked by me. "Abstract only" is said where it applies.
 
