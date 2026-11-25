@@ -15,8 +15,15 @@
 
 **What I expect.** Renaming barely dents the bit, as in the papers. A standard shape kills bits hidden in loop style or comprehensions, but not bits hidden in *what* the code does, such as which algorithm it uses or how it handles odd inputs. The useful output is a map of which hiding places survive which level of stripping.
 
-**Why it matters for AI safety.** If simple, model-free stripping closes most of the channel, labs get a defence that keeps code readable and cannot be talked out of its job. If not, we learn exactly where hidden signals live, and so where monitors must look.
+**Why it matters for AI safety.** If simple, model-free stripping closes most of the channel, labs get a defence that keeps code readable and cannot be talked out of its job. If not, we learn exactly where hidden signals live, and so where monitors must look. One limit up front: in the main paper's own data a weaker *trusted* model already catches these particular attacks (AUROC 0.999 and 0.980 against honest code; over 99% safety on BigCodeBench). Collusion signals matter where the trusted model is too weak to do that, so this tests a defence for that case, on attacks that are easy for today's trusted model.
 
-**Where it stands (24 Nov 2026).** The sprint version is the smallest one: a single rule (a counter `while` becomes a `for`), tested on the main paper's own released attacks and, next, with its own monitor. The wider ladder and the trusted-model rewrite are left for later. First results, with no model called: checking for a `while` loop reads the signal almost as well as the paper's AI monitor does on BigCodeBench; the rule removes it from 74% of BigCodeBench attacks and 46% of APPS attacks and leaves other code alone; in one class of loop it must refuse, the sabotage is built into the loop; on BigCodeBench the rewritten loops still look unlike ordinary code; and all 182 rewritten APPS programs behave as before on their tests. See [report.md](report.md), [proposal.md](proposal.md) and [literature.md](literature.md).
+**Where it stands (25 Nov 2026).** The sprint version is the smallest one: a single rule (a counter `while` becomes a `for`), tested on the main paper's own released attacks and, next, with its own monitor. The wider ladder and the trusted-model rewrite are left for later. First results, with no model called:
+- On BigCodeBench, checking for a `while` loop reads the signal almost as well as the paper's AI monitor does. The margin rests on two decoys, and on APPS the check is far weaker.
+- The rule removes the signal from 74% of BigCodeBench attacks and 46% of APPS attacks, and leaves other code almost untouched.
+- The loops it must refuse are often where the attacker put the sabotage.
+- Rewritten attacks often gain an index loop that the decoys lack, so the rewrite leaves a trace of its own.
+- On the 182 rewritten APPS programs, no difference in behaviour was observed on their test inputs. BigCodeBench is not yet run.
+
+Two independent reviews each found programs the rule broke; those cases are now refused. See [report.md](report.md), [proposal.md](proposal.md) and [literature.md](literature.md).
 
 **Why me, why now.** It is a 30-hour pilot of a fuller project I proposed to the Iliad Fellowship, so the literature is read and the design is critiqued. It needs only API calls, Python's own `ast` module and two small libraries.

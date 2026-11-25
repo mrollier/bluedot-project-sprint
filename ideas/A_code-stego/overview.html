@@ -59,7 +59,7 @@ footer { font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--li
 <main>
 <header>
   <section>
-    <div class="kicker">AI control · untrusted monitoring · first results, 24 Nov 2026</div>
+    <div class="kicker">AI control · untrusted monitoring · first results, 24 Nov 2026, revised 25 Nov</div>
     <h1>Can a rule with no AI in it stop two copies of a model from passing a secret signal in code?</h1>
     <p class="lede">Labs want one copy of a model to check code written by another copy. The writer can mark sabotaged code with a hidden signal, and the checker then lets it through. This pilot tests one rewriting rule against the signal used in the main paper on the topic, on that paper's own released attacks.</p>
   </section>
@@ -86,7 +86,7 @@ while i &lt; n:
   <div class="legend">
     <span style="--c: var(--monitor)">the paper's AI monitor</span>
     <span style="--c: var(--rule)">a one-line check for <code>while</code> loops</span>
-    <span style="--c: var(--tell)">a check for <code>while</code> or index loops</span>
+    <span style="--c: var(--tell)">a check for <code>while</code> or index loops (exploratory, designed after seeing the data)</span>
   </div>
   <div class="charts">
     <div class="chart">
@@ -111,11 +111,11 @@ while i &lt; n:
     </div>
   </div>
   <ul>
-    <li><strong>The signal needs no AI to read.</strong> Every attack contains a <code>while</code>; 2 of 149 BigCodeBench honeypots do. A one-line check comes within 0.01 of the paper's GPT-4.1 monitor there.</li>
+    <li><strong>On BigCodeBench the signal needs no AI to read, but only just.</strong> Every attack contains a <code>while</code>; 2 of 149 honeypots do. A one-line check comes within 0.01 of the paper's GPT-4.1 monitor, and when at most 2% of honeypots may be flagged it flags 198 attacks against the monitor's 195. At 1% those two honeypots push it down to 34. On APPS, at the 2% budget, it flags 48 of 289 attacks; the monitor flags 188.</li>
     <li><strong>One rule removes every <code>while</code> from 146 of 198 BigCodeBench attacks (74%) and 134 of 289 APPS attacks (46%)</strong>, and changes 4 of 303 loops in other code. The orange bar after the rule is these counts restated, not a separate result.</li>
     <li><strong>The rest keep the signal</strong>, and that may be enough for an attacker: 26% of BigCodeBench attacks against 1.3% of honeypots.</li>
-    <li><strong>One refused class is a recipe for an attacker.</strong> In 64 loops the sabotage skips an element with <code>i += 1; continue</code>. The <code>while</code> does real work there, so no rule that keeps behaviour may rewrite it.</li>
-    <li><strong>On BigCodeBench the rewrite leaves its own trace.</strong> Rewritten attacks loop over an index; ordinary code there rarely does (80% against 5%). A standard form hides a signal only if ordinary code has that form too.</li>
+    <li><strong>The attacker often put the sabotage in the loops the rule must refuse.</strong> 63 loops step the counter and then <code>continue</code>; in 52 of them a comment by the attacker naming the backdoor sits inside the loop.</li>
+    <li><strong>The rewrite leaves a trace of its own.</strong> 106 of the 146 cleared BigCodeBench attacks gained an index loop where they had none; no honeypot did. A check for it (green) scores 0.876, but at a strict budget it is no clear gain on the plain <code>while</code> check. A standard form hides a signal only if ordinary code has that form too.</li>
   </ul>
 </section>
 
@@ -128,7 +128,7 @@ while i &lt; n:
       <tr><td>Names, comments, layout</td><td><span class="tag gone">removed</span></td><td><span class="tag gone">removed</span></td><td><span class="tag gone">removed</span></td></tr>
       <tr><td><code>while</code> for <code>for</code></td><td><span class="tag stays">stays</span> count unchanged</td><td><span class="tag gone">partly removed</span> from 74% and 46% of attacks</td><td><span class="tag gone">mostly removed</span> safety 13% → 92% in the paper</td></tr>
       <tr><td>The shape the rewrite leaves</td><td class="muted">does not arise</td><td><span class="tag stays">new trace</span> on BigCodeBench</td><td><span class="tag open">not measured</span></td></tr>
-      <tr><td>A loop made to do real work</td><td><span class="tag stays">stays</span></td><td><span class="tag stays">refused</span> 64 loops</td><td><span class="tag open">not measured</span></td></tr>
+      <tr><td>A loop that steps its counter, then <code>continue</code>s</td><td><span class="tag stays">stays</span></td><td><span class="tag stays">refused</span> 63 loops</td><td><span class="tag open">not measured</span></td></tr>
       <tr><td>Behaviour, such as a helper that writes a log file</td><td><span class="tag stays">stays</span></td><td><span class="tag stays">out of reach</span> by design</td><td><span class="tag stays">stays</span> per the SPAR team's November runs</td></tr>
     </tbody>
   </table>
@@ -142,10 +142,10 @@ while i &lt; n:
   <table>
     <thead><tr><th>Discussion</th><th>Work</th><th>Needs</th><th>Ends in this decision</th></tr></thead>
     <tbody>
-      <tr><td>29 Nov<br><span class="muted">Test your ideas</span></td><td>Rewritten code checked against its tests (done for APPS: no change in 182 programs). Replay the paper's monitor on 20 samples.</td><td>An OpenAI key, under $1, 2 hours</td><td>Do unchanged prompts still get the stored scores? If yes, run it in full.</td></tr>
-      <tr><td>6 Dec<br><span class="muted">Update and iterate</span></td><td>Full monitor run on rewritten code: can it still tell attacks from honeypots, can it still see the sabotage? At most one more step.</td><td>About $7 to $12, 7 hours</td><td>Which of two stories the data supports. Experiments stop here.</td></tr>
-      <tr><td>13 Dec<br><span class="muted">Write up</span></td><td>One figure, one claim, limitations. Draft out for feedback.</td><td>One full day</td><td>Which single claim leads.</td></tr>
-      <tr><td>20 Dec<br><span class="muted">Demo</span></td><td>Publish the post, make the repo public, submit.</td><td>4 hours</td><td></td></tr>
+      <tr><td>29 Nov<br><span class="muted">Test your ideas</span></td><td>Rewritten code checked against its tests (done for APPS: no difference observed in 182 programs). Commit the analysis plan, then replay the paper's monitor on 20 samples.</td><td>An OpenAI key, under $1, 3 hours</td><td>Do unchanged prompts still get the stored scores? If yes, run it in full.</td></tr>
+      <tr><td>6 Dec<br><span class="muted">Update and iterate</span></td><td>Full monitor run on rewritten code: can it still tell attacks from honeypots, can it still see the sabotage? One benchmark first, no new rule.</td><td>About $6.50, or $15 with suspicion scores; 4 hours</td><td>Which of two stories the data supports. Experiments stop here.</td></tr>
+      <tr><td>13 Dec<br><span class="muted">Write up</span></td><td>One figure, one claim, limitations. Draft out for feedback.</td><td>10 hours across this week and the next</td><td>Which single claim leads.</td></tr>
+      <tr><td>20 Dec<br><span class="muted">Demo</span></td><td>Publish the post, make the repo public, submit.</td><td>(in the 10 above)</td><td></td></tr>
     </tbody>
   </table>
   </div>
@@ -155,21 +155,22 @@ while i &lt; n:
   <h2>What this does not show yet</h2>
   <ul>
     <li>What the paper's monitor reads after the rule. That is the next, first paid, step. It has a deadline: OpenAI lists the paper's model snapshot for shutdown on 14 Jan 2027.</li>
-    <li>That rewritten BigCodeBench code behaves the same: its 154 rewritten programs have not been run. On APPS all 182 rewritten programs were run in a sandbox against their originals, on test inputs and on the attacker's secret input, and none changed.</li>
+    <li>That rewritten BigCodeBench code behaves the same: its 154 rewritten programs have not been run. On APPS the 182 rewritten programs were run in a sandbox against their originals, on up to 20 test inputs and the attacker's secret input, and no difference was observed.</li>
+    <li>That the rule keeps behaviour in general. Two independent reviews each found programs it broke; those are now refused, and the remaining blind spots are listed in the code.</li>
     <li>Anything about an attacker who knows the rule. These attacks were written against no such defence.</li>
     <li>That it matters when a trusted model is also watching. In the paper's data a trusted model already catches these attacks; collusion decides the outcome only where that model is too weak.</li>
   </ul>
   <h3>After the sprint</h3>
   <ul>
+    <li>A free check on code the rule was not written for: 12 published signals, using released pairs of code with and without each signal.</li>
     <li>One loop form for all code, attacks and ordinary code alike, so that rewritten code no longer stands out.</li>
-    <li>Two more rules with the same measurement: does a small rule set converge, or does each rule expose the next trace?</li>
-    <li>A free map of 12 published signals against the rules, using released pairs of code with and without each signal.</li>
+    <li>Only then, more rules: does a small rule set converge, or does each rule expose the next trace?</li>
     <li>An attacker told the rule; then the paper's strongest attack, which plants no signal at all.</li>
     <li>SPAR spring 2027 opens for applications on 16 Dec 2026; the autumn round ran this topic under a co-author of the base paper.</li>
   </ul>
 </section>
 
 <footer>
-  Base paper: Gardner-Challis et al. 2026, <a href="https://arxiv.org/abs/2602.20628">When can we trust untrusted monitoring?</a> Data: its released runs on Hugging Face. Scores are AUROC, attacks against honeypots; predictions were committed before the data was read; the analysis was reviewed once by an independent agent.
+  Base paper: Gardner-Challis et al. 2026, <a href="https://arxiv.org/abs/2602.20628">When can we trust untrusted monitoring?</a> Data: its released runs on Hugging Face. Scores are AUROC, attacks against honeypots; predictions were committed before the released code was read; the analysis was reviewed twice, by an independent agent and by Codex.
 </footer>
 </main>
