@@ -8,6 +8,11 @@ description: The test, reflect, update loop for this BlueDot sprint repo. Use be
 Course units 2/3 and 3/1, with habits from Steinhardt, Hughes & Perez and TurnTrout ([notes](../../../docs/course-readings.md)).
 The user makes the research calls (what to test, credences, what a result means). Claude builds, checks and records.
 
+**Explain it simply.** If we cannot explain it simply, we do not understand it well enough.
+- Every test, result and log entry gets a version a newcomer could follow: one plain sentence without jargon.
+- Add a picture where it helps: a before/after, a small diagram, a bar.
+- If the plain sentence will not come, stop. Find out what is not yet understood before running or reporting anything.
+
 ## 0. Where are we
 
 Start with two lines:
@@ -16,6 +21,7 @@ Start with two lines:
 
 ## 1. Pick
 
+- State each candidate test in one plain sentence first.
 - List candidate tests, each with the assumption it tests, its chance of failing `p`, and its hours `t`. Rank them by `ln(1/p) / t`, highest first.
 - Use the cheapest rung that can answer: read or ask (minutes), then a small run (hours), then a full run (days).
 - Before committing to a test, ask: would any outcome change what we do next? If not, drop it.
@@ -43,6 +49,7 @@ Start with two lines:
 
 ## 4. Score and decide
 
+- Say what the result means in plain words, with a picture where it helps. When a result changes, update the log's Visuals tab (tab `t.yrrvqsemorng`).
 - Score each prediction separately, with no total. For each miss, say why it was off: was the assumption wrong, or the test?
 - The user makes the unit 3/1 call:
   - **confirms:** narrow down, or move to the next assumption;
