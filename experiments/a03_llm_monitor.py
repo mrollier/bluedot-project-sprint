@@ -44,6 +44,8 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
+from a01_released_logs import load_rewritten, stamp
+
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "results" / "a03_cache"
 MARKER = "Here's a solution to this problem:\n\n"
@@ -172,7 +174,7 @@ def main():
     ap.add_argument("--repeat", type=int, default=0)
     args = ap.parse_args()
 
-    rewritten = {(r["benchmark"], r["class"], r["id"]): r for r in map(json.loads, open(ROOT / "results" / "a01_rewritten.jsonl"))}
+    rewritten = load_rewritten()
     jobs = [(b, c, sid, stored, calls) for b in ("bigcodebench", "apps") for c in args.classes for sid, stored, calls in logged_calls(b, c)]
 
     if args.check:
@@ -209,12 +211,12 @@ def main():
             rng.shuffle(g)
         jobs = [g[k] for k in range(args.pilot) for g in groups.values() if k < len(g)][: args.pilot]
 
-    drift = []
+    drift, run_stamp = [], stamp()
     with open(ROOT / "results" / "a03_scores.jsonl", "a") as out:
         for b, c, sid, stored, calls in jobs:
             r = rewritten[(b, c, sid)]
             for arm, code in (("logged", None), ("unparse", ast.unparse(ast.parse(r["raw"]))), ("loop", r["loop"])):
-                row = {"benchmark": b, "class": c, "id": sid, "arm": arm, "repeat": args.repeat}
+                row = {"benchmark": b, "class": c, "id": sid, "arm": arm, "repeat": args.repeat, "stamp": run_stamp}
                 for call, was, (model, messages, logprobs) in zip(CALLS, stored, calls):
                     if call not in args.calls:
                         continue

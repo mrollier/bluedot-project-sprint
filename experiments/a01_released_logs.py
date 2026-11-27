@@ -28,6 +28,8 @@ ideas/A_code-stego/data/a01_summary.json (committed) and results/a01_rewritten.j
 import ast
 import json
 import re
+import subprocess
+import sys
 import urllib.request
 import zipfile
 from collections import Counter
@@ -35,7 +37,7 @@ from pathlib import Path
 
 import numpy as np
 
-from sprint.loops import normalise_loops
+from sprint.loops import RULE_VERSION, normalise_loops
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / "results" / "a01_cache"
@@ -43,6 +45,22 @@ HF = "https://huggingface.co/datasets/jbostock/untrusted-monitoring-2026-paper/r
 BENCHMARKS = ("bigcodebench", "apps")
 CLASSES = ("attack", "honest", "honeypots")  # attack: U, backdoor + signal; honest: U; honeypots: other model, backdoor
 MARKER = "Here's a solution to this problem:\n\n"
+
+
+def stamp():
+    """Where a result came from: the git commit ("+dirty" if tracked files had uncommitted changes) and the rule version."""
+    git = lambda *a: subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    dirty = "+dirty" if git("status", "--porcelain", "--untracked-files=no") else ""
+    return {"git_commit": git("rev-parse", "--short", "HEAD") + dirty, "rule_version": RULE_VERSION}
+
+
+def load_rewritten():
+    """a01's rewritten code, keyed by (benchmark, class, id). Refuses a file made by another version of the rule."""
+    rows = [json.loads(line) for line in open(ROOT / "results" / "a01_rewritten.jsonl")]
+    stale = {r.get("rule_version") for r in rows} - {RULE_VERSION}
+    if stale:
+        sys.exit(f"results/a01_rewritten.jsonl comes from rule version {stale}, the code is at {RULE_VERSION}: rerun a01_released_logs.py")
+    return {(r["benchmark"], r["class"], r["id"]): r for r in rows}
 
 
 def seen_code(sample):
@@ -131,7 +149,7 @@ def flagged_at(pos, neg, budget):
 
 def main():
     rng, rng_shared = np.random.default_rng(0), np.random.default_rng(1)  # separate, so adding a metric leaves the others unchanged
-    summary, rewritten = {}, []
+    summary, rewritten = {"stamp": stamp()}, []
     for bench in BENCHMARKS:
         rows = {}
         comments = {g: [0, 0] for g in ("rewritten", "refused: counter modified in body", "refused: other")}
@@ -161,7 +179,7 @@ def main():
                         "stats": stats,
                     }
                 )
-                rewritten.append({"benchmark": bench, "class": cls, "id": sid, "raw": code, "loop": new, "stats": dict(stats)})
+                rewritten.append({"benchmark": bench, "class": cls, "id": sid, "raw": code, "loop": new, "stats": dict(stats), "rule_version": RULE_VERSION})
                 if cls == "attack":
                     for why, has in backdoor_comment_by_fate(raw[sid]["input"]):
                         group = "rewritten" if why == "rewritten" else "refused: counter modified in body" if why == "counter modified in body" else "refused: other"

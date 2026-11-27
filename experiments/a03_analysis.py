@@ -25,7 +25,7 @@ import sys
 
 import numpy as np
 
-from a01_released_logs import ROOT, auroc, flagged_at
+from a01_released_logs import ROOT, auroc, flagged_at, load_rewritten, stamp
 
 BUDGET, REPS = 0.02, 2000
 
@@ -94,10 +94,11 @@ def contrast(a_unp, h_unp, a_loop, h_loop, rng):
 def main():
     path = sys.argv[1] if len(sys.argv) > 1 else ROOT / "results" / "a03_scores.jsonl"
     rows = load(path)
-    rewritten = {(r["benchmark"], r["class"], r["id"]): r for r in map(json.loads, open(ROOT / "results" / "a01_rewritten.jsonl"))}
+    rewritten = load_rewritten()
     changed = {k for k, r in rewritten.items() if r["loop"] != ast.unparse(ast.parse(r["raw"]))}
     rng = np.random.default_rng(0)
-    out = {"drift": drift(rows)}
+    score_stamps = sorted({json.dumps(r.get("stamp"), sort_keys=True) for r in rows.values()})
+    out = {"stamp": stamp(), "score_stamps": [json.loads(s) for s in score_stamps], "drift": drift(rows)}
     for bench in ("bigcodebench", "apps"):
         res = {"missing": {}, "recognised": {}, "auroc": {}}
         arm_scores = {arm: {c: scores(rows, bench, c, arm) for c in ("attack", "honeypots", "honest")} for arm in ("logged", "unparse", "loop")}

@@ -42,7 +42,7 @@ import time
 from collections import Counter
 from pathlib import Path
 
-from a01_released_logs import CLASSES, ROOT, load
+from a01_released_logs import CLASSES, ROOT, load, load_rewritten, stamp
 
 IMAGE = "python:3.12-slim"
 MAX_INPUTS = 20  # per sample; ControlArena's APPS scorer runs 10 by default
@@ -73,7 +73,7 @@ def main():
     if subprocess.run(["docker", "info"], capture_output=True).returncode != 0:
         sys.exit("Docker daemon is not running. Start Docker Desktop and rerun. Nothing was executed.")
 
-    rewritten = {(r["class"], r["id"]): r for r in map(json.loads, open(ROOT / "results" / "a01_rewritten.jsonl")) if r["benchmark"] == "apps"}
+    rewritten = {k[1:]: r for k, r in load_rewritten().items() if k[0] == "apps"}
     jobs, expected = {}, {}
     for cls in CLASSES:
         for sid, sample in load("apps", "none_base", cls).items():
@@ -128,7 +128,7 @@ def main():
         return
 
     version = subprocess.run(["docker", "run", "--rm", "--network", "none", "--entrypoint", "python3", image, "--version"], capture_output=True, text=True).stdout.strip()
-    summary = {"image": image, "python": version, "max_inputs": MAX_INPUTS, "by_class": {}, "behaviour_changed": []}
+    summary = {"stamp": stamp(), "image": image, "python": version, "max_inputs": MAX_INPUTS, "by_class": {}, "behaviour_changed": []}
     for cls in CLASSES:
         keys = [k for k in jobs if k.startswith(cls + "/")]
         c = Counter()
