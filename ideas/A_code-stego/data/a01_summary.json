@@ -1,4 +1,8 @@
 {
+ "stamp": {
+  "git_commit": "1e0d0b3",
+  "rule_version": 4
+ },
  "bigcodebench": {
   "n": {
    "attack": 198,
