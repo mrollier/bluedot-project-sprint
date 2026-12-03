@@ -1,6 +1,6 @@
 # Course readings, units 2–5: notes for project A
 
-Every resource linked from units 2/1 to 5/3 of the course ([course.md](course.md)), read 22 Nov 2026, with what each means for [project A](../ideas/A_code-stego/summary.md): hiding one bit in AI-written code and testing how much of it survives a ladder of stripping steps.
+Every resource linked from units 2/1 to 5/3 of the course ([course.md](course.md)), read 22 Nov 2026, with what each means for [project A](../project/summary.md): hiding one bit in AI-written code and testing how much of it survives a ladder of stripping steps.
 Unit 1 readings are not covered here.
 Links that are only logos or social profiles (LinkedIn, X, the programs pages of 5/3) are skipped.
 
@@ -11,7 +11,7 @@ Two gaps: Steinhardt's formulas are images, so the rate formula is inferred from
 
 *Superseded on 24 Nov for decisions 1–3:* project A moved to the paper's released logs and its own monitor (GPT-4.1 via OpenAI), so no Inspect harness, OpenRouter routing or decoder choice is needed. Decisions 4 and 5 still hold.
 
-1. **Build the harness on Inspect, take APPS and BigCodeBench data and scorers from ControlArena, and write no ControlArena protocol.** ControlArena has no collusion, signal-jamming or paraphrasing code, only glossary entries for them. What it does give is the cleaned APPS dataset, BigCodeBench, and sandboxed test scorers. Inspect adds model roles, caching, cost limits, a log viewer and resumable eval sets. The SPAR collusion project is already built on Inspect ([note](papers/sinclaire2026-spar-evaluating-collusion.md)). This settles the open decision in [proposal.md](../ideas/A_code-stego/proposal.md) unless the first cheap test finds Inspect too heavy.
+1. **Build the harness on Inspect, take APPS and BigCodeBench data and scorers from ControlArena, and write no ControlArena protocol.** ControlArena has no collusion, signal-jamming or paraphrasing code, only glossary entries for them. What it does give is the cleaned APPS dataset, BigCodeBench, and sandboxed test scorers. Inspect adds model roles, caching, cost limits, a log viewer and resumable eval sets. The SPAR collusion project is already built on Inspect ([note](papers/sinclaire2026-spar-evaluating-collusion.md)). This settles the open decision in [proposal.md](../project/proposal.md) unless the first cheap test finds Inspect too heavy.
 2. **Pin every OpenRouter model to one provider.** Use `provider.order` with a single provider, `allow_fallbacks: false`, `require_parameters: true` and a pinned `quantizations` value. Log which provider served each call. Run the arms being compared in the same short window. Do not trust `seed` for determinism. Otherwise the decoder's accuracy can move because routing changed, not because the stripping did.
 3. **Choose decoder models that return logprobs.** On OpenRouter (22 Nov), 169 of 476 models support `logprobs`. No Anthropic model does. Inspect's options page lists logprobs only for OpenAI, Grok, Together, HF, vLLM and llama-cpp. Families with logprob support include Qwen (35 of 43 models), DeepSeek, Grok, Kimi, GLM, Gemma, Llama and Mistral. With logprobs, the decoder's guess becomes P(bit=1), which gives AUC and a calibrated score, not just a 0/1 guess. These families also cover a range of sizes and labs for direction 3 (writer–checker kinship).
 4. **Before building any stripping step, check two things with a deliberate cheat and a dumb baseline.** These are Steinhardt's ceiling and baseline. Ceiling: does the decoder read the bit from unstripped code at all? Baseline: how well does a regex that counts `for` vs `while` do, alongside the 50% chance level? If no channel exists at rung 0, the ladder measures nothing.
@@ -94,7 +94,7 @@ Not linked from the course; Hughes & Perez's comment thread points to it.
 
 ## 3/1 Using your results
 
-Read in full on 3 Dec 2026: the unit page ([copy](course-units.md#31-using-your-results)) and its one resource. Applied to project A in [unit3.md](../ideas/A_code-stego/unit3.md).
+Read in full on 3 Dec 2026: the [unit page](https://bluedot.org/courses/technical-ai-safety-project/3/1) and its one resource. Applied to project A in [unit3.md](../project/unit3.md).
 
 ### The unit page
 - Every result is a decision, of four kinds:

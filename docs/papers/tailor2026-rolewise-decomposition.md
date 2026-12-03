@@ -25,7 +25,7 @@ The corpus is 7,200 texts from Claude Haiku 4.5, GPT-5.4-mini and Gemini 3.5 Fla
 - **Counts without intervals** in the sections I read.
 
 ## Relevance
-**A (ideas/A_code-stego).** This is the best new statement of how A should measure "does the bit survive". The paper's own sentence fits A exactly: a drop in end-to-end recovery cannot show whether an intervention removed the encoded message or just made decoding harder. For A:
+**A (project).** This is the best new statement of how A should measure "does the bit survive". The paper's own sentence fits A exactly: a drop in end-to-end recovery cannot show whether an intervention removed the encoded message or just made decoding harder. For A:
 - report a deterministic detector of the signal on the normalised code (an AST check per carrier) separately from the monitor's decode rate. The first says whether the bit is still physically there. The second says whether this monitor can still read it;
 - run a mismatched-label control (check the detector on code that was never signalled) to get the incidental-match rate;
 - expect the decoder to be the weak link. A null from the monitor after normalisation is weak evidence unless the detector also says the feature is gone.

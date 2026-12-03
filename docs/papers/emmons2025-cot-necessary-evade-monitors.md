@@ -26,7 +26,7 @@ The RL result is the part the earlier review flagged. Evasion was learned, and b
 - **Possibly overfit environment.** The authors report it was hard to find an agent task where CoT helped at all.
 
 ## Relevance
-**A (ideas/A_code-stego).** No direct bearing on code signals, but one transferable warning. A defence that watches or removes a fixed, known feature invites the attacker to move the information to a place the defence does not touch, and optimisation finds places the designers did not list. Here that took about a million episodes, not a prompt. For A this means two things.
+**A (project).** No direct bearing on code signals, but one transferable warning. A defence that watches or removes a fixed, known feature invites the attacker to move the information to a place the defence does not touch, and optimisation finds places the designers did not list. Here that took about a million episodes, not a prompt. For A this means two things.
 - A result against hand-written carriers is an upper bound on the defence. A should include at least one arm where the writer is told the exact rewrite and chooses its own hiding place, and should say clearly that a trained attacker is untested.
 - The "targeted mistakes" trick is a channel in content, not in form. The code analogue is a signal in behaviour on rare inputs or in constants, which no behaviour-preserving rewrite can remove. A should name this as the layer its normaliser cannot reach.
 

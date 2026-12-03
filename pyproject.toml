@@ -1,7 +1,7 @@
 [project]
 name = "sprint"
 version = "0.1.0"
-description = "BlueDot Technical AI Safety Project Sprint"
+description = "A loop rule against a hidden collusion signal in AI-written code (BlueDot Technical AI Safety Project Sprint)"
 requires-python = ">=3.12"
 dependencies = [
     "matplotlib>=3.11.2",
@@ -14,7 +14,5 @@ build-backend = "hatchling.build"
 
 [dependency-groups]
 dev = [
-    "ipykernel>=7.4.0",
-    "nbconvert>=7.17.2",
     "pytest>=9.2.0",
 ]

@@ -25,7 +25,7 @@ An important design choice: the monitor needs no signal from the policy. It simp
 - **I did not read the appendices** with per-method tables in detail.
 
 ## Relevance
-**A (ideas/A_code-stego).** It marks the limit of what A can claim, and it places A in a defence stack.
+**A (project).** It marks the limit of what A can claim, and it places A in a defence stack.
 - **Signal jamming does nothing against signal-free collusion.** Here the "signal" is the misbehaviour itself. No rewrite that preserves the backdoor can remove it. A should say that normalisation targets one route (an output signal that separates real attacks from honeypots) and not the others.
 - **The routes are complementary.** Signal-free collusion is what honeypots and corrective fine-tuning address, and this paper shows fine-tuning leaves 14–20%. A signal is what lets a colluding monitor pass honeypots. A's rewrite attacks that step. The paper's own related-work section cites the argument that untrusted monitoring is insufficient without a signal-jamming layer.
 - **Reporting lesson.** Near-perfect removal on the tested case overstated removal on untested cases (1–2% against 14–20%). The analogue for A: a normaliser that kills every carrier in its test list says little about carriers outside the list. A should hold out carrier families and report the held-out rate separately.

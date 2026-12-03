@@ -23,7 +23,7 @@ They compare iMEC with arithmetic coding, Meteor and adaptive dynamic grouping, 
 - **No code as cover.** Text, audio and images only.
 
 ## Relevance
-**A (ideas/A_code-stego).** Background that sharpens A's motivation. It bears on A in two ways.
+**A (project).** Background that sharpens A's motivation. It bears on A in two ways.
 - **Detection has a ceiling.** If the writer can sample from a known distribution, a hidden message can be statistically invisible. A monitor that only looks for odd-looking code cannot be the whole defence. That argues for defences that change the output, which is what A tests.
 - **A rewrite is outside the proof.** Perfect security says nothing about survival. A token-level coupling needs the receiver to see the exact tokens. A deterministic normaliser that changes tokens breaks decoding unless the scheme adds error correction and lives in features the normaliser keeps. So the open question for A is not "can the signal be detected?" but "which features does the rewrite leave free?".
 

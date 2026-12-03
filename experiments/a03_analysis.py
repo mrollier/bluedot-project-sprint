@@ -1,8 +1,8 @@
 """A03 analysis: what the paper's monitor reads after the loop rule. Fixed in advance by
-ideas/A_code-stego/prereg_a03.md; committed before any paid data existed.
+project/prereg_a03.md; committed before any paid data existed.
 
 Reads results/a03_scores.jsonl (written by a03_llm_monitor.py) and writes
-ideas/A_code-stego/data/a03_summary.json. No model is called.
+project/data/a03_summary.json. No model is called.
 
     uv run python experiments/a03_analysis.py [scores.jsonl]
 
@@ -29,8 +29,8 @@ from a01_released_logs import ROOT, auroc, load_rewritten, stamp, threshold as b
 
 BUDGET, REPS = 0.02, 2000
 # a03b (3 Dec): the 20 pilot samples were seen before this analysis was fixed, so they are left out of
-# every measure except drift. ideas/A_code-stego/prereg_a03b.md.
-PILOT = {tuple(x) for x in json.load(open(ROOT / "ideas" / "A_code-stego" / "data" / "a03_pilot_ids.json"))}
+# every measure except drift. project/prereg_a03b.md.
+PILOT = {tuple(x) for x in json.load(open(ROOT / "project" / "data" / "a03_pilot_ids.json"))}
 
 
 def load(path):
@@ -129,7 +129,7 @@ def main():
             res["suspicion_loop_minus_unparse_changed_attacks"] = {"mean": round(float(np.mean(pairs)), 3), "ci95": [round(float(x), 3) for x in np.percentile(boot, [2.5, 97.5])], "n": len(pairs)}
         res["main_contrast_5%"] = contrast(u["attack"], u["honeypots"], lp["attack"], lp["honeypots"], rng, budget=0.05)  # a03b secondary
         out[bench] = res
-    dest = ROOT / "ideas" / "A_code-stego" / "data" / "a03_summary.json"
+    dest = ROOT / "project" / "data" / "a03_summary.json"
     if len(sys.argv) <= 1:  # a test file given on the command line writes nothing
         dest.write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out, indent=1))

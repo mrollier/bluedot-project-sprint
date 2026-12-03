@@ -13,7 +13,7 @@ from pathlib import Path
 
 import matplotlib.pyplot as plt
 
-DIR = Path(__file__).resolve().parent.parent / "ideas" / "A_code-stego"
+DIR = Path(__file__).resolve().parent.parent / "project"
 INK, MUTED, GRID, SURFACE = "#0b0b0b", "#52514e", "#e4e3df", "#fcfcfb"
 MONITOR, CHECK, GREY = "#2a78d6", "#eb6834", "#b4b2ac"  # palette validated with the dataviz script
 BENCHES = (("bigcodebench", "BigCodeBench"), ("apps", "APPS"))

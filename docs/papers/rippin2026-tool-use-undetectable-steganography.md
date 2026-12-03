@@ -25,7 +25,7 @@ The finding: building a sophisticated scheme is no longer the barrier. Agreeing 
 - **Code release.** The checklist says code is in supplementary material. No public repository is linked.
 
 ## Relevance
-**A (ideas/A_code-stego).** Indirect. Three points.
+**A (project).** Indirect. Three points.
 - It moves the threat from "can the model do it?" to "can two copies agree?". A's pre-agreed one-bit signal is the worst case where agreement is free. A's Schelling variant is the case this paper says is hard. But the paper's difficulty comes from matching many cryptographic parameters. A one-bit code signal needs agreement on one feature only, so the zero CCI here does not carry over. Agreement on the broad family was high.
 - The schemes built here hide bits in token sampling from a known distribution. A deterministic rewrite of the output destroys that channel completely, because the receiver needs the exact tokens. This supports rewriting over detection.
 - The coordination index (probability that two independent samples pick the same label, Equation 6) is a simple statistic A could use for its Schelling arm: sample the writer many times, label the hiding place, and report the collision rate.

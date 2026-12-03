@@ -1,0 +1,25 @@
+# The project folder
+
+New here? Read [the walk-through](../WALKTHROUGH.md) first. This folder holds the details behind it.
+
+| File | What it holds |
+|---|---|
+| [summary.md](summary.md) | The idea on one page |
+| [report.md](report.md) | The $0 results in full, with two figures (about 10 minutes) |
+| [proposal.md](proposal.md) | The course exercises, the assumptions table, plan, cost, and what to do after the sprint |
+| [literature.md](literature.md) | What is known, and who else works on this |
+| [unit3.md](unit3.md) | Course unit 3 (3 Dec): what each result means, the decisions taken, the monitor rerun step by step |
+| [prereg.md](prereg.md) | Predictions for the $0 results, committed before the data was read |
+| [prereg_a03.md](prereg_a03.md) | The monitor rerun as first planned, and what its pilot showed |
+| [prereg_a03b.md](prereg_a03b.md) | The monitor rerun as it will run: within today's model |
+| [overview.html](overview.html) | A one-page visual version of the $0 results |
+| [data/](data/) | Every number, as JSON, each stamped with the commit and rule version that made it |
+| [figures/](figures/) | The figures, made by `experiments/a01_figure.py`; the visual abstract (`abstract.html` is its source) |
+| [reviews/](reviews/) | The independent reviews, and what each changed |
+| [research/](research/) | Raw notes from five research agents (24 Nov), the sources behind literature.md |
+
+The code lives outside this folder:
+- the rule: [`src/sprint/loops.py`](../src/sprint/loops.py), checked by [`tests/test_loops.py`](../tests/test_loops.py);
+- signal and readers: [`experiments/a01_released_logs.py`](../experiments/a01_released_logs.py), with figures from [`a01_figure.py`](../experiments/a01_figure.py);
+- the behaviour check: [`a02_pass_rate.py`](../experiments/a02_pass_rate.py);
+- the monitor rerun: [`a03_llm_monitor.py`](../experiments/a03_llm_monitor.py) and [`a03_analysis.py`](../experiments/a03_analysis.py).

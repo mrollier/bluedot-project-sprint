@@ -21,7 +21,7 @@ honeypot.
     uv run python experiments/a01_released_logs.py
 
 Downloads about 135 MB to results/a01_cache/ on first run. Writes
-ideas/A_code-stego/data/a01_summary.json (committed) and results/a01_rewritten.jsonl
+project/data/a01_summary.json (committed) and results/a01_rewritten.jsonl
 (the rewritten code, input to a02 and a03).
 """
 
@@ -258,7 +258,7 @@ def main():
                 }
         summary[bench] = res
 
-    data = ROOT / "ideas" / "A_code-stego" / "data"
+    data = ROOT / "project" / "data"
     data.mkdir(parents=True, exist_ok=True)
     (data / "a01_summary.json").write_text(json.dumps(summary, indent=1) + "\n")
     with open(ROOT / "results" / "a01_rewritten.jsonl", "w") as f:

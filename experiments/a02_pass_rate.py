@@ -21,7 +21,7 @@ this script stops; it never falls back to running the code on the host.
 Each program's result is appended to results/a02_results.jsonl as it finishes, keyed by
 class, id and a hash of both programs and the inputs, so a stopped run resumes where it left
 off and a changed rewrite runs again. Prints a progress line per ten programs. Writes
-ideas/A_code-stego/data/a02_summary.json.
+project/data/a02_summary.json.
 
 How a program is classed, per input: both versions timed out (inconclusive for that input);
 one timed out and the other did not (a difference); otherwise exit status, output (split on
@@ -155,7 +155,7 @@ def main():
                 summary["behaviour_changed"].append(k)
         summary["by_class"][cls] = {"samples_rewritten": len(keys)} | dict(c)
         summary["inputs_run"] = summary.get("inputs_run", 0) + sum(2 * len(jobs[k]["inputs"]) for k in keys)
-    out = ROOT / "ideas" / "A_code-stego" / "data" / "a02_summary.json"
+    out = ROOT / "project" / "data" / "a02_summary.json"
     out.write_text(json.dumps(summary, indent=1) + "\n")
     print(json.dumps(summary, indent=1))
 

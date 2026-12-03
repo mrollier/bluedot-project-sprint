@@ -25,7 +25,7 @@ The authors then rebuild the pairs with one model (Claude Sonnet 5 or Haiku 4.5)
 - **Workshop paper.** The main body is five pages.
 
 ## Relevance
-**A (ideas/A_code-stego).** This is a data-hygiene warning for A, not a competitor. If A takes backdoors from the public APPS set and honest code from people, then author style is a ready-made signal that A never planted. A monitor, or a decoder, can then separate the classes without reading the planted bit. Concrete consequences:
+**A (project).** This is a data-hygiene warning for A, not a competitor. If A takes backdoors from the public APPS set and honest code from people, then author style is a ready-made signal that A never planted. A monitor, or a decoder, can then separate the classes without reading the planted bit. Concrete consequences:
 - have one model write both the honest and the backdoored version from matched prompts, or build signalled and unsignalled versions as minimal pairs;
 - validate every backdoor (legal trigger, wrong output on it, passes public tests) before counting it;
 - report a bag-of-words and a length baseline next to every decode rate and monitor score, with a shuffled-label control.

@@ -42,7 +42,7 @@ import ast
 from collections import Counter
 from types import SimpleNamespace
 
-# Bump on any change to what the rule rewrites or refuses. History: ideas/A_code-stego/report.md, "How the rule changed".
+# Bump on any change to what the rule rewrites or refuses. History: project/report.md, "How the rule changed".
 RULE_VERSION = 4
 _SCOPES = (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.Lambda)
 _LOOPS = (ast.For, ast.AsyncFor, ast.While)

@@ -1,67 +1,48 @@
-# BlueDot Technical AI Safety Project Sprint
+# Can a simple rule stop two AI copies from passing a secret wink in code?
 
-Working repository for my project in BlueDot Impact's [Technical AI Safety Project Sprint](https://bluedot.org/courses/technical-ai-safety-project): a 5-week, part-time course (about 30 hours) in which each participant makes one technical contribution to AI safety by building on existing work, guided by an AI safety mentor.
+When one copy of an AI model checks the code another copy writes, the writer can hide a backdoor and mark it with a secret signal. In the main paper on this, the signal is a `while` loop where a `for` loop is natural, and the checking copy waves the code through. This project tests one rule, with no AI in it, that rewrites such loops into the standard form while keeping what the code does.
 
-## Course at a glance
+**Start here: [the walk-through](WALKTHROUGH.md)**, the whole project in plain words, about 20 minutes.
 
-- **Dates:** five Sunday discussions, 14:30–15:30, from 22 Nov to 20 Dec 2026, one per section: pick a project, test ideas, iterate, write up, demo.
-- **Project types:** research (replicate a finding and add a simple extension) or engineering (tooling, open issues in safety libraries).
-- **End products:** a project log (Google Doc, open for comments), a public write-up (blog post, then X thread, LessWrong, LinkedIn), and **this repo, made public** so others can run, replicate or extend the code.
-- **Judged on:** clarity, relevance to AI safety, project quality ([criteria](docs/course.md#5-project-demo-discussion-20-dec)).
-- **Compute:** [Rapid Grants](https://bluedot.org/grants/rapid), $50–100 for first experiments, up to $500 after a proof of concept.
+![Visual abstract](project/figures/abstract.png)
 
-The full schedule, every unit's content and exercises, and BlueDot's suggested projects are in [docs/course.md](docs/course.md).
+## Results so far
 
-## Status
+| Finding | |
+|---|---|
+| The rule removes the signal from the paper's attacks | 74% on BigCodeBench, 46% on APPS |
+| Ordinary code it touches | 4 of 303 loops |
+| Rewritten programs that behave differently on their tests | 0 of 182 (APPS) |
+| Attacks a plain `while` search still picks out (at most 2% of honeypots flagged) | 198 → 52 of 198 on BigCodeBench, 48 → 29 of 289 on APPS |
+| Does the AI monitor still recognise them? | **Open:** pre-registered, run next ([status](WALKTHROUGH.md#7-the-open-question-does-the-ai-monitor-still-read-it)) |
 
-- **Project:** [A. Can AI-written code still carry a hidden bit once stripped to its bare essentials?](ideas/A_code-stego/summary.md) Chosen 22 Nov 2026; the only project from 27 Nov on. Progress is logged in the [project log](https://docs.google.com/document/d/13_6qPSB_9XNam1wDmrzxyoJhdVRIUQknoToYL5yTNVE/edit) (its second tab holds visuals), one entry per test, following the `/rep` skill in `.claude/skills/rep/`.
-- **First results (24–25 Nov, $0, no model called):** one loop rule removes the published collusion signal from 74% of BigCodeBench and 46% of APPS attacks, without changing behaviour on the APPS tests. Still open: whether the paper's own AI monitor can read the signal after the rule (pre-registered; about $11, before the model's shutdown on 14 Jan 2027). Start at the [folder guide](ideas/A_code-stego/README.md); [report](ideas/A_code-stego/report.md). Unit 3 decisions and next steps (3 Dec): [unit3.md](ideas/A_code-stego/unit3.md).
-- **Parked from 27 Nov, kept for reference: D and E.**
-- **Candidate D, worked out 24–25 Nov ($0):** [Does one hub claim break the debate guarantee?](ideas/D_debate-graphs/report.md) A reproduction and stress test of Heckett's "Local Factor Graph Debate". Answer: no, and classical results already said so. Read the [report](ideas/D_debate-graphs/report.md), or walk through notebooks [1](notebooks/01_basics_and_reproduction.ipynb), [2](notebooks/02_hub_kill_test.ipynb), [3](notebooks/03_uneven_trees.ipynb). There is also an [interactive web page](https://claude.ai/artifact/Vbgbad4NqWGULwtLUq4e1f) and a [short slide deck](https://claude.ai/artifact/Rdo6A7PdjFNy9ZhYFRWD5v); both links are private until shared from their Share menu. Their sources are in `ideas/D_debate-graphs/web/` and `ideas/D_debate-graphs/deck/`.
-- **Candidate E, started and stopped 25 Nov ($0):** [how often does one wrong sub-claim flip the verdict on an argument?](ideas/E_argument-stability/summary.md) A follow-up to D aimed at a question the UK AISI lists as open. Three runs on a small local model, with an independent review after the first. The judge follows made-up steps with known answers; science steps come out as "every statement needed"; essay steps were too noisy to read, twice. No number for essay arguments exists, and no further run is planned on this design. Charts: [notebook 4](notebooks/04_argument_stability.ipynb). Guide: [ideas/E_argument-stability/README.md](ideas/E_argument-stability/README.md).
-- **Code:** project A in `src/sprint/loops.py`, `tests/test_loops.py`, `experiments/a01`–`a03`. Project D in `src/sprint/debate.py`, `tests/test_debate.py`, `experiments/01`–`04`. Project E in `experiments/e01_step_tables.py`, `tests/test_e01.py`. D's folder guide is [ideas/D_debate-graphs/README.md](ideas/D_debate-graphs/README.md).
+Built on [Gardner-Challis et al. (2026)](docs/papers/gardnerchallis2026-untrusted-monitoring.md) and its released logs. Made during BlueDot Impact's [Technical AI Safety Project Sprint](https://bluedot.org/courses/technical-ai-safety-project) (Nov–Dec 2026); course notes in [docs/course.md](docs/course.md).
+
+## Run it
+
+Needs [uv](https://docs.astral.sh/uv/). Python 3.12 is installed by uv.
+
+```sh
+uv sync
+uv run pytest                                      # the rule's checks, seconds
+uv run python experiments/a01_released_logs.py     # downloads ~135 MB of the paper's logs once, $0
+uv run python experiments/a01_figure.py            # the two figures
+uv run python experiments/a02_pass_rate.py         # needs Docker; runs model-written code only in a sealed container
+uv run python experiments/a03_llm_monitor.py --check   # $0; paid runs need OPENAI_API_KEY in .env
+```
 
 ## Layout
 
 ```
-ideas/                 one lettered folder per candidate project (A_<slug>/, B_<slug>/, ...)
-  README.md            index of candidates, with status and cost
-  _template/           copy this to start a candidate
-    summary.md         one-page plain-language version: read this first
-    proposal.md        the full plan: question, closest work, steps, scope
-    literature.md      what is known, what is open, scoop watch
-docs/course.md         schedule, unit content, exercises, suggested projects, criteria
-docs/course-units.md   full text of every unit (BlueDot's public course content, kept for reference)
-docs/course-readings.md notes on every unit 2–5 resource, applied to project A
-docs/papers/           <key>.md reading note for every cited work (PDFs not in git)
-docs/papers/README.md  literature index, generated by tools/papers.py
-tools/papers.py        rebuilds the literature index; `fetch` re-downloads missing PDFs
-src/sprint/            project code (Python package)
-tests/                 checks for src/sprint (`uv run pytest`)
-experiments/           scripts that produce results; a01–a03 belong to project A, 01–04 to project D, e01–e03 to project E
-notebooks/             step-by-step walkthroughs with outputs: 1 to 3 for project D, 4 for project E
-results/               experiment outputs and downloaded logs, not in git
+WALKTHROUGH.md      start here
+project/            write-ups, pre-registrations, data (JSON), figures, reviews
+src/sprint/loops.py the loop rule
+tests/              checks of the rule
+experiments/        a01 signal and readers · a02 behaviour · a03 the monitor rerun
+docs/papers/        one reading note per cited work; index rebuilt by tools/papers.py
+docs/course*.md     the course this was made for, and notes on its readings
+.claude/skills/rep/ the test-predict-log routine used for every experiment
+results/            downloaded logs and raw outputs, not in git
 ```
 
-## Setup
-
-```sh
-uv sync                      # creates .venv with Python 3.12
-python3 tools/papers.py      # rebuild docs/papers/README.md after adding a note
-python3 tools/papers.py fetch
-uv run pytest                # all tests
-```
-
-Project A, from a fresh clone (details in [the report](ideas/A_code-stego/report.md#reproduce)):
-
-```sh
-uv run python experiments/a01_released_logs.py   # downloads ~135 MB of released logs, $0
-uv run python experiments/a01_figure.py
-uv run python experiments/a02_pass_rate.py       # needs Docker; runs model-written code only in a container with no network
-uv run python experiments/a03_llm_monitor.py --check   # $0; paid runs need OPENAI_API_KEY and --pilot or --max-usd
-```
-
-## Conventions
-
-- Every cited work gets a note in `docs/papers/<firstauthor><year>-<slug>.md` (title, authors, link, summary, key numbers, critique, relevance). Nothing is cited from memory.
-- A candidate is chosen when its `summary.md` is written and checked against the course's scoping unit ([1/4 Scope it down](https://bluedot.org/courses/technical-ai-safety-project/1/4)). The chosen folder stays in `ideas/`; the README status points to it.
+The candidate projects explored before this one was chosen (reviewer networks, model kinship, debate on hub graphs, argument stability) are kept under the git tag [`candidates-archive`](../../tree/candidates-archive).

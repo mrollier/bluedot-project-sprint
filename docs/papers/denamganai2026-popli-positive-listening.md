@@ -22,7 +22,7 @@ The test bed is a simulated double-auction market with three sellers and three b
 - **Single-author work in progress.** Unreviewed.
 
 ## Relevance
-**A (ideas/A_code-stego).** Not about code, but the design is A's experiment seen from the detection side. A applies a meaning-preserving rewrite to code and asks whether the monitor's verdict changes. This paper turns the same contrast into a detector, and its controls are what A needs.
+**A (project).** Not about code, but the design is A's experiment seen from the detection side. A applies a meaning-preserving rewrite to code and asks whether the monitor's verdict changes. This paper turns the same contrast into a detector, and its controls are what A needs.
 - **Outsider control.** Run the same original and normalised code past a monitor that does not hold the key. If its verdict also shifts, the rewrite changed something other than the signal (for example it made the backdoor easier or harder to see). The difference between the two monitors' shifts is the collusion effect. lu2026 uses the same subtraction.
 - **Instrument checks before results.** Verify that the rewrite destroys the carrier (a deterministic check) and keeps behaviour (tests) on every item, and report both rates, before reading any monitor number.
 - **A possible extra result for A at no extra cost.** "The monitor's verdict depends on a behaviour-preserving rewrite" is itself a collusion alarm. A could report how often verdict changes under normalisation flag a keyed monitor against an honest one.

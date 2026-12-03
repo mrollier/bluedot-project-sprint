@@ -28,7 +28,7 @@ The benchmark has two tasks with the same structure: a committee vote (2,500 epi
 - **White-box only.** Not usable on API models.
 
 ## Relevance
-**A (ideas/A_code-stego).** No direct result on code signals. It matters for A in two ways.
+**A (project).** No direct result on code signals. It matters for A in two ways.
 - **It weakens the main alternative to A.** If probes on the monitor mostly read "this agent was given a rule", they are a less complete answer to collusion signals than recent papers suggested. lu2026 found the same thing in the code setting (a probe on a harmless-rule monitor scored 0.92 against 0.95). That keeps input-side defences such as A's rewrite in play.
 - **Its controls apply to A's own measurements.** (a) Separate "the monitor was told the key" from "the monitor acted on the signal": include a monitor that knows the key with a harmless consequence. (b) Do not score anything that leaks the outcome. (c) Before comparing a decoder against a baseline, measure the ceiling, that is, the share of items where the signal is physically present after the rewrite. (d) Always include a model-free baseline (bag-of-words), which here beat the probe on emergent collusion.
 

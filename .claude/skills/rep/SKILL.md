@@ -16,7 +16,7 @@ The user makes the research calls (what to test, credences, what a result means)
 ## 0. Where are we
 
 Start with two lines:
-- **Crux:** the open assumption with the highest stakes and the most uncertainty. For project A, this is the assumptions table in `ideas/A_code-stego/proposal.md`.
+- **Crux:** the open assumption with the highest stakes and the most uncertainty. For project A, this is the assumptions table in `project/proposal.md`.
 - **Blocker:** if there is one, ask the user about it at once. Do not fill the wait with polish or side projects.
 
 ## 1. Pick

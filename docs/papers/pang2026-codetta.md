@@ -27,7 +27,7 @@ The part that matters for defences is Section 7.4. The authors attack their own 
 - **Undetectability is proved against a passive auditor,** under computational assumptions. I did not check the proofs.
 
 ## Relevance
-**A (ideas/A_code-stego).** Mostly a boundary marker. Two things bear on A.
+**A (project).** Mostly a boundary marker. Two things bear on A.
 - **It is the strongest current "rewriting does not close the channel" result, and it is for prose.** With error correction and local addressing, half the capacity survives edits that double perplexity. The lesson for A is that a rewrite must be a canonical form, not a perturbation. If the normaliser merely changes many things at random, an attacker with redundancy survives. If it maps every member of an equivalence class to one representative, capacity inside that class is zero by construction, and the question becomes which classes it covers. Code allows this in a way prose does not. That is A's main advantage and should be stated.
 - **Usefulness cost belongs in the result.** Their defence has a measured price (perplexity, damaged fields). A's equivalent is test pass rate and monitor accuracy on honest code after normalisation.
 
