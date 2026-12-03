@@ -14,8 +14,10 @@ __pycache__/
 
 # Tools
 .playwright-mcp/
+
 *.log
 .DS_Store
 
 # Saved source pages of paper notes (third-party content)
 docs/papers/*.html
+.vscode/

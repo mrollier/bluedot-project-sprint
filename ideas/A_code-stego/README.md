@@ -6,6 +6,7 @@ Read in this order:
 2. [report.md](report.md): the first results, with two figures (about 10 minutes).
 3. [proposal.md](proposal.md): the sprint exercises, assumptions, plan and cost.
 4. [literature.md](literature.md): what is known, and who else works on this.
+5. [unit3.md](unit3.md): unit 3 (3 Dec): what each result means, the decisions still open, and the monitor rerun step by step.
 
 Visual version: [overview.html](overview.html), also published as a private page.
 

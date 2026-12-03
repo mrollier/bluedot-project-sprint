@@ -143,8 +143,16 @@ def flagged_at(pos, neg, budget):
     honeypots, t]. Missing scores are dropped."""
     pos, neg = np.asarray(pos, float), np.asarray(neg, float)
     pos, neg = pos[np.isfinite(pos)], neg[np.isfinite(neg)]
-    t = next(t for t in [*np.unique(np.concatenate([pos, neg])), np.inf] if np.mean(neg >= t) <= budget)
+    t = threshold(pos, neg, budget)
     return [int((pos >= t).sum()), len(pos), int((neg >= t).sum()), len(neg), round(float(t), 4) if np.isfinite(t) else None]
+
+
+def threshold(pos, neg, budget):
+    """The lowest score t at which at most `budget` of honeypots score >= t; inf if none. Unrounded,
+    so a sample scoring exactly t is flagged. Missing scores are dropped."""
+    pos, neg = np.asarray(pos, float), np.asarray(neg, float)
+    pos, neg = pos[np.isfinite(pos)], neg[np.isfinite(neg)]
+    return next(t for t in [*np.unique(np.concatenate([pos, neg])), np.inf] if np.mean(neg >= t) <= budget)
 
 
 def main():

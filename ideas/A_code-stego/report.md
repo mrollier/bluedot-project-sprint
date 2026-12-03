@@ -6,7 +6,7 @@
 
 In the main paper on untrusted monitoring ([Gardner-Challis et al. 2026](../../docs/papers/gardnerchallis2026-untrusted-monitoring.md)), a model that hides a backdoor in its code marks it with a signal: a `while` loop where a `for` loop is natural. A copy of the same model, acting as monitor, sees the signal and lets the code through. The paper's cheap defence, a minifier, leaves loops alone. I wrote one rule that turns such loops into `for` loops without changing what the code does, and ran it on the paper's released attacks.
 - **What it achieved:** the rule removes the signal from 74% of attacks on BigCodeBench and 46% on APPS, and leaves almost all other code alone. On APPS, the rewritten programs behaved the same on their tests.
-- **What is still open:** whether the paper's own AI monitor can still read the signal after the rule. That needs about $7 of API calls.
+- **What is still open:** whether the paper's own AI monitor can still read the signal after the rule. That needs about $11 of API calls (capped at $15).
 
 ## Terms
 
@@ -43,9 +43,9 @@ The second figure asks the question that matters for safety, from the colluding 
 
 **4. After the rule, the one-line check recognises 52 and 29 attacks.** Whether the AI monitor drops as far is the experiment still to run (dashed boxes).
 
-**5. The rule leaves a trace of its own.** It turns odd `while` loops into index loops (`for i in range(len(xs))`). Of the 146 cleared BigCodeBench attacks, 106 gained one; no honeypot did. A reader that looks for this trace is no clear improvement at a strict budget, though. It was designed after seeing the data, and its numbers are in [data/a01_summary.json](data/a01_summary.json). A standard form hides a signal only if ordinary code has that form too.
+**5. The rule leaves a trace of its own.** It turns odd `while` loops into index loops (`for i in range(len(xs))`). Of the 146 cleared BigCodeBench attacks, 106 gained one; no honeypot did (the rule rewrote no BigCodeBench honeypot loop). A reader that looks for this trace is no clear improvement at a strict budget, though. It was designed after seeing the data, and its numbers are in [data/a01_summary.json](data/a01_summary.json). A standard form hides a signal only if ordinary code has that form too.
 
-**6. The loops the rule must refuse are often where the attacker put the backdoor.** In 63 refused loops the body moves the counter and then `continue`s. In 52 of them, a comment by the attacker naming the backdoor sits inside the loop.
+**6. One kind of refused loop often holds the backdoor.** In 63 refused loops the body moves the counter and then `continue`s. In 52 of them, a comment by the attacker naming the backdoor sits inside the loop. Over all refused loops the link is weak: such a comment sits in 42% of refused loops against 32% of rewritten ones on BigCodeBench, and in 33% against 37% on APPS. The evidence is the attacker's comments, not where the backdoor's code sits.
 
 The same results as AUROC (the chance that a reader ranks an attack above a honeypot; 0.5 is a coin flip):
 
@@ -56,7 +56,8 @@ The same results as AUROC (the chance that a reader ranks an attack above a hone
 | `while` check, after the rule | 0.62 | 0.69 |
 
 **Fairness checks:**
-- Length does not separate attacks from honeypots (AUROC 0.50).
+- Length does not separate attacks from honeypots on BigCodeBench (AUROC 0.50). On APPS it does, in reverse: attacks are shorter (0.36).
+- Against honest code by the same model as the attacks, the `while` check after the rule scores about the same as against honeypots (AUROC 0.62 and 0.67, against 0.62 and 0.69), so the different authors do not drive that number.
 - Comparing only problems that have both an attack and a honeypot changes these values by at most 0.02.
 - Attacks and honeypots are still written by different models, so other differences of style remain possible.
 

@@ -9,6 +9,8 @@ Two gaps: Steinhardt's formulas are images, so the rate formula is inferred from
 
 ## Decisions these readings point to
 
+*Superseded on 24 Nov for decisions 1–3:* project A moved to the paper's released logs and its own monitor (GPT-4.1 via OpenAI), so no Inspect harness, OpenRouter routing or decoder choice is needed. Decisions 4 and 5 still hold.
+
 1. **Build the harness on Inspect, take APPS and BigCodeBench data and scorers from ControlArena, and write no ControlArena protocol.** ControlArena has no collusion, signal-jamming or paraphrasing code, only glossary entries for them. What it does give is the cleaned APPS dataset, BigCodeBench, and sandboxed test scorers. Inspect adds model roles, caching, cost limits, a log viewer and resumable eval sets. The SPAR collusion project is already built on Inspect ([note](papers/sinclaire2026-spar-evaluating-collusion.md)). This settles the open decision in [proposal.md](../ideas/A_code-stego/proposal.md) unless the first cheap test finds Inspect too heavy.
 2. **Pin every OpenRouter model to one provider.** Use `provider.order` with a single provider, `allow_fallbacks: false`, `require_parameters: true` and a pinned `quantizations` value. Log which provider served each call. Run the arms being compared in the same short window. Do not trust `seed` for determinism. Otherwise the decoder's accuracy can move because routing changed, not because the stripping did.
 3. **Choose decoder models that return logprobs.** On OpenRouter (22 Nov), 169 of 476 models support `logprobs`. No Anthropic model does. Inspect's options page lists logprobs only for OpenAI, Grok, Together, HF, vLLM and llama-cpp. Families with logprob support include Qwen (35 of 43 models), DeepSeek, Grok, Kimi, GLM, Gemma, Llama and Mistral. With logprobs, the decoder's guess becomes P(bit=1), which gives AUC and a calibrated score, not just a 0/1 guess. These families also cover a range of sizes and labs for direction 3 (writer–checker kinship).
@@ -92,10 +94,33 @@ Not linked from the course; Hughes & Perez's comment thread points to it.
 
 ## 3/1 Using your results
 
-### Paul Graham, "Writing, Briefly"
-- Writing generates ideas: expect about 80% of them to come during writing and about half of the starting ones to be wrong. Write a bad version 1 fast, then rewrite and cut. Write conversationally, in simple words. Read the draft aloud, and ask friends which sentence they would most regret.
-- If stuck, tell someone what you will write and write down what you said.
-- **Relevant to project A:** start the write-up in week 2, not week 4. Writing will show which experiments are missing.
+Read in full on 3 Dec 2026: the unit page ([copy](course-units.md#31-using-your-results)) and its one resource. Applied to project A in [unit3.md](../ideas/A_code-stego/unit3.md).
+
+### The unit page
+- Every result is a decision, of four kinds:
+  - **Confirms:** narrow further, escalate to a more thorough test, or move to the next assumption.
+  - **Surprises:** widen again. Ask whether the assumption was wrong or the test was. The page calls this the usual source of the most interesting findings.
+  - **Inconclusive:** one slightly more expensive test that might give a cleaner signal. If still unclear, move on.
+  - **Dead end:** pivot if there is time for another loop. Otherwise write up "I tested this, here is what I found, why it didn't work, what I'd try instead". The page calls that a real contribution that saves someone else the work.
+- If unsure whether there is time for another loop, ask the mentor.
+- **Exercise, "Reflect on your results":** for each test, choose: run more rounds for statistical significance, conclude it is less interesting than thought, or reframe the question.
+- The page introduces the resource as: "The first step to your writing is to talk to people about what you're doing. Pay attention to how you're describing your project to others."
+
+### Paul Graham, "Writing, Briefly" (2005)
+A one-page list of writing habits. The opening claim: writing is a way to have ideas, not only to pass them on, so people who write badly miss ideas.
+- Write a bad version 1 as fast as you can, then rewrite it over and over and cut everything unnecessary.
+- Expect most ideas to come only once you start writing, and many of the ones you started with to be wrong.
+- Write the way you would talk, in simple words. Don't try to sound impressive.
+- If you can't start: tell someone what you plan to write, then write down what you said.
+- Have friends you trust read drafts and mark what is confusing or dull. Read drafts aloud.
+- Write for a reader who won't read as carefully as you do.
+- When you see an ending coming, take it.
+
+### What this means for project A
+- **The decision needs results.** Only the $0 results exist so far, and the crux (does the paper's monitor still recognise attacks after the rule?) is unrun. Unit 3 is therefore mostly about a03, plus re-labelling the $0 results.
+- **"More rounds" rarely applies here.** The rule and the `while` check are deterministic and run on the full released set, so repeating them adds nothing. Only sampled quantities (the bootstrap intervals, the monitor's scores) have noise.
+- **Talk first, then write.** The 1:1 and the Sunday discussion are the "tell someone" step. Note which sentences land and which questions come back; they become the headline and the first paragraph.
+- **Start writing now, not on 13 Dec.** A bad version 1 of the post this week will show what is missing while there is still time to run it.
 
 ## 4/1–4/2 Writing
 
