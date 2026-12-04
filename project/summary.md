@@ -1,6 +1,6 @@
 # A in one page: can AI-written code still carry a secret "let this through" once you strip it to the bare essentials?
 
-**Type:** research (replicate + extend) · **Base work:** [Gardner-Challis et al. 2026](../docs/papers/gardnerchallis2026-untrusted-monitoring.md), [Mathew et al. 2024](../docs/papers/mathew2024-hidden-in-plain-text.md) · **Area:** AI control, steganography · **Cost:** about $7–15 API for the sprint version · **Full plan:** [proposal.md](proposal.md) · **Status:** chosen 22 Nov 2026
+**Type:** research (replicate + extend) · **Base work:** [Gardner-Challis et al. 2026](../docs/notes/gardnerchallis2026-untrusted-monitoring.md), [Mathew et al. 2024](../docs/notes/mathew2024-hidden-in-plain-text.md) · **Area:** AI control, steganography · **Cost:** about $7–15 API for the sprint version · **Full plan:** [proposal.md](proposal.md) · **Status:** chosen 22 Nov 2026
 
 **The setting.** Labs want to use AI models to check other AI models' code. The cheapest checker is another copy of the same model ("untrusted monitoring"). The danger: if the copy writing the code is trying to sneak in sabotage, it can leave a tiny secret mark in the code, say a `while` loop where anyone else would write a `for` loop. The checking copy sees the mark, knows "this one's ours", and waves the sabotage through. One bit of hidden information is enough.
 

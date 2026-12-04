@@ -148,7 +148,7 @@ Not scooped. The deterministic, structural, model-free defence with measurements
 - SPAR team W&B and Google Drive (private; not attempted).
 
 ## Reading notes written
-- `docs/papers/voyager2026-lost-in-paraphrase.md`
-- `docs/papers/kolbert2026-spar-collusion-rl-repo.md`
-- `docs/papers/xu2026-synmark-code-watermark.md`
-- `docs/papers/zhang2026-rocomark-code-watermark.md`
+- `docs/notes/voyager2026-lost-in-paraphrase.md`
+- `docs/notes/kolbert2026-spar-collusion-rl-repo.md`
+- `docs/notes/xu2026-synmark-code-watermark.md`
+- `docs/notes/zhang2026-rocomark-code-watermark.md`

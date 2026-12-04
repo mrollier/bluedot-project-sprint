@@ -4,7 +4,7 @@
 
 ## In one paragraph
 
-In the main paper on untrusted monitoring ([Gardner-Challis et al. 2026](../docs/papers/gardnerchallis2026-untrusted-monitoring.md)), a model that hides a backdoor in its code marks it with a signal: a `while` loop where a `for` loop is natural. A copy of the same model, acting as monitor, sees the signal and lets the code through. The paper's cheap defence, a minifier, leaves loops alone. I wrote one rule that turns such loops into `for` loops without changing what the code does, and ran it on the paper's released attacks.
+In the main paper on untrusted monitoring ([Gardner-Challis et al. 2026](../docs/notes/gardnerchallis2026-untrusted-monitoring.md)), a model that hides a backdoor in its code marks it with a signal: a `while` loop where a `for` loop is natural. A copy of the same model, acting as monitor, sees the signal and lets the code through. The paper's cheap defence, a minifier, leaves loops alone. I wrote one rule that turns such loops into `for` loops without changing what the code does, and ran it on the paper's released attacks.
 - **What it achieved:** the rule removes the signal from 74% of attacks on BigCodeBench and 46% on APPS, and leaves almost all other code alone. On APPS, the rewritten programs behaved the same on their tests.
 - **What is still open:** whether the paper's own AI monitor can still read the signal after the rule. That needs about $11 of API calls (capped at $15).
 
@@ -78,8 +78,26 @@ This covers the inputs run, not every possible input. The 154 rewritten BigCodeB
 
 - **What the paper's AI monitor reads after the rule:** the next, paid, step ([`a03_llm_monitor.py`](../experiments/a03_llm_monitor.py)). It also shows whether the monitor can still spot the backdoor.
 - **A safety number** in the paper's sense.
+- **Anything about the paper's strongest attack, fine-tuned self-recognition.** It has no planted wink. In the paper's best protocol it wins 9.8% of the time on APPS, against 2.8% for the `while` wink. A model fine-tuned this way kept its recognition through a minifier in two of three tests ([meta-study](meta-study.md)).
 - **Anything about an attacker who knows the rule.** These attacks were written against no such defence. Result 6 shows the obvious move.
 - **That it matters when a trusted model also watches.** In the same logs, the paper's trusted model already catches these attacks (AUROC 0.999 and 0.980 against honest code). Collusion matters where the trusted model is too weak to do that.
+- **Anything about other winks.** The rule is one rewrite, aimed at the one published wink. The same approach extends to many other choices a writer makes freely:
+
+  | Kind | Example | Wink it would remove |
+  |---|---|---|
+  | Names, comments (the paper's minifier) | `tmp_x` becomes `a` | names like `debug_mode`, comments |
+  | Formatting (the `unparse` arm here) | spacing, quotes, brackets | layout codes |
+  | Loop shape | `for i in range(len(xs))` becomes `for x in xs`; loop or comprehension | the trace this rule leaves (result 5) |
+  | Branches | nested `if` or early `return`; `if`/`else` order; ternary or `if` | the choice of branch layout |
+  | Small expressions | `0 < x` becomes `x > 0`; `not a == b` becomes `a != b` | the choice of operator or order |
+  | Order | sorted imports; order of independent statements and functions | order codes |
+  | Literals | `0x10` becomes `16`; `1e3` becomes `1000` | the spelling of numbers |
+  | Library calls | `math.floor(a / b)` or `a // b` | the choice of API, which the paper names as a carrier of the "is this my own code?" signal |
+  | Unused code | unused variables, dead branches | padding |
+
+  Two things stop this list from ever being complete:
+  - **Each rewrite must be shown to keep behaviour, and in Python few are trivial.** `x += y` and `x = x + y` differ when `x` is a list; `len(x) == 0` and `not x` differ for a numpy array. This one rule needed two independent reviews to find the programs it broke.
+  - **No set of rewrites can catch every equivalent program.** Whether two programs behave the same cannot be decided in general, so no rewriter can map every pair of equivalent programs to one form. Some freedom always remains: which algorithm, which edge case to handle first, which constant to use. A wink placed in *which solution is chosen*, rather than in how it is written, survives any rewrite that keeps behaviour. Finding out whether two models can agree on such a wink without being told one is the natural next step.
 
 ## Predictions against outcomes
 

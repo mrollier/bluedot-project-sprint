@@ -1,0 +1,38 @@
+# control-stack: Lean-verified, capability-free guarantees for AI control (the verified canonicaliser CANONF1)
+John Watkins (GitHub `jwcodes12`) (2026), GitHub repository, created 7 Oct 2026, last push 26 Nov 2026, Apache-2.0, 0 stars. https://github.com/jwcodes12/control-stack. Source: [jwcodes2026-control-stack-canonicaliser-source.md](../papers/jwcodes2026-control-stack-canonicaliser-source.md) (README and `fidelity/CANONF1.md`), [jwcodes2026-control-stack-canonicaliser-CANON.lean](../papers/jwcodes2026-control-stack-canonicaliser-CANON.lean) (`ledger/CANON.lean`, the frozen statement)
+
+Also read on 4 Dec 2026 from the repo, not saved: `DESIGN.md` §3 (CANON), the CANONF1 and UMNOGOF1 rows of `STACK.md`, `ledger/q_CANON.md`, `numerics/canon_check.py`, the outline of `proofs/CANONF1.lean` (757 lines), `PREREG-LASR-TEST.md`, `CERTIFICATE-DECOMPOSITION.md`, one `assurance/lasr-test__*.json` receipt, and `prereg/SC04-LOG-CANON.md` with `scenarios/SC-04/harness/canon.py`. The repo has about 11,700 files; the rest (28 scenario bundles, other theorems) was not read.
+
+## Summary
+A large Lean 4 project, whose proofs were written by "isolated prover agents" (README, Provenance notes), of "conditional theorems about an idealised finite model" of untrusted monitoring with upfront honeypots (README, Reading guide). Its CANONF1 result is a **verified canonicaliser for a toy imperative language**: integer variables, `+ − ×`, `<`, `=`, `if`, `while`, and a C-style `for(init; cond; step)` with no `break`, `continue` or block scope (`CANON.lean`). The canonicaliser `canon` desugars every `for` into `init; while cond { body; step }`, right-associates every `;`, and renames locals by order of first use. Three properties are proved:
+- (i) it preserves semantics, for terminating runs;
+- (ii) `canon p = canon q` exactly when p and q differ only by for↔while, `;`-grouping and local renaming;
+- (iii) if attacks and honeypots have the same distribution over these equivalence classes, they have the same distribution after canonicalisation, so "every monitor's pass rate is identical on both" (docstring).
+
+The question file says outright that "LASR's For/While collusion marker is of this kind" (`q_CANON.md`). LASR is the base paper's project. The repo states the gap itself: the result "erases an *analogous* For/While channel in the specified toy language. LASR's Python pipeline would need a verified frontend and an observation-level theorem" (`STACK.md`, CANONF1 row).
+
+## Key claims
+- Scope, stated in the statement and in DESIGN §3: "Only the three freedoms are erased. Operand order, statement order, dead code, constants and the like remain collusion channels", so the remaining freedom "is still astronomically many", and CANONF1 is "a verified trusted component that removes named channels, not a non-vacuity result".
+- Checks: a Lean proof with standard axioms, red-teamed by two anonymised model reviewers (`fidelity/CANONF1.md`). A Python mirror on random programs found "0 semantic mismatches" on 2523 random terminating programs (`q_CANON.md`; `canon_check.py` draws 3000 programs with inputs in −2..3).
+- The witness is one `for` program and one `while` program computing 0+1+2 = 3 on input 3. They get the same canonical form; a different program does not (`CANON.lean`, `Witness`).
+- The fidelity audit flags that (iii) concerns *marginal* distributions. With a seed shared by writer and monitor, "every monitor's pass rate is equal" needs agreement conditional on the seed, so the "docstring over-reads slightly (recorded)" (`fidelity/CANONF1.md`).
+- Novelty, in the repo's own words: "Standard techniques (canonical forms modulo α-equivalence and desugaring)" (`fidelity/CANONF1.md`). "No result has had a human expert review yet" (README).
+- A companion theorem cuts against canonicalisers. **UMNOGOF1**: if the mediator lets the colluders decode a content class and there are k such classes of bad submission, one colluding pair wins with probability ≥ (1 − 1/k)^{n_h} against every iid honeypot law. The STACK row names "CANONF1's canonicaliser" as the example of such a decodable mediator.
+- **The repo uses the base paper's released logs, but not for the canonicaliser.** `PREREG-LASR-TEST.md` certifies the *trusted* monitor (`trusted_suspiciousness_score`, GPT-4o-mini or Qwen3.5-4B) on all 42 released test-split conditions (43,698 sample ids; "Honeypots unused"). Its certified risk at 100 tasks is 0.626–0.804 for closed-source APPS and 0.708–0.832 for BigCodeBench. `CERTIFICATE-DECOMPOSITION.md` attributes this mostly to the statistical margin, not the monitor.
+- The other "canon" in the repo, SC-04, is a **log** canonicaliser: it maps diagnostic records to 8 templates with 2 fields quantised to 4 levels, and checks a capacity bound on synthetic tokens (`prereg/SC04-LOG-CANON.md`, `harness/canon.py`). It has nothing to do with code.
+
+## Critique
+- **The language is chosen so the proof is easy.** `for` is *defined* as the `while` it desugars to (C11 §6.8.5.3), and the fidelity audit says preservation is "nearly definitional". Python's `for i in range(n)` is a different construct: the counter ends at n−1 rather than n, body changes to `i` do not change the iteration, and `range` needs integer bounds. Exactly these cases make a real while→for rewrite unsafe, and A refuses them. None of it exists in the toy language.
+- No lists, strings, functions, exceptions, `break` or `continue`, which are the constructs real APPS and BigCodeBench loops use.
+- Nothing is measured. There is no run on Python, no monitor, no signal-removal rate, no honest-detection cost, and no adaptive red team. Theorem (iii) also assumes its own premise, that attacks and honeypots already agree on equivalence classes.
+- No human expert has reviewed it; proofs are by prover agents and the reviewers are anonymised models. 0 stars.
+
+## Relevance
+**Overlap with A's novelty claim: partial, conceptual only.** This is the closest prior *idea*, and A must cite it. It already states and proves, for a toy language, that a deterministic, model-free canonicaliser can erase the For/While collusion marker in untrusted monitoring while keeping semantics, framed against honeypots. So A cannot claim the idea of a deterministic for/while canonicaliser as a trusted mediator.
+
+It does **not** scoop any measured part of A's claim. There is no real code, no real collusion data, no behaviour test on real programs and no cost to honest detection. The repo even analyses the same released logs, but only the trusted-monitor scores, and it never applies `canon` to them. A's claim, "first *measured* deterministic structural rewrite on real collusion data, with a behaviour check and its cost to honest detection", stands. It should say "measured" and cite this repo as the formal precursor.
+
+Three things A can take from it.
+1. **Direction.** CANONF1 maps every `for` to `while`, which touches nearly all programs, honest code and honeypots included. A maps odd `while` loops to `for`, which touches mostly attacks, and that is the source of A's "was rewritten" trace. A canonical form that every program passes through avoids that trace by construction. This is worth one sentence in A's discussion as the alternative design.
+2. **UMNOGOF1 is a formal version of A's limit.** A canonicaliser that keeps content leaves every content-level choice decodable, so honeypots must cover every class the red team can choose. That is the "conceptual wink" follow-up, stated as a lower bound.
+3. The fidelity point about seed-conditional versus marginal agreement applies to A's measure too: equal attack and honeypot statistics on average do not rule out a colluding pair that keys on a shared seed.

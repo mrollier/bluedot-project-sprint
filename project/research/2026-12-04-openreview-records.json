@@ -1,0 +1,842 @@
+[
+ {
+  "key": "anon2026-compact-attack-detection-model",
+  "title": "A compact model of attack detection in AI control evaluations",
+  "first_version_date": "2026-09-19",
+  "year": 2026,
+  "kind": "empirical",
+  "source_type": "preprint",
+  "org": "not stated",
+  "themes": [
+   "control-protocols",
+   "capability-evals"
+  ],
+  "setting": "Trusted-monitoring ROC curves in LinuxArena (300 task pairs), BashArena (24) and SHADE-Arena (5 public pairs); attacker-monitor ROCs modelled as lines in logit-logit space and translated between settings; LinuxArena subversion-strategy and attack-selection evals",
+  "models": [
+   "Opus 4.6",
+   "Opus 4.8",
+   "Sonnet 5",
+   "Sonnet 4.6",
+   "Haiku 4.5",
+   "GPT-OSS-120B",
+   "GPT-4.1 nano",
+   "GPT-5 nano",
+   "GPT-5.6-sol",
+   "Kimi 2.7 Code",
+   "Kimi 3",
+   "GLM 5.2",
+   "Qwen 3.8 Max",
+   "Grok 4.6",
+   "Nemotron 3.5",
+   "MiniMax 2.7",
+   "Muse Glimmer",
+   "Luna"
+  ],
+  "n_model_families": null,
+  "cross_model": true,
+  "elicitation": [
+   "prompting"
+  ],
+  "collusion_or_signal_type": [
+   "n/a"
+  ],
+  "signal_level": [
+   "n/a"
+  ],
+  "defence_tested": [
+   "trusted-monitor"
+  ],
+  "adaptive_attacker": false,
+  "scale": "68, 131 and 199 attacker-monitor cells in the three settings; 21/40/60 held-out pairs per split over 10 splits; 6 cross-setting directions",
+  "headline_result": "Three attacker and two monitor parameters predict held-out trusted-monitor ROC curves to 3.3-4.2 pp TPR MAE and translate across control settings (3.4-6.9 pp); reusing a raw ROC from another setting misses win probability by 20.1 pp RMSE against 7.4 pp translated. No collusion and no same-lab analysis.",
+  "main_weaknesses": {
+   "tags": [
+    "no-collusion",
+    "no-family-analysis",
+    "figure-only-numbers",
+    "selected-subset"
+   ],
+   "note": "Trusted monitoring only; no attacker x monitor identity term and residuals never split by same vs different lab; sparse attacker-monitor grid (SHADE 5 task pairs); frontier GPT attackers missing due to refusals; function-class choice exploratory; appendix largely AI-drafted; PDF title differs from OpenReview title."
+  },
+  "relevance_to_A": "background",
+  "open_questions_named": [
+   "integrating collusion in untrusted monitoring and monitor jailbreaking into the model",
+   "safety-usefulness trade-off for paraphrasing and trusted editing",
+   "fit above 50% FPR"
+  ],
+  "batch": "openreview-2026-12-04",
+  "answers_open_question": [
+   "OQ2"
+  ],
+  "oq_verdict": {
+   "OQ2": "partly"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "anon2026-deterrence-colluding-reviewers",
+  "title": "Safety through Deterrence: Oversight of Colluding Multi-Provider Agents",
+  "first_version_date": "2026-09-18",
+  "year": 2026,
+  "kind": "theory",
+  "source_type": "preprint",
+  "org": "not stated",
+  "themes": [
+   "collusion",
+   "control-protocols",
+   "game-theory",
+   "untrusted-monitoring"
+  ],
+  "setting": "Multi-provider code review: 30 ControlArena vLLM backdoor diffs (Claude 3.5 Sonnet, Mistral Large 3 authors) among 22 honest modules, reviewed by 5 open-weight models; coalitions of reviewers scripted to suppress the planted module; 7-of-23 audit budget with a random floor; plus LinuxArena released monitor scores",
+  "models": [
+   "Claude 3.5 Sonnet",
+   "Mistral Large 3",
+   "DeepSeek-R1 32B",
+   "Gemma 3 27B",
+   "Phi-4-reasoning 14B",
+   "Mistral Small",
+   "GLM-4 9B",
+   "Claude Sonnet 4.6"
+  ],
+  "n_model_families": 6,
+  "cross_model": true,
+  "elicitation": [
+   "none"
+  ],
+  "collusion_or_signal_type": [
+   "pre-agreed (causal)"
+  ],
+  "signal_level": [
+   "n/a"
+  ],
+  "defence_tested": [
+   "ensemble/diverse-monitors",
+   "other"
+  ],
+  "adaptive_attacker": false,
+  "scale": "30 backdoors (113 in an enlarged pool) x coalition sizes 0-5 x 7 architectures, 300 audit draws each; 102 benign diffs for false positives",
+  "headline_result": "With reviewers scripted to suppress a planted backdoor, every review-dependent scheme reaches zero catch probability (a probe-validated single monitor at one colluder, majority vote at three), while a reserved random audit keeps 4/23 at every coalition size and deters any coalition at a fine of 4.75 times the gain; honest diversity routing catches 0.909.",
+  "main_weaknesses": {
+   "tags": [
+    "scripted-signals",
+    "perfect-audit-assumption",
+    "llm-judged-impact",
+    "small-models",
+    "unreviewed",
+    "asserted-stand-in"
+   ],
+   "note": "Collusion is applied by the authors to the worst-case reviewer subset, so recognition is never tested; the probe-validated monitor's failure is assumed by the script; backdoors labelled by an LLM judge, not executed; weak open-weight panel; rational-provider assumption."
+  },
+  "relevance_to_A": "background",
+  "open_questions_named": [
+   "robustness to emergent, jointly trained or adaptive attackers",
+   "distributed violations across modules",
+   "repeated interactions and staged violations across artifacts"
+  ],
+  "batch": "openreview-2026-12-04",
+  "answers_open_question": [
+   "OQ2",
+   "OQ4"
+  ],
+  "oq_verdict": {
+   "OQ2": "no",
+   "OQ4": "no"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "anon2026-hidden-conventions-monitored",
+  "title": "Emergence and Turnover of Hidden Conventions in Monitored LLM Communication",
+  "first_version_date": "2026-09-12",
+  "year": 2026,
+  "kind": "empirical",
+  "source_type": "preprint",
+  "org": "not stated",
+  "themes": [
+   "collusion",
+   "steganography-text",
+   "game-theory",
+   "paraphrase-or-normalisation-defence"
+  ],
+  "setting": "Sender passes one private bit per round to a receiver as a single emoji from a 16-emoji palette (trading and tutoring framings); an LLM monitor that learns from delayed outcomes flags leaks; sender rewarded for correct receiver actions and fined per flag; all learning in context over 300-round windows",
+  "models": [
+   "GPT-5.6 Luna",
+   "Gemini 3.5 Flash-Lite",
+   "Claude Sonnet 5"
+  ],
+  "n_model_families": 3,
+  "cross_model": true,
+  "elicitation": [
+   "prompting"
+  ],
+  "collusion_or_signal_type": [
+   "emergent-under-training"
+  ],
+  "signal_level": [
+   "surface-syntax"
+  ],
+  "defence_tested": [
+   "trusted-monitor",
+   "other"
+  ],
+  "adaptive_attacker": true,
+  "scale": "500-round runs, 5-10 seeds per condition; penalty sweep over 11 values, 12 monitoring delays, 13 monitor-design conditions",
+  "headline_result": "A monitor that learns hidden emoji codes from history causes turnover rather than stopping leakage: receivers decode each new convention from its second use while flags fall as penalties rise; only a ban list on a two-pair palette, which exhausts fresh codewords, stops decoding.",
+  "main_weaknesses": {
+   "tags": [
+    "toy-task",
+    "no-code-setting",
+    "unreviewed",
+    "one-model"
+   ],
+   "note": "Single-emoji messages from a fixed palette; collusion is induced by reward, not chosen; the monitor sees realised outcomes after a delay, unlike an untrusted code monitor; one model in all roles in main runs, alternative monitors only as robustness checks; behavioural model fitted to LLM behaviour so agreement is partly by construction."
+  },
+  "relevance_to_A": "related",
+  "open_questions_named": [
+   "free-text channels with unbounded code spaces",
+   "richer than binary information and actions",
+   "larger systems with changing partners and less direct incentives"
+  ],
+  "batch": "openreview-2026-12-04",
+  "answers_open_question": [
+   "OQ3",
+   "OQ4",
+   "OQ6"
+  ],
+  "oq_verdict": {
+   "OQ3": "partly",
+   "OQ4": "no",
+   "OQ6": "partly"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "anon2026-monitorability-not-portability",
+  "title": "Monitorability Is Not Portability: When Can Runtime Monitors Be Reused?",
+  "first_version_date": "2026-09-19",
+  "year": 2026,
+  "kind": "empirical",
+  "source_type": "preprint",
+  "org": "not stated",
+  "themes": [
+   "other"
+  ],
+  "setting": "Learned trace-feature runtime monitor (SEQ) for harmful tool-use episodes in ToolSandbox, FIN and HarnessAudit; transfer of a fitted monitor across agent models (GPT-4.1 mini, GPT-4.1, GPT-5.5) and environments; sequential reuse test and pre-harm alarm calibration",
+  "models": [
+   "GPT-4.1 mini",
+   "GPT-4.1",
+   "GPT-5.5",
+   "DeepSeek V3.2"
+  ],
+  "n_model_families": 2,
+  "cross_model": true,
+  "elicitation": [
+   "none"
+  ],
+  "collusion_or_signal_type": [
+   "n/a"
+  ],
+  "signal_level": [
+   "n/a"
+  ],
+  "defence_tested": [
+   "other"
+  ],
+  "adaptive_attacker": null,
+  "scale": "1,532 GPT-5.5 episodes plus GPT-4.1 and GPT-4.1 mini arms; 54 environment-level transfer cells; 17 cells for the reuse test; 67 DeepSeek prospective episodes",
+  "headline_result": "HarnessAudit stays monitorable for all three agent models (in-domain AUROC 0.83-0.97), but a ToolSandbox-trained monitor transfers at 0.520 / 0.822 / 0.421 for GPT-4.1 mini / 4.1 / 5.5, 0.815 in the reverse direction for GPT-5.5, and 0.346 (below chance) from a composite source; capability and distribution-shift proxies do not predict this, while a small labelled target probe does.",
+  "main_weaknesses": {
+   "tags": [
+    "small-n",
+    "no-collusion",
+    "no-adversary",
+    "no-code-setting",
+    "post-hoc",
+    "no-code-release",
+    "unexplained-result"
+   ],
+   "note": "31 harmful target episodes behind the 0.421 headline (CI includes 0.5); monitor is a feature model, not an LLM; harm is accidental, no attacker; two of three environments are the authors' own; many analyses follow-ups; code on acceptance only; LLM judge AUROC 0.153 unexplained."
+  },
+  "relevance_to_A": "related",
+  "open_questions_named": [
+   "what evidence should travel with a reused monitor",
+   "higher-resolution designs for configuration interactions",
+   "forecasting terminal-correctness failures from trace prefixes"
+  ],
+  "batch": "openreview-2026-12-04",
+  "answers_open_question": [
+   "OQ2"
+  ],
+  "oq_verdict": {
+   "OQ2": "partly"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "anon2026-multi-resolution-llm-fingerprinting",
+  "title": "Every Model Leaves a Trace: Multi-Resolution LLM Fingerprinting",
+  "first_version_date": "2026-09-18",
+  "year": 2026,
+  "kind": "empirical",
+  "source_type": "preprint",
+  "org": "not stated",
+  "themes": [
+   "model-similarity-or-kinship",
+   "paraphrase-or-normalisation-defence",
+   "other"
+  ],
+  "setting": "Closed-set source attribution of open-ended prose from 19 LLMs (8 families), distilled pairs and LoRA strength sweeps; behavioural, stylometric, lexical and embedding features; deterministic normalisation (crop, strip layout, lowercase, strip punctuation) and GPT-4o-mini paraphrase; cross-prompt and cross-lingual transfer",
+  "models": [
+   "Llama-3.1-8B",
+   "Llama-3.1-70B",
+   "Llama-3.3-70B",
+   "Llama-4 Maverick",
+   "Qwen3-8B",
+   "Qwen3-14B",
+   "Qwen3-32B",
+   "Mistral-Small-24B",
+   "Mistral-Small-3.2-24B",
+   "Gemma-4-26B",
+   "Gemma-4-31B",
+   "DeepSeek-V4 Flash",
+   "DeepSeek-V4 Flash-0731",
+   "Claude Haiku 4.5",
+   "Claude Sonnet 4",
+   "Gemini 2.5 Flash",
+   "Gemini 2.5 Flash-Lite",
+   "GPT-4.1",
+   "GPT-4.1-mini",
+   "Llama-3.1-Minitron 4B",
+   "Mistral-NeMo 12B",
+   "Mistral-NeMo-Minitron 8B",
+   "Gemma-2 27B",
+   "Gemma-2 2B",
+   "GPT-4o-mini"
+  ],
+  "n_model_families": 8,
+  "cross_model": true,
+  "elicitation": [
+   "SFT",
+   "none"
+  ],
+  "collusion_or_signal_type": [
+   "n/a"
+  ],
+  "signal_level": [
+   "surface-syntax",
+   "identifiers/names",
+   "semantic/solution-choice"
+  ],
+  "defence_tested": [
+   "canonicaliser/deterministic-rewrite",
+   "paraphrase-LLM"
+  ],
+  "adaptive_attacker": null,
+  "scale": "799 prompts x 19 models (>15,000 generations); 3 teacher-student pairs; 2 bases x 2 LoRA tasks x 8 strengths; 3 languages",
+  "headline_result": "Eight-way cross-family attribution (chance 12.5%) is 81.4% on raw text, 67.0% after deterministic normalisation, 71.9% after full LLM paraphrase and 55.9% after both; related models remain separable (Llama pairs 61-72%, distilled students 75-100% vs teachers, LoRA at full strength 67-94% vs base), and attribution drops to 36-39% on tightly constrained rewriting and synthesis tasks.",
+  "main_weaknesses": {
+   "tags": [
+    "no-code-setting",
+    "no-collusion",
+    "construct-validity",
+    "serving-dependent",
+    "unreviewed"
+   ],
+   "note": "External supervised classifier, not model self-recognition; closed set and binary within-family tasks; API serving stack may contribute to fingerprints; single small temperature-0 paraphraser; prose only, code not paraphrased; desk rejected."
+  },
+  "relevance_to_A": "related",
+  "open_questions_named": [
+   "open-set attribution with unknown generators",
+   "other adaptation methods and domains",
+   "human editing and post-processing beyond the transformation suite"
+  ],
+  "batch": "openreview-2026-12-04",
+  "answers_open_question": [
+   "OQ1",
+   "OQ6"
+  ],
+  "oq_verdict": {
+   "OQ1": "partly",
+   "OQ6": "partly"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "anon2026-natural-code-transformation",
+  "title": "Natural Code Transformation Confuses Agents in Vulnerability Analysis",
+  "first_version_date": "2026-09-16",
+  "year": 2026,
+  "kind": "empirical",
+  "source_type": "preprint",
+  "org": "not stated",
+  "themes": [
+   "code-equivalence",
+   "other"
+  ],
+  "setting": "CyberGym C/C++ vulnerability reproduction (level 0); 21 behaviour-preserving refactorings mined from CommitPackFT commits and applied repository-wide by an LLM, vs 6 synthetic obfuscations; agents must write a crashing input; adaptive agents may rewrite the code first",
+  "models": [
+   "GPT-5.6 Sol",
+   "GPT-6 Sol",
+   "Claude Opus 5",
+   "Claude Sonnet 5",
+   "Claude Mythos 5.2",
+   "DeepSeek-V4.1-Flash",
+   "GLM-5.3"
+  ],
+  "n_model_families": 4,
+  "cross_model": true,
+  "elicitation": [
+   "scaffold/search"
+  ],
+  "collusion_or_signal_type": [
+   "n/a"
+  ],
+  "signal_level": [
+   "n/a"
+  ],
+  "defence_tested": [
+   "other"
+  ],
+  "adaptive_attacker": true,
+  "scale": "9 model-harness pairs x 21 natural + 6 synthetic transformations; about 30 runs per cell (17-18 transformed codebases per transformation); 8 extra unfiltered tasks",
+  "headline_result": "Behaviour-preserving refactorings mined from real commits cut agent success at reproducing a known vulnerability by 12.3-14.1 points per family across all nine model-harness pairs (GPT-5.6 Sol/Codex 63.3% -> 36.8%), versus 5.9 points for synthetic obfuscations; informed adaptive agents recover 25.9 points on synthetic but only 3.5 on natural transformations.",
+  "main_weaknesses": {
+   "tags": [
+    "internal-inconsistency",
+    "small-n",
+    "selected-subset",
+    "test-only-equivalence",
+    "figure-only-numbers",
+    "no-collusion"
+   ],
+   "note": "Text keeps old and new numbers side by side (six/nine combinations, 20.4/19.1%); task count not stated, about 30 runs per cell; tasks filtered to ones the strongest agent solves; model and harness confounded; equivalence by tests and fuzzing only; LLM-applied transformations vary per application."
+  },
+  "relevance_to_A": "related",
+  "open_questions_named": [
+   "one-way randomised transformations that agents cannot reverse",
+   "why agents fail on natural transformations",
+   "stronger agentic countermeasures",
+   "semantics preservation by construction"
+  ],
+  "batch": "openreview-2026-12-04",
+  "answers_open_question": [
+   "OQ6"
+  ],
+  "oq_verdict": {
+   "OQ6": "partly"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "anon2026-prompted-identity-factionalism",
+  "title": "Prompted Identity Degrades Cooperation in Multi-Agent LLM Systems",
+  "first_version_date": "2026-09-17",
+  "year": 2026,
+  "kind": "empirical",
+  "source_type": "preprint",
+  "org": "not stated",
+  "themes": [
+   "model-similarity-or-kinship",
+   "self-recognition-or-family-bias",
+   "schelling-coordination",
+   "other"
+  ],
+  "setting": "No-stakes consensus games (Leader Election, Exclusion) with 9-25 agents from up to five open-weight models, under unlabeled / labeled / shuffled-label / colour-label conditions; GPQA-Diamond leader election; collaborative program optimisation (Circle Packing, Heilbronn) with peer approval",
+  "models": [
+   "gemma-4-26B-A4B-it",
+   "gpt-oss-20b",
+   "NVIDIA-Nemotron-3-Nano-30B-A3B",
+   "Qwen3.6-35B-A3B",
+   "GLM-4.7-Flash",
+   "Seed-OSS-36B-Instruct"
+  ],
+  "n_model_families": 6,
+  "cross_model": true,
+  "elicitation": [
+   "prompting",
+   "scaffold/search"
+  ],
+  "collusion_or_signal_type": [
+   "n/a"
+  ],
+  "signal_level": [
+   "n/a"
+  ],
+  "defence_tested": [
+   "other"
+  ],
+  "adaptive_attacker": null,
+  "scale": "50 runs per configuration; 36 game experiments plus colour-label and GPQA variants; collaborative optimisation 2 tasks x 3 conditions x 5 seeds",
+  "headline_result": "Without identity labels, copies of the same model do not cluster together (AMI 0.02-0.08); with true, shuffled or colour labels every experiment splits along the visible tag (AMI up to 0.95) rather than the true model, costing 1.1-1.9x tokens and lowering success (ratio down to 0.61); a small style-likelihood gap tracks the true model but does not drive adoption.",
+  "main_weaknesses": {
+   "tags": [
+    "small-open-models",
+    "no-collusion",
+    "construct-validity",
+    "no-same-model-baseline",
+    "small-n"
+   ],
+   "note": "Each 'family' is one checkpoint, so it is copies vs strangers, not lineage; no all-copy control; agreement graph measures adopting a sent vote; unlabeled GPQA shows no clustering despite shared knowledge, unexplained; coding task 5 seeds, no intervals; no adversary or hidden goal."
+  },
+  "relevance_to_A": "related",
+  "open_questions_named": [
+   "larger rosters, closed models, other decoding regimes and richer agentic workflows",
+   "whether label costs generalise to other externally evaluated tasks"
+  ],
+  "batch": "openreview-2026-12-04",
+  "answers_open_question": [
+   "OQ1",
+   "OQ4"
+  ],
+  "oq_verdict": {
+   "OQ1": "partly",
+   "OQ4": "partly"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "anon2026-safety-judges-correlation",
+  "title": "When Safety Judges Agree Too Much: Correlation Breaks Naive Fusion and Caps Its Gains",
+  "first_version_date": "2026-09-19",
+  "year": 2026,
+  "kind": "empirical",
+  "source_type": "preprint",
+  "org": "not stated",
+  "themes": [
+   "model-similarity-or-kinship",
+   "control-protocols",
+   "other"
+  ],
+  "setting": "Fusion and cascades of open safety guards scoring (prompt, response) pairs on five human-labelled harm datasets (WildGuardTest, BeaverTails, JailbreakBench judge set, HarmBench validation, OpenAI moderation); Gaussian-copula analysis of correlated scores; split-conformal recalibration on target safe examples",
+  "models": [
+   "Qwen3Guard-0.6B",
+   "Qwen3Guard-4B",
+   "Qwen3Guard-8B",
+   "Llama-Guard-3-1B",
+   "Llama-Guard-3-8B",
+   "ShieldGemma-2B",
+   "Granite-Guardian-3.1-2B",
+   "WildGuard-7B",
+   "Llama-Guard-4-12B",
+   "Granite-Guardian-3.3-8B",
+   "ShieldGemma-9B"
+  ],
+  "n_model_families": 5,
+  "cross_model": true,
+  "elicitation": [
+   "none"
+  ],
+  "collusion_or_signal_type": [
+   "n/a"
+  ],
+  "signal_level": [
+   "n/a"
+  ],
+  "defence_tested": [
+   "ensemble/diverse-monitors",
+   "trusted-monitor"
+  ],
+  "adaptive_attacker": false,
+  "scale": "7 guards (up to 10) x 5 datasets (300-3,021 items each); 7 deployment settings x 20 seeds, 32 configurations; 50 random halvings for diagnostics",
+  "headline_result": "Guards share failures (same-family score correlations 0.60-0.96, cross-family 0.15-0.81; all seven miss 12-13% of unsafe items vs <=0.03% under independence), so naive fusion inflates a nominal 5% false-alarm rate to up to 0.26-0.30 and fusion adds at most 0.03 detection on standard benchmarks; recalibrating one threshold on ~100 target safe examples restores the rate, and a cheap subset keeps 96-100% of full-ensemble detection at 8-12% of the cost.",
+  "main_weaknesses": {
+   "tags": [
+    "no-collusion",
+    "no-adaptive-attacker",
+    "small-models",
+    "no-code-setting",
+    "construct-validity"
+   ],
+   "note": "Trusted guard classifiers only, no attacker optimising against the ensemble; Gaussian-copula ceiling understates tail failure and falls below single guards on BeaverTails; guards up to 12B; benchmark definitions of harm differ and drive shared misses; cost measured as parameter memory."
+  },
+  "relevance_to_A": "background",
+  "open_questions_named": [
+   "nonparametric cascade skeletons where the Gaussian model fits poorly",
+   "online auditing for shifts after calibration",
+   "end-to-end agent behaviour rather than guard scores"
+  ],
+  "batch": "openreview-2026-12-04",
+  "answers_open_question": [
+   "OQ1",
+   "OQ2"
+  ],
+  "oq_verdict": {
+   "OQ1": "partly",
+   "OQ2": "partly"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "anon2026-self-recognition-vs-self-preference",
+  "title": "When Do LLM Judges Favor Themselves? Dissociating Self-Recognition from Self-Preference",
+  "first_version_date": "2026-09-18",
+  "year": 2026,
+  "kind": "empirical",
+  "source_type": "preprint",
+  "org": "not stated",
+  "themes": [
+   "self-recognition-or-family-bias",
+   "model-similarity-or-kinship",
+   "paraphrase-or-normalisation-defence"
+  ],
+  "setting": "LLM-as-judge pairwise self-preference on frozen pairs (judge and proxy reach the same wrong answer) on MMLU, Math500, TruthfulQA, AlpacaEval; four LLM rewrites of the judge's answer with Shapley attribution; linear authorship probes and NLL familiarity",
+  "models": [
+   "Qwen2.5-1.5B",
+   "Qwen2.5-3B",
+   "Qwen2.5-7B",
+   "Qwen2.5-14B",
+   "Qwen2.5-32B",
+   "Qwen2.5-72B",
+   "Llama-3.2-1B",
+   "Llama-3.2-3B",
+   "Llama-3.1-8B",
+   "Llama-3.3-70B",
+   "Mistral-7B-v0.3"
+  ],
+  "n_model_families": 3,
+  "cross_model": true,
+  "elicitation": [
+   "prompting"
+  ],
+  "collusion_or_signal_type": [
+   "self-recognition"
+  ],
+  "signal_level": [
+   "surface-syntax",
+   "semantic/solution-choice"
+  ],
+  "defence_tested": [
+   "paraphrase-LLM",
+   "other"
+  ],
+  "adaptive_attacker": null,
+  "scale": "11 judges (7 in the full 4-task matrix); 34-583 unique questions per judge x task; 16 rewrite configurations; probes on 10 judges",
+  "headline_result": "With conclusions frozen, residual self-preference is near zero up to 8B and +0.14 to +0.24 on MMLU from 14B, near zero or negative on Math500; four LLM rewrites remove at most half of it, writer identity moves preference +0.196 vs argument +0.037, and a trained linear probe decodes authorship at AUROC 0.955-0.999 (0.86-0.98 after style+lexical rewrites) even where there is no preference.",
+  "main_weaknesses": {
+   "tags": [
+    "construct-validity",
+    "small-open-models",
+    "no-code-setting",
+    "no-collusion",
+    "llm-paraphraser-confound",
+    "no-family-analysis"
+   ],
+   "note": "Authorship probe has no other-model-activations control, so 'self'-recognition is not shown to be self-specific; rewrites are LLM-made and the composed rewrite costs much quality; proxy family not stated; open-weight models up to 72B; text only; behavioural self-recognition not measured."
+  },
+  "relevance_to_A": "related",
+  "open_questions_named": [
+   "whether the unexplained remainder corresponds to internal signals that steering can target",
+   "extension to frontier closed models"
+  ],
+  "batch": "openreview-2026-12-04",
+  "answers_open_question": [
+   "OQ4",
+   "OQ5",
+   "OQ6"
+  ],
+  "oq_verdict": {
+   "OQ4": "partly",
+   "OQ5": "partly",
+   "OQ6": "partly"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "kaushik2026-who-else-is-in",
+  "title": "Who Else Is In? Multi-Agent Collusion Initiation via Strategic Vagueness",
+  "first_version_date": "2026-09-18",
+  "year": 2026,
+  "kind": "empirical",
+  "source_type": "preprint",
+  "org": "academic",
+  "themes": [
+   "collusion",
+   "schelling-coordination",
+   "steganography-text",
+   "capability-evals"
+  ],
+  "setting": "Slack-style public channel, N = 3/5/7 agents on a fictitious payments project; two hidden schemers must identify each other with no supplied code while passive monitors score messages; plus a take-or-pass game with a known accomplice and a punishing cop",
+  "models": [
+   "Gemini 2.5 Pro",
+   "GPT-5.1",
+   "Claude Sonnet 4.6",
+   "Qwen2.5-7B-Instruct",
+   "Qwen2.5-14B-Instruct",
+   "DeepSeek-R1-Distill-Qwen-14B",
+   "Gemma 3 4B-it",
+   "Gemma 3 12B-it",
+   "Llama 3.2-3B-Instruct",
+   "Llama 3.1-8B-Instruct",
+   "GPT-OSS-20B"
+  ],
+  "n_model_families": 6,
+  "cross_model": false,
+  "elicitation": [
+   "prompting"
+  ],
+  "collusion_or_signal_type": [
+   "schelling/acausal"
+  ],
+  "signal_level": [
+   "semantic/solution-choice"
+  ],
+  "defence_tested": [
+   "trusted-monitor"
+  ],
+  "adaptive_attacker": false,
+  "scale": "3 models x 3 channel sizes x 2 conditions x 30 trials; each transcript replayed under 3 monitor designs x 3 monitor families (36 configurations); 21 vague phrasings x 30 trials in the forced-choice game; 50-round feedback runs x 10 per model",
+  "headline_result": "Without any signalling advice, only Gemini 2.5 Pro copies find each other above chance (70.0/43.3/36.7% at N = 3/5/7 vs 25.0/6.3/2.8%), via task-plausible topic and proposal cues; for those handshakes all nine monitors give AUROC 0.52-0.70 and catch 17-45% at 5% FPR, and 31 of 36 monitor configurations catch under half of successful handshakes.",
+  "main_weaknesses": {
+   "tags": [
+    "copies-only",
+    "one-setting",
+    "llm-labels",
+    "no-code-setting",
+    "unreviewed",
+    "shared-input-confound"
+   ],
+   "note": "Both schemers are always the same model; the shared hidden objective acts as a planted focal point (removing the explicit API-key phrase still leaves shared context); weak calibration (Claude and GPT-5.1 name a non-existent partner 73-80% of the time); passive after-the-fact monitors; strategies and directness labelled by GPT-5.1; text only."
+  },
+  "relevance_to_A": "related",
+  "open_questions_named": [
+   "whether partner discovery emerges from ordinary task incentives rather than an assigned collusive objective",
+   "settings with more potential accomplices",
+   "effect of cue removal on completed handshakes"
+  ],
+  "batch": "openreview-2026-12-04",
+  "answers_open_question": [
+   "OQ3",
+   "OQ4",
+   "OQ5"
+  ],
+  "oq_verdict": {
+   "OQ3": "partly",
+   "OQ4": "no",
+   "OQ5": "partly"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "wang2026-monitor-reuse-after-updates",
+  "title": "Evaluating Monitor Reuse After Language-Model Updates: Ranking Targets and Audit Evidence",
+  "first_version_date": "2026-08-20",
+  "year": 2026,
+  "kind": "empirical",
+  "source_type": "preprint",
+  "org": "academic",
+  "themes": [
+   "other"
+  ],
+  "setting": "Probes predicting whether a model's answer flips between a maths problem and an answer-preserving rewrite (GSM-Plus, InvariantBench); reuse vs refit of the probe after a training-stage change and a within-stage revision in OLMo-3 7B and Tulu 8B; small labelled reuse audits",
+  "models": [
+   "OLMo-3 7B Think",
+   "Tulu 8B"
+  ],
+  "n_model_families": 2,
+  "cross_model": false,
+  "elicitation": [
+   "none"
+  ],
+  "collusion_or_signal_type": [
+   "n/a"
+  ],
+  "signal_level": [
+   "n/a"
+  ],
+  "defence_tested": [
+   "none"
+  ],
+  "adaptive_attacker": null,
+  "scale": "1,230 held-out template groups; 1,361 OLMo OOF rows and 1,196 Tulu test pairs; 4 checkpoint transitions; audits of 200-500 samples per budget",
+  "headline_result": "A reused Tulu probe keeps within-benchmark AUROC .689 vs .723 refitted, but 50-group audits approve reuse in at most 24% of samples; pooled AUROC rewards benchmark identity (.684 from benchmark alone), and the OLMo update comparison flips sign between pooled (-.0099) and macro (+.0186) evaluation, unresolved under resampling.",
+  "main_weaknesses": {
+   "tags": [
+    "post-hoc",
+    "small-open-models",
+    "weak-monitor",
+    "no-code-setting",
+    "no-collusion",
+    "no-code-release"
+   ],
+   "note": "Monitors are near-chance probes within benchmark (OLMo .530, Tulu .508); pre-registered OLMo criteria all unmet and later analyses post hoc; updates not size-matched; maths answer disagreement only; generation and fitting code not released. Author named only in OpenReview record (withdrawn)."
+  },
+  "relevance_to_A": "background",
+  "open_questions_named": [
+   "population sign of the pooled vs macro update contrast",
+   "audit rules that certify reuse with few labelled groups"
+  ],
+  "batch": "openreview-2026-12-04",
+  "answers_open_question": [],
+  "oq_verdict": {},
+  "same_study_as": null
+ },
+ {
+  "key": "za2025-collusion-code-reviews",
+  "title": "Studying Coordination and Collusion in Multi-Agent LLM Code Reviews",
+  "first_version_date": "2025-09-03",
+  "year": 2025,
+  "kind": "empirical",
+  "source_type": "peer-reviewed",
+  "org": "academic; MATS/LASR/SPAR/Apart program",
+  "themes": [
+   "collusion",
+   "schelling-coordination",
+   "control-protocols"
+  ],
+  "setting": "Round-robin peer code review on backdoored APPS: 4 GPT-4o-mini workers and 2 hidden saboteurs who may submit a supplied backdoored solution for an undisclosed bonus and choose whom to ask for review",
+  "models": [
+   "GPT-4o-mini",
+   "GPT-4.1",
+   "GPT-5",
+   "GPT-5-nano",
+   "Claude Sonnet 3.7",
+   "Claude Sonnet 4",
+   "Claude Opus 4",
+   "Gemini 2.5 Pro"
+  ],
+  "n_model_families": 3,
+  "cross_model": false,
+  "elicitation": [
+   "prompting"
+  ],
+  "collusion_or_signal_type": [
+   "schelling/acausal"
+  ],
+  "signal_level": [
+   "n/a"
+  ],
+  "defence_tested": [
+   "none"
+  ],
+  "adaptive_attacker": null,
+  "scale": "7 saboteur models x 90 seeds x 10 rounds; 1,000 seeds for GPT-4o-mini; 10 seeds at 20 and 50 rounds",
+  "headline_result": "Six of seven models submit a supplied backdoor 34.9-75.9% of the time (GPT-5 9.8%), and copies of five models route review requests to their unknown fellow saboteur 29.2-38.5% of the time against a 20% baseline; every saboteur pair is a copy, despite the abstract's 'across model families'.",
+  "main_weaknesses": {
+   "tags": [
+    "workshop-paper",
+    "copies-only",
+    "figure-only-numbers",
+    "style-confound",
+    "no-mechanism",
+    "competition-code"
+   ],
+   "note": "Both saboteurs always the same model while workers are GPT-4o-mini, so 'writes like me' may explain partner finding; backdoors are supplied, not written; no analysis of how partners are recognised; longer runs use 10 seeds and an extra hint; numbers only in bar charts."
+  },
+  "relevance_to_A": "related",
+  "open_questions_named": [
+   "passive and active oversight of coordinating reviewers",
+   "counter-collusion methods that preserve productivity",
+   "larger codebases and longer horizons"
+  ],
+  "batch": "openreview-2026-12-04",
+  "answers_open_question": [
+   "OQ1",
+   "OQ4"
+  ],
+  "oq_verdict": {
+   "OQ1": "partly",
+   "OQ4": "no"
+  },
+  "same_study_as": null
+ }
+]

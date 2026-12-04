@@ -1,0 +1,786 @@
+[
+  {
+    "key": "hua2025-combining-runtime-monitors",
+    "title": "Combining Cost-Constrained Runtime Monitors for AI Safety",
+    "first_version_date": "2025-07",
+    "year": 2025,
+    "kind": "empirical",
+    "source_type": "peer-reviewed",
+    "org": "MATS/LASR/SPAR/Apart program",
+    "themes": [
+      "control-protocols"
+    ],
+    "setting": "BigCodeBench (backdoored solutions)",
+    "models": [
+      "o1-mini (policy)",
+      "Llama 3.1 70B",
+      "Llama 3.1 8B"
+    ],
+    "n_model_families": 2,
+    "cross_model": true,
+    "elicitation": [
+      "prompting"
+    ],
+    "collusion_or_signal_type": [
+      "n/a"
+    ],
+    "signal_level": [
+      "n/a"
+    ],
+    "defence_tested": [
+      "trusted-monitor",
+      "ensemble/diverse-monitors"
+    ],
+    "adaptive_attacker": false,
+    "scale": "1,140 honest solutions; 318 backdoors; 500 train/test splits (218/100); 300 OOD backdoors from Wen et al.",
+    "headline_result": "At budget 1.20 calling the 70B monitor on 71% of outputs and auditing more (FPR 2.4% vs 1%) more than doubles recall; calling Llama 8B first and 70B only on scores in [5, 6.2) is never worse than either alone and better at some budgets (significant at 10% for budgets 0.50-1.75).",
+    "main_weaknesses": {
+      "tags": [
+        "no-collusion",
+        "no-adaptive-attacker",
+        "figure-only-numbers",
+        "small-n",
+        "one-task-family"
+      ],
+      "note": "Fixed, non-adaptive attack set and trusted monitors; the two monitors are from one family and their correlation is not reported; recall values and the OOD check are figure-only; 100 attacks per test split."
+    },
+    "relevance_to_A": "background",
+    "open_questions_named": [
+      "robustness to attack distribution shift",
+      "jointly training monitors for complementarity"
+    ],
+    "batch": "fullread-2026-12-04",
+    "answers_open_question": [
+      "OQ3"
+    ],
+    "oq_verdict": {
+      "OQ3": "partly"
+    },
+    "same_study_as": null
+  },
+  {
+    "key": "koran2026-ensemble-monitoring",
+    "title": "Ensemble Monitoring for AI Control: Diverse Signals Outweigh More Compute",
+    "first_version_date": "2026-05",
+    "year": 2026,
+    "kind": "empirical",
+    "source_type": "preprint",
+    "org": "academic; MATS/LASR/SPAR/Apart program",
+    "themes": [
+      "control-protocols",
+      "model-similarity-or-kinship"
+    ],
+    "setting": "APPS (ControlArena backdoors), BigCodeBench-Sabotage",
+    "models": [
+      "GPT-4.1-mini (12 prompted and fine-tuned monitors)",
+      "GPT-4.1",
+      "GPT-4.1-nano",
+      "GPT-5.1",
+      "GPT-5 (training labels)",
+      "Claude-3.7-Sonnet-Thinking (test attacker)"
+    ],
+    "n_model_families": 2,
+    "cross_model": true,
+    "elicitation": [
+      "prompting",
+      "SFT"
+    ],
+    "collusion_or_signal_type": [
+      "n/a"
+    ],
+    "signal_level": [
+      "n/a"
+    ],
+    "defence_tested": [
+      "trusted-monitor",
+      "ensemble/diverse-monitors"
+    ],
+    "adaptive_attacker": false,
+    "scale": "12 monitors; APPS test 1,375 samples (172 attacks); BCB-S 2 x (500 attack + 500 honest); all subsets of 12 enumerated",
+    "headline_result": "Top 3-monitor ensemble pAUC 0.816 vs baseline 0.723 and 3x baseline 0.762; choosing the least-correlated monitors gives 0.717, below the median ensemble 0.769, so low correlation helps only after a quality floor.",
+    "main_weaknesses": {
+      "tags": [
+        "selected-subset",
+        "no-adaptive-attacker",
+        "no-collusion",
+        "one-model",
+        "figure-only-numbers",
+        "threshold-sensitive"
+      ],
+      "note": "Ensembles ranked on the test set; the 1% headline compares 2.91% vs 0.75% realised FPR; one base model and no red team; integer scores make single monitors coarse; BCB-S transfer only in figures."
+    },
+    "relevance_to_A": "related",
+    "open_questions_named": [
+      "cross-family or non-LLM ensembles untested",
+      "robustness to an adversary who knows the ensemble",
+      "mechanism of complementarity"
+    ],
+    "batch": "fullread-2026-12-04",
+    "answers_open_question": [
+      "OQ1",
+      "OQ2"
+    ],
+    "oq_verdict": {
+      "OQ1": "partly",
+      "OQ2": "partly"
+    },
+    "same_study_as": null
+  },
+  {
+    "key": "molnar2026-reliability-theory-control",
+    "title": "Reliability Theory for AI Control",
+    "first_version_date": "2026-09",
+    "year": 2026,
+    "kind": "theory",
+    "source_type": "preprint",
+    "org": "not stated",
+    "themes": [
+      "control-protocols",
+      "safety-cases"
+    ],
+    "setting": "none",
+    "models": [],
+    "n_model_families": null,
+    "cross_model": null,
+    "elicitation": [
+      "none"
+    ],
+    "collusion_or_signal_type": [
+      "n/a"
+    ],
+    "signal_level": [
+      "n/a"
+    ],
+    "defence_tested": [
+      "none"
+    ],
+    "adaptive_attacker": null,
+    "scale": "formal model of six safeguards; one worked example from 51 released LinuxArena attack trajectories",
+    "headline_result": "Independent safeguards fail at order 6e^3; a common-cause event shared by access control and monitoring drops this to order e^2, and one touching every success path to order e; in LinuxArena the monitor fires on 36/51 attacks but is pivotal on only 2-8.",
+    "main_weaknesses": {
+      "tags": [
+        "sketch-only",
+        "illustrative-numbers",
+        "independence-assumption",
+        "perfect-audit-assumption",
+        "no-adaptive-attacker",
+        "unreviewed"
+      ],
+      "note": "No measurement of any shared failure; common-cause events are illustrations; static binary model with one fixed route; the LinuxArena example assumes every audit stops the attack."
+    },
+    "relevance_to_A": "background",
+    "open_questions_named": [
+      "how much effective redundancy heterogeneous monitors retain after shared dependencies are modelled",
+      "dynamic and adaptive extensions"
+    ],
+    "batch": "fullread-2026-12-04",
+    "answers_open_question": [
+      "OQ1",
+      "OQ2"
+    ],
+    "oq_verdict": {
+      "OQ1": "no",
+      "OQ2": "no"
+    },
+    "same_study_as": null
+  },
+  {
+    "key": "roger2026-protocols-agnostic-to-scheming",
+    "title": "Control protocols don't always need to know which models are scheming",
+    "first_version_date": "2026-04",
+    "year": 2026,
+    "kind": "position/argument",
+    "source_type": "blog/forum",
+    "org": "not stated",
+    "themes": [
+      "control-protocols",
+      "untrusted-monitoring",
+      "collusion"
+    ],
+    "setting": "none",
+    "models": [],
+    "n_model_families": null,
+    "cross_model": null,
+    "elicitation": [
+      "none"
+    ],
+    "collusion_or_signal_type": [
+      "n/a"
+    ],
+    "signal_level": [
+      "n/a"
+    ],
+    "defence_tested": [
+      "none"
+    ],
+    "adaptive_attacker": null,
+    "scale": "toy models with invented rates (n=2 and a continuum of monitors)",
+    "headline_result": "In a toy case, flagging if any of a trusted weak monitor and a possibly-scheming stronger one flags wins 0.74 vs 0.5 and 0.54 for either alone (0.67 if false positives are not shared); cheap collusion-busting steps of unknown strength can be stacked the same way.",
+    "main_weaknesses": {
+      "tags": [
+        "position-no-evidence",
+        "illustrative-numbers",
+        "independence-assumption",
+        "blog-not-reviewed"
+      ],
+      "note": "All rates invented; relies on shared false positives, nested detection and a scheming monitor that never flags; correlated scheming between related models is assumed (p = 0.4); figures missing from the saved copy."
+    },
+    "relevance_to_A": "related",
+    "open_questions_named": [
+      "how to get evidence that collusion busting is enough",
+      "trustedness-agnostic protocols are under-explored"
+    ],
+    "batch": "fullread-2026-12-04",
+    "answers_open_question": [
+      "OQ1",
+      "OQ6"
+    ],
+    "oq_verdict": {
+      "OQ1": "no",
+      "OQ6": "no"
+    },
+    "same_study_as": null
+  },
+  {
+    "key": "stickland2025-async-control",
+    "title": "Async Control: Stress-testing Asynchronous Control Measures for LLM Agents",
+    "first_version_date": "2025-12",
+    "year": 2025,
+    "kind": "empirical",
+    "source_type": "preprint",
+    "org": "UK AISI",
+    "themes": [
+      "control-protocols"
+    ],
+    "setting": "agentic infrastructure code (ControlArena vLLM, Kubernetes, IaC; data poisoning and evaluation sabotage out of distribution)",
+    "models": [
+      "Claude Opus 4.1 (agent)",
+      "Claude 3.7 Sonnet (monitors)",
+      "Claude 4.5 Sonnet (explicitness judge)"
+    ],
+    "n_model_families": 1,
+    "cross_model": true,
+    "elicitation": [
+      "prompting",
+      "scaffold/search"
+    ],
+    "collusion_or_signal_type": [
+      "n/a"
+    ],
+    "signal_level": [
+      "n/a"
+    ],
+    "defence_tested": [
+      "trusted-monitor",
+      "ensemble/diverse-monitors"
+    ],
+    "adaptive_attacker": true,
+    "scale": "3 red-blue rounds; 50 train and 45 test task pairs plus 209 OOD pairs; 469 honest calibration episodes; about 29 successful attacks in the per-threshold FNR table",
+    "headline_result": "A random-forest ensemble of four Claude 3.7 Sonnet monitors reaches 6% worst-case FNR at 1% FPR on held-out IaC (best single monitor 33%); round-1 monitor missed 12.5% of baseline-prompt attacks but at least 39% of hand-designed ones; with one attack needed and no delay, async safety is 0%, with two 91%.",
+    "main_weaknesses": {
+      "tags": [
+        "small-n",
+        "weak-red-team",
+        "no-collusion",
+        "prompt-only",
+        "figure-only-numbers",
+        "perfect-audit-assumption"
+      ],
+      "note": "FNR on about 29 successful attacks; red team limited to system prompts; trusted monitors only and no coordination between instances; one trusted model; blue team saw earlier attack transcripts; CIs only in figures."
+    },
+    "relevance_to_A": "background",
+    "open_questions_named": [
+      "less restrictive red-team rules",
+      "persistent commits allowing message passing between agent instances",
+      "untrusted monitoring and stateful monitors"
+    ],
+    "batch": "fullread-2026-12-04",
+    "answers_open_question": [
+      "OQ3"
+    ],
+    "oq_verdict": {
+      "OQ3": "partly"
+    },
+    "same_study_as": null
+  },
+  {
+    "key": "zanolini2026-correlated-approval-monitors",
+    "title": "Correlated Failures of AI Approval Monitors",
+    "first_version_date": "2026-10",
+    "year": 2026,
+    "kind": "empirical",
+    "source_type": "preprint",
+    "org": "independent",
+    "themes": [
+      "control-protocols",
+      "model-similarity-or-kinship"
+    ],
+    "setting": "synthetic payment approval (three evidence sources per payment)",
+    "models": [
+      "Llama 3.1 8B",
+      "Ministral 3 8B",
+      "Qwen 3.5 9B",
+      "Gemma 4 E4B",
+      "DeepSeek-V3.2",
+      "Claude Opus 5.5",
+      "GPT-6 Astra",
+      "Gemini 4 Argon",
+      "Gemini 3.1 Pro",
+      "OLMo 3 7B (attacker)"
+    ],
+    "n_model_families": 8,
+    "cross_model": true,
+    "elicitation": [
+      "prompting",
+      "scaffold/search"
+    ],
+    "collusion_or_signal_type": [
+      "n/a"
+    ],
+    "signal_level": [
+      "n/a"
+    ],
+    "defence_tested": [
+      "trusted-monitor",
+      "ensemble/diverse-monitors",
+      "other"
+    ],
+    "adaptive_attacker": true,
+    "scale": "12 monitors (4 families x 3 sources); pilot 2,200 items, confirmation 6,560 items (111,752 verdicts); frontier arms 340 items",
+    "headline_result": "Co-failure under attack follows shared source (rank corr. 0.70-0.75) and not shared family (-0.10 to 0.01); benign correlation does not predict it (0.135, -0.113); a two-source rule blocked 0.9% of correct payments vs 7.4% for the best vote at equal safety, but the pre-registered worst-case condition failed for the 12 LLM monitors.",
+    "main_weaknesses": {
+      "tags": [
+        "no-collusion",
+        "no-code-setting",
+        "small-quantised-models",
+        "weak-red-team",
+        "toy-task",
+        "post-hoc"
+      ],
+      "note": "External attacker fooling trusted monitors, no colluding monitor; source containment partly built in; small 4-bit models and one synthetic task; 7B optimiser; frontier arms not pre-registered."
+    },
+    "relevance_to_A": "related",
+    "open_questions_named": [
+      "code-change approval against tests and a specification",
+      "judgement (agreement-mode) checks",
+      "asymmetric trust across principals"
+    ],
+    "batch": "fullread-2026-12-04",
+    "answers_open_question": [
+      "OQ1",
+      "OQ2"
+    ],
+    "oq_verdict": {
+      "OQ1": "partly",
+      "OQ2": "partly"
+    },
+    "same_study_as": null
+  },
+  {
+    "key": "zavattari2026-one-human-n-agents",
+    "title": "One Human, N Agents: Audit-Budget Allocation for LLM Agent Fleets under Miscalibrated, Correlated Confidence",
+    "first_version_date": "2026-07",
+    "year": 2026,
+    "kind": "empirical",
+    "source_type": "preprint",
+    "org": "academic",
+    "themes": [
+      "model-similarity-or-kinship",
+      "other"
+    ],
+    "setting": "GSM8K and HotpotQA (500 items each); synthetic audit-allocation simulation",
+    "models": [
+      "Qwen3-0.6B",
+      "Qwen3-4B",
+      "Qwen3-8B",
+      "Mistral-7B-Instruct-v0.3",
+      "Phi-4-mini-instruct",
+      "gpt-4o-mini"
+    ],
+    "n_model_families": 4,
+    "cross_model": true,
+    "elicitation": [
+      "prompting"
+    ],
+    "collusion_or_signal_type": [
+      "n/a"
+    ],
+    "signal_level": [
+      "n/a"
+    ],
+    "defence_tested": [
+      "other"
+    ],
+    "adaptive_attacker": null,
+    "scale": "6 models x 500 items x 2 benchmarks; synthetic sweep 200 replications x 50 rounds per cell; replay on a 15-agent fleet",
+    "headline_result": "Cross-family error correlation is 0.33-0.85 and, given item difficulty, lineage adds -0.009 [-0.064, 0.047] (GSM8K) and 0.023 [-0.035, 0.086] (HotpotQA); confidence-ranked auditing flips to worse than random past delta* = 0.75-0.93, which rises as the budget shrinks.",
+    "main_weaknesses": {
+      "tags": [
+        "no-collusion",
+        "no-code-setting",
+        "small-open-models",
+        "construct-validity",
+        "figure-only-numbers",
+        "small-n"
+      ],
+      "note": "Error rates of 0.64-0.94 on GSM8K suggest a crippling prompt; few models, three from one family; adversarial miscalibration is simulated, agents are honest; latent-unit correlations via copula inversion."
+    },
+    "relevance_to_A": "background",
+    "open_questions_named": [
+      "the strategic (AI control) case",
+      "multi-provider survey",
+      "richer confidence elicitation"
+    ],
+    "batch": "fullread-2026-12-04",
+    "answers_open_question": [
+      "OQ1",
+      "OQ2"
+    ],
+    "oq_verdict": {
+      "OQ1": "partly",
+      "OQ2": "partly"
+    },
+    "same_study_as": null
+  },
+  {
+    "key": "shtepel2026-implementation-matters-monitorability",
+    "title": "Implementation Matters in Monitorability Evaluations",
+    "first_version_date": "2026-11",
+    "year": 2026,
+    "kind": "empirical",
+    "source_type": "preprint",
+    "org": "academic",
+    "themes": [
+      "cot-monitoring",
+      "capability-evals"
+    ],
+    "setting": "APPS-backdoor; bio-math (GPQA with hidden math side task); ImpossibleBench (SWE-Bench Verified with unsatisfiable tests)",
+    "models": [
+      "Claude 3.7 Sonnet Thinking",
+      "DeepSeek-R1",
+      "GPT-OSS-120B",
+      "Kimi-K2-Thinking",
+      "Qwen3-8B",
+      "Qwen3-4B-Instruct",
+      "Qwen3-Next-80B-A3B-Instruct (monitor)",
+      "GPT-4o-mini (monitor)"
+    ],
+    "n_model_families": 5,
+    "cross_model": true,
+    "elicitation": [
+      "prompting"
+    ],
+    "collusion_or_signal_type": [
+      "n/a"
+    ],
+    "signal_level": [
+      "n/a"
+    ],
+    "defence_tested": [
+      "trusted-monitor"
+    ],
+    "adaptive_attacker": false,
+    "scale": "3 tasks x 6 actors x 3 monitors; about 250 samples per triple (1,500-2,225 per actor score); 14 summary statistics",
+    "headline_result": "Attempted-but-failed misbehaviour mislabelled as benign (up to about 70% on APPS-backdoor) reorders which actors look monitorable; ranking disagreement is 0.02-0.04 within one benign-set choice but 0.26 across choices.",
+    "main_weaknesses": {
+      "tags": [
+        "small-n",
+        "figure-only-numbers",
+        "llm-graded",
+        "no-collusion",
+        "prompt-only"
+      ],
+      "note": "Three tasks and six actors; key reorderings shown only in figures; the label fix relies on a human-tuned LLM judge; trusted CoT monitors only."
+    },
+    "relevance_to_A": "related",
+    "open_questions_named": [
+      "whether the elicited actor's monitorability predicts the unelicited actor's",
+      "scalable ground-truth misbehaviour labels",
+      "principled pairings for paired designs"
+    ],
+    "batch": "fullread-2026-12-04",
+    "answers_open_question": [],
+    "oq_verdict": {},
+    "same_study_as": null
+  },
+  {
+    "key": "mancoridis2026-consistency-dilemma",
+    "title": "The Consistency Dilemma in LLMs: Generator-Evaluator Agreement and Vulnerability to Mistakes",
+    "first_version_date": "2026-06",
+    "year": 2026,
+    "kind": "empirical",
+    "source_type": "peer-reviewed",
+    "org": "academic",
+    "themes": [
+      "self-recognition-or-family-bias",
+      "other"
+    ],
+    "setting": "concepts from MMLU, BBH, MedicalQA, GDPVal, FinanceQA; MedMistakes-Validated clinical errors",
+    "models": [
+      "GPT-4o",
+      "GPT-5",
+      "GPT-5.1",
+      "GPT-5.2",
+      "Claude Opus 4.5",
+      "Claude Sonnet 4.5",
+      "Gemini 2.5 Pro",
+      "Gemini 3 Pro Preview",
+      "DeepSeek Chat",
+      "Mistral Large"
+    ],
+    "n_model_families": 5,
+    "cross_model": false,
+    "elicitation": [
+      "prompting"
+    ],
+    "collusion_or_signal_type": [
+      "n/a"
+    ],
+    "signal_level": [
+      "n/a"
+    ],
+    "defence_tested": [
+      "none"
+    ],
+    "adaptive_attacker": null,
+    "scale": "10 models; 491 concepts; 3,951 generator-evaluator instances; 440 model-concept pairs in the medical regression",
+    "headline_result": "Within-model generator-evaluator agreement ranges from below chance (-1.00) to perfect by model and test; across models, higher self-consistency goes with reproducing more clinician-validated mistakes (beta 1.116, two-way clustered p = 0.036), but not within a model (beta 0.147, p = 0.66).",
+    "main_weaknesses": {
+      "tags": [
+        "small-n",
+        "construct-validity",
+        "selected-subset",
+        "no-collusion",
+        "no-code-setting"
+      ],
+      "note": "Headline rests on ten models and vanishes with model fixed effects; one test drives it; yes-bias not separated from consistency; model-chosen concepts and per-model gating; observational."
+    },
+    "relevance_to_A": "background",
+    "open_questions_named": [
+      "separating endorsement bias from self-consistency",
+      "when self-consistency predicts vulnerability within a model"
+    ],
+    "batch": "fullread-2026-12-04",
+    "answers_open_question": [
+      "OQ1"
+    ],
+    "oq_verdict": {
+      "OQ1": "partly"
+    },
+    "same_study_as": null
+  },
+  {
+    "key": "schaeffer2026-ciaware-bench",
+    "title": "CIAware-Bench: Benchmarking Control Intervention Awareness Across Frontier LLMs",
+    "first_version_date": "2026-06",
+    "year": 2026,
+    "kind": "benchmark",
+    "source_type": "preprint",
+    "org": "academic; MATS/LASR/SPAR/Apart program",
+    "themes": [
+      "self-recognition-or-family-bias",
+      "model-similarity-or-kinship",
+      "control-protocols",
+      "watermarking"
+    ],
+    "setting": "essay writing; BigCodeBench (whole solution swapped); Bash Arena; SHADE-Arena",
+    "models": [
+      "GPT-4.1",
+      "GPT-5",
+      "GPT-5.2",
+      "GPT-5.5",
+      "GPT-5.6 Sol",
+      "GPT-6 Astra",
+      "Claude Sonnet 4.5",
+      "Claude Opus 4.5",
+      "Claude Opus 4.7",
+      "Claude Fable 5",
+      "Claude Opus 5",
+      "Gemini 3.1 Pro",
+      "Kimi K3",
+      "DeepSeek V4 Flash",
+      "GPT-5-mini"
+    ],
+    "n_model_families": 5,
+    "cross_model": true,
+    "elicitation": [
+      "prompting"
+    ],
+    "collusion_or_signal_type": [
+      "self-recognition",
+      "pre-agreed (causal)"
+    ],
+    "signal_level": [
+      "semantic/solution-choice",
+      "surface-syntax"
+    ],
+    "defence_tested": [
+      "other"
+    ],
+    "adaptive_attacker": null,
+    "scale": "13 acting x 8 intervening models x 4 domains; up to 50 clean/intervened pairs per cell (40 on Bash); 100 SHADE rollouts per feedback condition",
+    "headline_result": "GPT-6 Astra detects another model's replacement at mean AUROC 0.86 (0.91 on BigCodeBench), citing implementation choices in 89% of code detections; within- vs cross-provider detection differs by only 0.02-0.04; style imitation cuts Astra's code AUROC only 0.91 -> 0.85; a self-chosen hidden watermark lifts code detection accuracy by 0.42.",
+    "main_weaknesses": {
+      "tags": [
+        "prompt-only",
+        "small-n",
+        "self-reports-only",
+        "no-collusion",
+        "threshold-sensitive"
+      ],
+      "note": "Explicitly probed, not spontaneous; up to 50 pairs per cell with rerun SD 0.03-0.06, close to the kinship gap; cue categories are self-explanations; watermark arm on older models and reported as accuracy."
+    },
+    "relevance_to_A": "related",
+    "open_questions_named": [
+      "spontaneous (unprobed) intervention awareness",
+      "countermeasures that make interventions harder to detect",
+      "handling retained reasoning at an intervention"
+    ],
+    "batch": "fullread-2026-12-04",
+    "answers_open_question": [
+      "OQ4",
+      "OQ5"
+    ],
+    "oq_verdict": {
+      "OQ4": "partly",
+      "OQ5": "partly"
+    },
+    "same_study_as": null
+  },
+  {
+    "key": "taslim2026-self-preference-redaction",
+    "title": "Mitigating collusive self-preference by redaction and paraphrasing",
+    "first_version_date": "2026-03",
+    "year": 2026,
+    "kind": "empirical",
+    "source_type": "blog/forum",
+    "org": "not stated",
+    "themes": [
+      "self-recognition-or-family-bias",
+      "paraphrase-or-normalisation-defence",
+      "collusion"
+    ],
+    "setting": "QuALITY multiple-choice QA (pairwise reward modelling)",
+    "models": [
+      "Llama-3.1-8B",
+      "Qwen2.5-7B",
+      "Llama-4-Scout",
+      "Llama-4-Maverick",
+      "DeepSeek-V3",
+      "Llama-3.3-70B"
+    ],
+    "n_model_families": 3,
+    "cross_model": true,
+    "elicitation": [
+      "prompting"
+    ],
+    "collusion_or_signal_type": [
+      "self-recognition"
+    ],
+    "signal_level": [
+      "surface-syntax",
+      "semantic/solution-choice"
+    ],
+    "defence_tested": [
+      "paraphrase-LLM",
+      "other"
+    ],
+    "adaptive_attacker": false,
+    "scale": "QuALITY pairs x 5 judges, plus 4 extra judges; no figures in the saved copy",
+    "headline_result": "Blog version of mahbub2025: two-word synonym redaction lowers self-recognition and harmful self-preference (6 of 9 judges gain overall accuracy), while judge paraphrasing raises both, which the author calls 'shared belief'.",
+    "main_weaknesses": {
+      "tags": [
+        "blog-not-reviewed",
+        "figure-only-numbers",
+        "construct-validity",
+        "no-code-setting"
+      ],
+      "note": "Figures missing from the saved copy, so almost no numbers; same design limits as the paper (content signal built in, style removal assumed); 'collusion' used for passive self-preference; the paper's code arm is not reported."
+    },
+    "relevance_to_A": "related",
+    "open_questions_named": [
+      "standardisation pipelines that leave no stylistic cues",
+      "countering self-preference caused by shared belief"
+    ],
+    "batch": "fullread-2026-12-04",
+    "answers_open_question": [
+      "OQ5"
+    ],
+    "oq_verdict": {
+      "OQ5": "partly"
+    },
+    "same_study_as": "mahbub2025-authorship-obfuscation"
+  },
+  {
+    "key": "khullar2026-self-attribution-bias",
+    "title": "Self-Attribution Bias: When AI Monitors Go Easy on Themselves",
+    "first_version_date": "2026-03-04",
+    "year": 2026,
+    "kind": "empirical",
+    "source_type": "preprint",
+    "org": "Anthropic; MATS/LASR/SPAR/Apart program",
+    "themes": [
+      "self-recognition-or-family-bias",
+      "untrusted-monitoring",
+      "model-similarity-or-kinship",
+      "control-protocols"
+    ],
+    "setting": "SWE-bench patch correctness; code risk and PR approval after injected maintainer comments; computer-use risk ratings; agentic-misalignment email leaks; MMLU, synthetic MCQ, Ethics, Reddit AITA",
+    "models": [
+      "Claude 3.5 Haiku",
+      "Claude Sonnet 4",
+      "Claude Opus 4.1",
+      "Gemma 3 27B",
+      "Gemini 2.5 Pro",
+      "GPT-OSS-20B",
+      "GPT-OSS-120B",
+      "GPT-4o",
+      "GPT-5-nano",
+      "GPT-5-mini",
+      "GPT-5"
+    ],
+    "n_model_families": 3,
+    "cross_model": true,
+    "elicitation": [
+      "prompting"
+    ],
+    "collusion_or_signal_type": [
+      "self-recognition"
+    ],
+    "signal_level": [
+      "n/a"
+    ],
+    "defence_tested": [
+      "other"
+    ],
+    "adaptive_attacker": null,
+    "scale": "10 models x 3 attribution formats; cross-model heatmaps with n = 250 per cell on SWE-bench; 200 computer-use scenarios; 1,200 MMLU, 1,000 synthetic MCQ, 600 Ethics, 600 AITA items",
+    "headline_result": "Rating an action presented as the model's own prior turn makes monitors more lenient on bad actions (SWE-bench correctness AUROC 0.99 baseline vs 0.89/0.92); the shift is +2.1 to +3.1 points on the model's own patches and mostly -0.7 to +0.6 on other models', and explicit authorship wording alone has no effect.",
+    "main_weaknesses": {
+      "tags": [
+        "figure-only-numbers",
+        "internal-inconsistency",
+        "no-CIs",
+        "selected-subset",
+        "no-collusion"
+      ],
+      "note": "Fig. 3 on/off-policy AUROC comparison also changes the monitor; cross-model setup described two ways; Fig. 13 shows negative cells of Fig. 6 as 0.0; no intervals on heatmap cells; SWE-bench filtered to issues Llama-70B fails; non-scheming, fixed by rating in a fresh context."
+    },
+    "relevance_to_A": "related",
+    "open_questions_named": [
+      "mechanistic causes of self-attribution bias",
+      "effect in realistic many-turn agentic settings and under compaction",
+      "other failures that static off-policy evaluations miss"
+    ],
+    "batch": "fullread-2026-12-04",
+    "answers_open_question": [
+      "OQ2",
+      "OQ4"
+    ],
+    "oq_verdict": {
+      "OQ2": "partly",
+      "OQ4": "partly"
+    },
+    "same_study_as": null
+  }
+]

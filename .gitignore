@@ -1,7 +1,7 @@
-# Paper PDFs: large and re-downloadable from the link in each docs/papers/*.md note
+# Source material of the reading notes (PDFs, saved pages, figures, transcripts): third-party, never pushed.
+# The notes themselves are in docs/notes/ and are tracked.
+docs/papers/
 *.pdf
-# ...except hand-downloaded PDFs with no stable public link
-!docs/papers/_user/*.pdf
 
 # Experiment outputs (regenerate from experiments/; commit small summaries elsewhere)
 results/
@@ -18,8 +18,6 @@ __pycache__/
 *.log
 .DS_Store
 
-# Saved source pages of paper notes (third-party content)
-docs/papers/*.html
 .vscode/
 
 # Local working copies, not for the public repo (BlueDot course text)

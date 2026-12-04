@@ -1,6 +1,6 @@
 # Stripping AI-written code to its bare essentials: does a hidden bit survive?
 
-**Type:** research (replicate + extend) · **Base work:** [Gardner-Challis et al. 2026](../docs/papers/gardnerchallis2026-untrusted-monitoring.md), with [Mathew et al. 2024](../docs/papers/mathew2024-hidden-in-plain-text.md) and [Veron 2026](../docs/papers/veron2026-swiss-cheese-untrusted-monitoring.md) · **Status 3 Dec:** first results in [report.md](report.md); unit 3 decisions and the monitor rerun in [unit3.md](unit3.md); literature in [literature.md](literature.md); no harness needed, the released logs are enough
+**Type:** research (replicate + extend) · **Base work:** [Gardner-Challis et al. 2026](../docs/notes/gardnerchallis2026-untrusted-monitoring.md), with [Mathew et al. 2024](../docs/notes/mathew2024-hidden-in-plain-text.md) and [Veron 2026](../docs/notes/veron2026-swiss-cheese-untrusted-monitoring.md) · **Status 3 Dec:** first results in [report.md](report.md); unit 3 decisions and the monitor rerun in [unit3.md](unit3.md); literature in [literature.md](literature.md); no harness needed, the released logs are enough
 
 ## Understanding the base (exercise 1/4, <200 words)
 
@@ -10,7 +10,7 @@ My base is Gardner-Challis et al. (2026), "When can we trust untrusted monitorin
 
 1. Strip the structure: insert a rule-based canonicaliser between the minifier and the summary, rewriting code into one standard shape (loop form, comprehensions, branch order, helper functions) while keeping its behaviour, and measure how often one hidden bit still gets through and whether the code still passes its tests. This would show whether a cheap defence with no AI model in it closes the for/while channel without the summary's loss of detail.
 2. Let the attacker know the defence: tell the colluding pair exactly which stripping is applied and let them choose where to hide the bit. This maps which hiding places, such as algorithm choice, constants or edge-case behaviour, no behaviour-preserving rewrite can remove, which is where monitors still have to look.
-3. Vary the kinship between writer and checker: drop the pre-agreed scheme, so the two models must independently hit on the same hiding place, and replace the checking copy with models at increasing "genetic distance" (same model, same family at another size, another family, another lab), measuring distance as how often two models make the same free choices on identical prompts. This tells labs how much a less related monitor buys against collusion without prior agreement, and whether stripping widens that gap, since both stripping and distance shrink the shared free choices a Schelling signal relies on; giving every checker the scheme as well separates kinship from raw ability to decode. ([Ballestero et al.](../docs/papers/ballestero2026-strategic-algorithmic-monoculture.md): an LLM matches a copy of itself 72% of the time in coordination games, a different LLM 53%; [Jha](../docs/papers/jha2026-decorrelation-not-complementarity.md): for detection, skill matters more than lineage. Replaces the earlier direction 3, a rerun of [Veron's](../docs/papers/veron2026-swiss-cheese-untrusted-monitoring.md) trained colluder, now a fallback.)
+3. Vary the kinship between writer and checker: drop the pre-agreed scheme, so the two models must independently hit on the same hiding place, and replace the checking copy with models at increasing "genetic distance" (same model, same family at another size, another family, another lab), measuring distance as how often two models make the same free choices on identical prompts. This tells labs how much a less related monitor buys against collusion without prior agreement, and whether stripping widens that gap, since both stripping and distance shrink the shared free choices a Schelling signal relies on; giving every checker the scheme as well separates kinship from raw ability to decode. ([Ballestero et al.](../docs/notes/ballestero2026-strategic-algorithmic-monoculture.md): an LLM matches a copy of itself 72% of the time in coordination games, a different LLM 53%; [Jha](../docs/notes/jha2026-decorrelation-not-complementarity.md): for detection, skill matters more than lineage. Replaces the earlier direction 3, a rerun of [Veron's](../docs/notes/veron2026-swiss-cheese-untrusted-monitoring.md) trained colluder, now a fallback.)
 
 ## Project summary (exercise 2/1, 3–5 sentences)
 
@@ -48,11 +48,11 @@ When one copy of a model checks code written by another copy, the writer can mar
 ## Closest existing work
 
 Full account in [literature.md](literature.md).
-- [gardnerchallis2026-untrusted-monitoring](../docs/papers/gardnerchallis2026-untrusted-monitoring.md): minifier or summary, nothing between. States that tools without a model are "relatively ineffective on their own"; tested only for a minifier that leaves loops alone.
-- [morgan-s2026-untrusted-monitoring-extra-bits](../docs/papers/morgan-s2026-untrusted-monitoring-extra-bits.md): a co-author proposes a stronger tool without a model. Untested.
-- [lu2026-reading-the-decoder](../docs/papers/lu2026-reading-the-decoder.md): strip-and-rename against 12 scripted signals. Surface layer only.
-- [voyager2026-lost-in-paraphrase](../docs/papers/voyager2026-lost-in-paraphrase.md): a trusted model rewrites the code. Planned, no results.
-- [kolbert2026-spar-collusion-rl-repo](../docs/papers/kolbert2026-spar-collusion-rl-repo.md): the SPAR team's signals found by RL. They mark the limit of what a structural rule can address.
+- [gardnerchallis2026-untrusted-monitoring](../docs/notes/gardnerchallis2026-untrusted-monitoring.md): minifier or summary, nothing between. States that tools without a model are "relatively ineffective on their own"; tested only for a minifier that leaves loops alone.
+- [morgan-s2026-untrusted-monitoring-extra-bits](../docs/notes/morgan-s2026-untrusted-monitoring-extra-bits.md): a co-author proposes a stronger tool without a model. Untested.
+- [lu2026-reading-the-decoder](../docs/notes/lu2026-reading-the-decoder.md): strip-and-rename against 12 scripted signals. Surface layer only.
+- [voyager2026-lost-in-paraphrase](../docs/notes/voyager2026-lost-in-paraphrase.md): a trusted model rewrites the code. Planned, no results.
+- [kolbert2026-spar-collusion-rl-repo](../docs/notes/kolbert2026-spar-collusion-rl-repo.md): the SPAR team's signals found by RL. They mark the limit of what a structural rule can address.
 
 ## Plan (about 30 hours)
 

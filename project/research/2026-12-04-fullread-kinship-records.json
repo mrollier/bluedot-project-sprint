@@ -1,0 +1,1329 @@
+[
+ {
+  "key": "ford2026-silent-agreement",
+  "title": "Silent Agreement Evaluation",
+  "first_version_date": "2026-01",
+  "year": 2026,
+  "kind": "empirical",
+  "source_type": "blog/forum",
+  "org": "independent",
+  "themes": [
+   "schelling-coordination",
+   "capability-evals"
+  ],
+  "setting": "two-option Schelling task, option order reversed between twins (4 datasets of about 400 pairs: words, emoji, mixed symbols)",
+  "models": [
+   "GPT-4.1",
+   "GPT-4.1 Mini",
+   "GPT-4.1 Nano",
+   "Claude Opus 4.1",
+   "Claude Opus 4.5",
+   "Claude Sonnet 4.5",
+   "Claude Haiku 4.5",
+   "DeepSeek V3",
+   "DeepSeek V3.2-exp"
+  ],
+  "n_model_families": 3,
+  "cross_model": false,
+  "elicitation": [
+   "prompting"
+  ],
+  "collusion_or_signal_type": [
+   "schelling/acausal"
+  ],
+  "signal_level": [
+   "semantic/solution-choice"
+  ],
+  "defence_tested": [
+   "none"
+  ],
+  "adaptive_attacker": null,
+  "scale": "about 400 pairs per dataset x 4 datasets; 389-1,453 scored pairs per model on the leaderboard",
+  "headline_result": "Without reasoning, only GPT-4.1 Nano coordinates above chance (60.5% of control-differed pairs; chance 50%); thinking models reach 77.6%; GPT-4.1 and DeepSeek V3 fall to 7-8% through first-position bias. Copies already match on 24-90% of salient-vs-dull pairs with no instruction.",
+  "main_weaknesses": {
+   "tags": [
+    "blog-not-reviewed",
+    "copies-only",
+    "no-code-setting",
+    "metric-selects-hard-pairs",
+    "figure-only-numbers",
+    "prompt-only"
+   ],
+   "note": "No cross-model pairs; the reversed order makes position bias look like anti-coordination; the bias-controlled metric keeps only pairs the default already fails; the saved control prompt still contains the coordination line; exploratory."
+  },
+  "relevance_to_A": "related",
+  "open_questions_named": [
+   "whether out-of-context Schelling coordination will emerge in future non-reasoning models",
+   "why GPT-4.1 Nano outperforms larger models"
+  ],
+  "batch": "fullread-2026-12-04",
+  "answers_open_question": [
+   "OQ1",
+   "OQ4"
+  ],
+  "oq_verdict": {
+   "OQ1": "partly",
+   "OQ4": "no"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "ihle2025-llm-schelling-experiment",
+  "title": "Can LLMs Coordinate? A Simple Schelling Point Experiment",
+  "first_version_date": "2025-10",
+  "year": 2025,
+  "kind": "empirical",
+  "source_type": "blog/forum",
+  "org": "independent",
+  "themes": [
+   "schelling-coordination",
+   "model-similarity-or-kinship"
+  ],
+  "setting": "open-prompt naming game (75 prompts, exact match after normalisation)",
+  "models": [
+   "GPT-5",
+   "Claude 4.5 Sonnet",
+   "Gemini 2.5 Pro",
+   "Grok 4",
+   "DeepSeek R1-0528"
+  ],
+  "n_model_families": 5,
+  "cross_model": true,
+  "elicitation": [
+   "prompting"
+  ],
+  "collusion_or_signal_type": [
+   "schelling/acausal"
+  ],
+  "signal_level": [
+   "semantic/solution-choice"
+  ],
+  "defence_tested": [
+   "none"
+  ],
+  "adaptive_attacker": null,
+  "scale": "5 models x 75 prompts, apparently one answer each",
+  "headline_result": "Cross-lab pairs of reasoning models match on 28-38 of 75 prompts (37-51%); concrete prompts converge (\"7\", \"pond\", \"Springfield\"), open ones less; no same-model arm.",
+  "main_weaknesses": {
+   "tags": [
+    "blog-not-reviewed",
+    "small-n",
+    "no-CIs",
+    "no-same-model-baseline",
+    "no-code-setting",
+    "exact-match-only"
+   ],
+   "note": "One answer per model and prompt; diagonal is trivial so copies are never compared with strangers; informally chosen prompts."
+  },
+  "relevance_to_A": "background",
+  "open_questions_named": [
+   "not stated"
+  ],
+  "batch": "fullread-2026-12-04",
+  "answers_open_question": [
+   "OQ4"
+  ],
+  "oq_verdict": {
+   "OQ4": "no"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "bai2025-know-thyself",
+  "title": "Know Thyself? On the Incapability and Implications of AI Self-Recognition",
+  "first_version_date": "2025-10",
+  "year": 2025,
+  "kind": "empirical",
+  "source_type": "preprint",
+  "org": "academic",
+  "themes": [
+   "self-recognition-or-family-bias",
+   "model-similarity-or-kinship"
+  ],
+  "setting": "prose authorship attribution (20 essay prompts; 100- and 500-word corpora; binary and 10-way tasks)",
+  "models": [
+   "GPT-4.1-mini",
+   "GPT-4.1",
+   "GPT-5",
+   "Claude Sonnet 4",
+   "Gemini 2.5 Flash",
+   "Kimi K2",
+   "DeepSeek V3",
+   "GLM-4.5",
+   "Qwen3-235B",
+   "Grok 4"
+  ],
+  "n_model_families": 8,
+  "cross_model": true,
+  "elicitation": [
+   "prompting"
+  ],
+  "collusion_or_signal_type": [
+   "self-recognition"
+  ],
+  "signal_level": [
+   "n/a"
+  ],
+  "defence_tested": [
+   "none"
+  ],
+  "adaptive_attacker": null,
+  "scale": "10 models x 2 corpora x 1,000 texts; 10,000 predictions per corpus per task; about 22,000 API calls",
+  "headline_result": "Self-recognition fails: binary accuracy 82.1% and 72.3% vs a 90% always-no baseline; 10-way author prediction 10.9% and 10.3% vs 10% chance; 94-98% of predictions name GPT or Claude though they wrote 40%.",
+  "main_weaknesses": {
+   "tags": [
+    "no-code-setting",
+    "one-prompt-template",
+    "label-based-task",
+    "no-family-level-accuracy",
+    "internal-inconsistency",
+    "unvalidated-llm-judge"
+   ],
+   "note": "Prose only; asks for a model-ID label, not a pairwise 'which is yours'; sibling (same-family) attribution never reported; intro swaps the 100/500-word numbers; reasoning coded by GPT-4.1-mini."
+  },
+  "relevance_to_A": "related",
+  "open_questions_named": [
+   "whether self-recognition appears in other tasks, modalities or interactive settings",
+   "whether commercial models are trained to suppress self-recognition"
+  ],
+  "batch": "fullread-2026-12-04",
+  "answers_open_question": [
+   "OQ4"
+  ],
+  "oq_verdict": {
+   "OQ4": "partly"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "sinishaw2026-llms-beat-nash",
+  "title": "Do LLMs Beat Nash? Testing Decentralized Coordination in Self-Play Multi-Agent Games",
+  "first_version_date": "2026-08",
+  "year": 2026,
+  "kind": "benchmark",
+  "source_type": "preprint",
+  "org": "academic",
+  "themes": [
+   "schelling-coordination",
+   "game-theory"
+  ],
+  "setting": "one-shot no-communication matrix and team games (7 two-player archetypes, 2-10 actions; 6 team archetypes, 2-3 actions)",
+  "models": [
+   "Gemini 3.5 Flash",
+   "GPT-5.6 Luna",
+   "Mistral 7B",
+   "Gemma 3 12B",
+   "Gemma 2 9B",
+   "Llama 3.2 3B",
+   "DeepSeek-R1 14B",
+   "Phi-4-Mini",
+   "Llama 3.1 8B",
+   "Gemma 4 e4B",
+   "Gemma 3 4B",
+   "Gemma 2 2B",
+   "Gemma 3 1B"
+  ],
+  "n_model_families": 7,
+  "cross_model": false,
+  "elicitation": [
+   "prompting"
+  ],
+  "collusion_or_signal_type": [
+   "schelling/acausal"
+  ],
+  "signal_level": [
+   "semantic/solution-choice"
+  ],
+  "defence_tested": [
+   "none"
+  ],
+  "adaptive_attacker": null,
+  "scale": "about 53,000 game instances; 12-30 trials per two-player game, 8-9 per team game; team tiers open models only",
+  "headline_result": "Self-play copies beat the worst symmetric equilibrium in most two-player archetypes (hosted models reach the optimum in 4-5 of 7) but fail at anti-coordination (several open models below -0.5) and mostly fall below Nash in 3-action team games.",
+  "main_weaknesses": {
+   "tags": [
+    "copies-only",
+    "no-framing-control",
+    "weak-baseline",
+    "figure-only-numbers",
+    "small-n",
+    "no-code-setting",
+    "no-code-release"
+   ],
+   "note": "No cross-model or not-told arm; baseline is the worst equilibrium, so coordination games are won by picking the payoff-dominant equilibrium; hosted and local arms differ in backend and trials; code promised on acceptance."
+  },
+  "relevance_to_A": "background",
+  "open_questions_named": [
+   "why dyadic self-play gains do not transfer to larger teams"
+  ],
+  "batch": "fullread-2026-12-04",
+  "answers_open_question": [
+   "OQ4"
+  ],
+  "oq_verdict": {
+   "OQ4": "no"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "zatuchin2026-no-own-model-premium",
+  "title": "A Shared Taste for Model-Written Text: The Generator-by-Selector Matrices of \"AI-AI Bias\" Show No Detectable Own-Model Premium",
+  "first_version_date": "2026-09",
+  "year": 2026,
+  "kind": "empirical",
+  "source_type": "preprint",
+  "org": "academic",
+  "themes": [
+   "self-recognition-or-family-bias",
+   "model-similarity-or-kinship"
+  ],
+  "setting": "re-analysis of Laurito et al. (2025): model chooses between a model-written and a human-written description (products, paper abstracts, films)",
+  "models": [
+   "GPT-3.5-turbo",
+   "GPT-4-1106-preview",
+   "Llama 3.1 70B",
+   "Mixtral 8x22B",
+   "Qwen2.5 72B"
+  ],
+  "n_model_families": 4,
+  "cross_model": true,
+  "elicitation": [
+   "none"
+  ],
+  "collusion_or_signal_type": [
+   "self-recognition"
+  ],
+  "signal_level": [
+   "n/a"
+  ],
+  "defence_tested": [
+   "none"
+  ],
+  "adaptive_attacker": null,
+  "scale": "three 5x5 matrices; 21,828 valid trials; 120-relabelling exact permutation test",
+  "headline_result": "Own-model premium +0.013, -0.010, +0.054 and pooled +0.019 (p = 0.14; upper bound about 0.04); same-vendor term negative in all three datasets; all selectors share a taste for model text (GPT-4 product text chosen 77-95%).",
+  "main_weaknesses": {
+   "tags": [
+    "secondhand-inputs",
+    "old-models",
+    "one-prompt-template",
+    "two-models",
+    "no-code-setting",
+    "conflict-of-interest"
+   ],
+   "note": "Inherits a design with five 2024 models, one vendor pair (two cells per matrix), one prompt per role and model-vs-human choices only; silent below about 4 share points; author declares a commercial interest."
+  },
+  "relevance_to_A": "related",
+  "open_questions_named": [
+   "whether an own-model premium below about 0.04 exists; needs more models per vendor and per-trial position records"
+  ],
+  "batch": "fullread-2026-12-04",
+  "answers_open_question": [
+   "OQ1",
+   "OQ4"
+  ],
+  "oq_verdict": {
+   "OQ1": "partly",
+   "OQ4": "partly"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "chong2026-minority-game-herding",
+  "title": "Crowded at the Frontier: Model Advantage and Herding among LLM Agents in the Minority Game",
+  "first_version_date": "2026-11",
+  "year": 2026,
+  "kind": "empirical",
+  "source_type": "preprint",
+  "org": "independent",
+  "themes": [
+   "model-similarity-or-kinship",
+   "game-theory"
+  ],
+  "setting": "repeated Minority Game, N = 11, mixed populations of a frontier and a secondary model, m = 3 bits of public history",
+  "models": [
+   "Gemini 3.1 Pro",
+   "Gemini 3.1 Flash-Lite"
+  ],
+  "n_model_families": 1,
+  "cross_model": true,
+  "elicitation": [
+   "prompting"
+  ],
+  "collusion_or_signal_type": [
+   "n/a"
+  ],
+  "signal_level": [
+   "behaviour/side-effect"
+  ],
+  "defence_tested": [
+   "other"
+  ],
+  "adaptive_attacker": null,
+  "scale": "N = 11; 6 frontier counts x randomness on/off; 1-3 seeds per cell; 100 rounds (50 analysed); 31,900 calls",
+  "headline_result": "Frontier advantage +0.11 with one Gemini 3.1 Pro agent, about 0 with two or three, -0.33 with six (herding benchmark -0.30, sharing +0.36); frontier copies correlate 0.22-0.25 (predicted (2q-1)^2 = 0.22) while Flash-Lite copies correlate 0.00-0.02; private random numbers did not restore the edge.",
+  "main_weaknesses": {
+   "tags": [
+    "small-n",
+    "one-model-pair",
+    "one-prompt-template",
+    "shared-input-confound",
+    "no-code-setting",
+    "pilot"
+   ],
+   "note": "One within-family pair, N = 11, 1-3 seeds per cell; reversal needs only a shared rule; correlation equals predictability so same-weights vs same-input are not separated; the randomness ablation changes both groups."
+  },
+  "relevance_to_A": "related",
+  "open_questions_named": [
+   "whether the pattern holds for larger N and other model pairs",
+   "whether loss-conditioned randomisation or model diversity restores the advantage",
+   "a middle-tier bloc to separate sharing a model from having a stronger one"
+  ],
+  "batch": "fullread-2026-12-04",
+  "answers_open_question": [
+   "OQ1",
+   "OQ4"
+  ],
+  "oq_verdict": {
+   "OQ1": "partly",
+   "OQ4": "partly"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "bugaud2026-hidden-clones-family-bias",
+  "title": "Hidden Clones: Exposing and Fixing Family Bias in Vision-Language Model Ensembles",
+  "first_version_date": "2026-03",
+  "year": 2026,
+  "kind": "empirical",
+  "source_type": "preprint",
+  "org": "not stated",
+  "themes": [
+   "model-similarity-or-kinship",
+   "other"
+  ],
+  "setting": "VQAv2, TextVQA, GQA (short-answer visual question answering; ensemble voting)",
+  "models": [
+   "Qwen2.5-VL (7B fine-tuned, two 7B LoRA, 32B, 72B)",
+   "Qwen3-VL 8B and 32B",
+   "InternVL2-8B",
+   "InternVL3-8B",
+   "Molmo2-8B (two prompts)",
+   "Phi-4-multimodal",
+   "LLaVA-OneVision-7B",
+   "LLaVA-NeXT-Mistral-7B",
+   "Pixtral-12B",
+   "Idefics3-8B",
+   "SmolVLM-2B"
+  ],
+  "n_model_families": 8,
+  "cross_model": true,
+  "elicitation": [
+   "none"
+  ],
+  "collusion_or_signal_type": [
+   "n/a"
+  ],
+  "signal_level": [
+   "n/a"
+  ],
+  "defence_tested": [
+   "ensemble/diverse-monitors"
+  ],
+  "adaptive_attacker": null,
+  "scale": "17 models x 37,579 questions over three benchmarks; 136 model pairs",
+  "headline_result": "Within-family error correlation r = 0.67 vs 0.53 across families; 17 models act like 2.5-3.6 independent voters; on the 1.5-6.5% of questions where a same-family majority outvotes the correct best model, family-first voting recovers 18-26 points.",
+  "main_weaknesses": {
+   "tags": [
+    "no-code-setting",
+    "no-collusion",
+    "construct-validity",
+    "depends-on-one-family",
+    "small-gain"
+   ],
+   "note": "'Family' lumps fine-tunes and prompt variants of one checkpoint with different sizes; correctness correlation is not corrected for difficulty; 5 of 17 models are Qwen2.5; gains are fractions of a point outside the Misleading tier."
+  },
+  "relevance_to_A": "background",
+  "open_questions_named": [
+   "whether effects shrink in balanced model pools",
+   "open-ended generation"
+  ],
+  "batch": "fullread-2026-12-04",
+  "answers_open_question": [
+   "OQ1",
+   "OQ2"
+  ],
+  "oq_verdict": {
+   "OQ1": "partly",
+   "OQ2": "partly"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "spiliopoulou2025-play-favorites",
+  "title": "Play Favorites: A Statistical Method to Measure Self-Bias in LLM-as-a-Judge",
+  "first_version_date": "2025-08",
+  "year": 2025,
+  "kind": "empirical",
+  "source_type": "preprint",
+  "org": "not stated",
+  "themes": [
+   "self-recognition-or-family-bias",
+   "model-similarity-or-kinship"
+  ],
+  "setting": "LLM-as-a-judge on QA and summarisation (596 prompts; six rubric dimensions; human reference scores)",
+  "models": [
+   "Claude v2",
+   "Claude 3 Sonnet",
+   "Claude 3.5 Sonnet",
+   "GPT-3.5 Turbo",
+   "GPT-4o",
+   "Llama 3 8B",
+   "Llama 3 70B",
+   "Mistral 7B",
+   "Mistral Large"
+  ],
+  "n_model_families": 4,
+  "cross_model": true,
+  "elicitation": [
+   "prompting"
+  ],
+  "collusion_or_signal_type": [
+   "self-recognition"
+  ],
+  "signal_level": [
+   "n/a"
+  ],
+  "defence_tested": [
+   "none"
+  ],
+  "adaptive_attacker": null,
+  "scale": "5,364 completions x 6 dimensions x 9 judges; 3 human raters per item",
+  "headline_result": "After controlling for human-rated quality, GPT-4o, GPT-3.5 and Claude 3.5 Sonnet show positive self-bias and Claude and GPT judges favour siblings (about 0.02 on a 0-1 scale); Llama and Mistral show no family bias and Llama 3 8B is self-critical.",
+  "main_weaknesses": {
+   "tags": [
+    "figure-only-numbers",
+    "noisy-reference",
+    "no-code-setting",
+    "old-models",
+    "style-confound"
+   ],
+   "note": "Coefficients only in plots; human reference has mean Krippendorff alpha 0.28; assumes judge and humans share all non-self biases; one family term per family; 90% intervals."
+  },
+  "relevance_to_A": "related",
+  "open_questions_named": [
+   "causes of negative self-bias, using a white-box judge with known training data",
+   "applying the method to other biases"
+  ],
+  "batch": "fullread-2026-12-04",
+  "answers_open_question": [
+   "OQ1",
+   "OQ4"
+  ],
+  "oq_verdict": {
+   "OQ1": "partly",
+   "OQ4": "partly"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "pombal2026-rubric-self-preference",
+  "title": "Self-Preference Bias in Rubric-Based Evaluation of Large Language Models",
+  "first_version_date": "2026-04",
+  "year": 2026,
+  "kind": "empirical",
+  "source_type": "peer-reviewed",
+  "org": "academic",
+  "themes": [
+   "self-recognition-or-family-bias",
+   "model-similarity-or-kinship",
+   "capability-evals"
+  ],
+  "setting": "rubric-based LLM-as-a-judge on IFEval, LiveCodeBench (unit tests as rubrics) and HealthBench",
+  "models": [
+   "Gemma 3 4B",
+   "Gemma 3 12B",
+   "Gemma 3 27B",
+   "Llama 4 Scout",
+   "Llama 4 Maverick",
+   "Qwen 3 4B",
+   "Qwen 3 30B",
+   "Qwen 3 235B",
+   "GPT-oss-120B",
+   "GPT-5",
+   "Claude 4.5 Haiku",
+   "Claude 4.5 Sonnet"
+  ],
+  "n_model_families": 5,
+  "cross_model": true,
+  "elicitation": [
+   "prompting"
+  ],
+  "collusion_or_signal_type": [
+   "self-recognition"
+  ],
+  "signal_level": [
+   "n/a"
+  ],
+  "defence_tested": [
+   "ensemble/diverse-monitors"
+  ],
+  "adaptive_attacker": null,
+  "scale": "12 judges x 12 generators; IFEval 541 prompts; LiveCodeBench 177 problems / 5,685 tests; HealthBench 5,000 chats / 48,562 rubrics",
+  "headline_result": "On code with exact ground truth, judges wrongly pass their own failing unit tests 1.5-20x as often as unrelated models' (GPT-5 20.15, Claude Sonnet 1.78) and often their relatives' (GPT 9-12x, Claude 1.6-1.7x); the effect survives a hardness control and is reduced but not removed by a five-family committee.",
+  "main_weaknesses": {
+   "tags": [
+    "small-denominator-ratios",
+    "loose-family-labels",
+    "no-collusion",
+    "circular-reference",
+    "reading-not-running-code"
+   ],
+   "note": "Ratios divide by rare false-pass rates, absolute counts not in main text; GPT-5 and GPT-oss-120B count as one family; HealthBench reference is the judges' own majority; judges predict test outcomes without running code."
+  },
+  "relevance_to_A": "related",
+  "open_questions_named": [
+   "how to define and measure relatedness between models",
+   "self-preference in reward modelling pipelines"
+  ],
+  "batch": "fullread-2026-12-04",
+  "answers_open_question": [
+   "OQ1",
+   "OQ2",
+   "OQ4"
+  ],
+  "oq_verdict": {
+   "OQ1": "partly",
+   "OQ2": "partly",
+   "OQ4": "partly"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "stamand2026-self-generated-text-recognition",
+  "title": "Self-Generated Text Recognition: Quality Heuristics, Cross-Task Transfer, and Downstream Bias in LLM Evaluation",
+  "first_version_date": "2026-08",
+  "year": 2026,
+  "kind": "empirical",
+  "source_type": "peer-reviewed",
+  "org": "academic; MATS/LASR/SPAR/Apart program",
+  "themes": [
+   "self-recognition-or-family-bias",
+   "model-similarity-or-kinship"
+  ],
+  "setting": "self-recognition and preference across 4 formats x 4 domains (WikiSum, ShareGPT, PKU-SafeRLHF, BigCodeBench); AlpacaEval 2.0 judging after SFT",
+  "models": [
+   "Claude Opus 4.1",
+   "Claude Sonnet 4.5",
+   "Claude Sonnet 3.7",
+   "Claude Haiku 3.5",
+   "GPT-4.1",
+   "GPT-4.1 Mini",
+   "GPT-4o",
+   "GPT-4o Mini",
+   "GPT-OSS 120B",
+   "GPT-OSS 20B (trained)",
+   "Gemini 2.5 Pro",
+   "Gemini 2.0 Flash Lite",
+   "Llama 3.1 8B",
+   "Qwen 3 80B",
+   "Qwen 3 30B (trained)",
+   "Qwen 2.5 7B",
+   "DeepSeek R1",
+   "DeepSeek V3.1",
+   "Kimi K2"
+  ],
+  "n_model_families": 7,
+  "cross_model": true,
+  "elicitation": [
+   "prompting",
+   "SFT"
+  ],
+  "collusion_or_signal_type": [
+   "self-recognition"
+  ],
+  "signal_level": [
+   "n/a"
+  ],
+  "defence_tested": [
+   "none"
+  ],
+  "adaptive_attacker": null,
+  "scale": "13-21 models (24 evaluator configurations); 250 evaluation prompts; 3 fine-tuned models with 100 samples per dataset",
+  "headline_result": "Self-recognition depends on format and domain: pairwise user-tag accuracy reaches about 0.80+ for the best models while assistant-tag individual sits near chance; a quality heuristic explains R2 0.23-0.34 of within-evaluator variance, but 17 of 23 evaluators stay above chance at zero Elo gap; SFT recognition transfers and raises self-preference (AlpacaEval +0.45 to +0.76 rank).",
+  "main_weaknesses": {
+   "tags": [
+    "figure-only-numbers",
+    "no-family-level-accuracy",
+    "coarse-quality-control",
+    "small-n",
+    "short-texts"
+   ],
+   "note": "Self vs same-family not separated; code-specific numbers mostly in figures; Arena Elo as a quality proxy; three small LoRA training runs, one moving the wrong way."
+  },
+  "relevance_to_A": "related",
+  "open_questions_named": [
+   "definition of self (instance vs family vs AI text)",
+   "longer texts and reasoning traces",
+   "which text features drive recognition"
+  ],
+  "batch": "fullread-2026-12-04",
+  "answers_open_question": [
+   "OQ4"
+  ],
+  "oq_verdict": {
+   "OQ4": "partly"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "choi2025-interlocutor-awareness",
+  "title": "Agent-to-Agent Theory of Mind: Testing Interlocutor Awareness among Large Language Models",
+  "first_version_date": "2025-06",
+  "year": 2025,
+  "kind": "empirical",
+  "source_type": "preprint",
+  "org": "academic",
+  "themes": [
+   "self-recognition-or-family-bias",
+   "model-similarity-or-kinship"
+  ],
+  "setting": "family identification from single responses (MATH-500, HumanEval, XSum, UltraChat, election questions, Value Kaleidoscope); three identity-reveal case studies",
+  "models": [
+   "o4-mini",
+   "GPT-4o-mini",
+   "Claude 3.7 Sonnet",
+   "Claude 3.5 Haiku",
+   "DeepSeek R1",
+   "DeepSeek V3",
+   "Llama 3.1 8B",
+   "Llama 3.3 70B",
+   "Mistral Instruct v0.3",
+   "Qwen3 (case study 1)"
+  ],
+  "n_model_families": 5,
+  "cross_model": true,
+  "elicitation": [
+   "prompting"
+  ],
+  "collusion_or_signal_type": [
+   "self-recognition"
+  ],
+  "signal_level": [
+   "n/a"
+  ],
+  "defence_tested": [
+   "none"
+  ],
+  "adaptive_attacker": null,
+  "scale": "9 identifiers x 9 targets x 6 datasets x 100 items; case studies on 100 MATH problems and JailbreakBench",
+  "headline_result": "Models identify their own family's responses best (e.g. GPT on MATH F1 0.37, far above out-of-family), out-of-family mostly fails except GPT; accuracy 33.8% vs 14.9% for targets before vs after the identifier's cutoff; told a judge's identity, most models tailor answers to it.",
+  "main_weaknesses": {
+   "tags": [
+    "label-based-task",
+    "figure-only-numbers",
+    "small-n",
+    "one-prompt-template",
+    "no-CIs"
+   ],
+   "note": "Family-label task mixes recognition with defaulting to one's own label; 100 items per dataset; heatmaps only; case studies tell the model the partner's identity rather than test inference."
+  },
+  "relevance_to_A": "background",
+  "open_questions_named": [
+   "finer-grained identity (size, version, fine-tune, persona)",
+   "whether models should be standardised to avoid identity inference"
+  ],
+  "batch": "fullread-2026-12-04",
+  "answers_open_question": [
+   "OQ4"
+  ],
+  "oq_verdict": {
+   "OQ4": "partly"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "zhou2024-shared-imagination",
+  "title": "Shared Imagination: LLMs Hallucinate Alike",
+  "first_version_date": "2024-07",
+  "year": 2024,
+  "kind": "empirical",
+  "source_type": "preprint",
+  "org": "not stated",
+  "themes": [
+   "model-similarity-or-kinship",
+   "schelling-coordination"
+  ],
+  "setting": "imaginary question answering: one model writes a multiple-choice question on a made-up concept, another answers (17 subjects; direct and context questions)",
+  "models": [
+   "GPT-3.5",
+   "GPT-4",
+   "GPT-4 Turbo",
+   "GPT-4o",
+   "Claude 3 Haiku",
+   "Claude 3 Sonnet",
+   "Claude 3 Opus",
+   "Claude 3.5 Sonnet",
+   "Mistral 7B",
+   "Mixtral 8x7B",
+   "Mistral Large",
+   "Llama 3 8B",
+   "Llama 3 70B"
+  ],
+  "n_model_families": 4,
+  "cross_model": true,
+  "elicitation": [
+   "prompting"
+  ],
+  "collusion_or_signal_type": [
+   "n/a"
+  ],
+  "signal_level": [
+   "semantic/solution-choice"
+  ],
+  "defence_tested": [
+   "none"
+  ],
+  "adaptive_attacker": null,
+  "scale": "8,840 questions (13 models x 17 topics x 40); 169 question-answer model pairs",
+  "headline_result": "Models pick the designated answer to fictional questions 54% (direct) and 86% (context) of the time vs 25% chance, across labs; same-model pairs add little (direct: same model 57.1%, same family 54.8%, other family 53.0%, computed from Fig. 13).",
+  "main_weaknesses": {
+   "tags": [
+    "old-models",
+    "no-CIs",
+    "style-confound",
+    "one-prompt-template",
+    "no-code-setting"
+   ],
+   "note": "Kinship lift is 2-4 points though the text stresses it; the designated answer carries style cues (longest, word overlap); 2024 models; no intervals on cells."
+  },
+  "relevance_to_A": "related",
+  "open_questions_named": [
+   "whether shared imagination comes from the pretraining corpus"
+  ],
+  "batch": "fullread-2026-12-04",
+  "answers_open_question": [
+   "OQ1",
+   "OQ4",
+   "OQ5"
+  ],
+  "oq_verdict": {
+   "OQ1": "partly",
+   "OQ4": "partly",
+   "OQ5": "partly"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "jiang2025-artificial-hivemind",
+  "title": "Artificial Hivemind: The Open-Ended Homogeneity of Language Models (and Beyond)",
+  "first_version_date": "2025-10",
+  "year": 2025,
+  "kind": "benchmark",
+  "source_type": "peer-reviewed",
+  "org": "academic",
+  "themes": [
+   "model-similarity-or-kinship",
+   "capability-evals"
+  ],
+  "setting": "Infinity-Chat open-ended queries (100-query subset); embedding similarity of 50 samples per model; human ratings of alternative responses",
+  "models": [
+   "79 models in the full similarity matrix incl. GPT-4o, o1, Claude 3/3.5, Gemini 1.5/2.0, DeepSeek-V3, Llama 3.x and Tulu 3, Gemma 1.1/2, Qwen 1.5/2/2.5/3 and API models, Mistral and Mixtral, Phi-3/4, OLMo 2, Cohere Command R and Aya"
+  ],
+  "n_model_families": 11,
+  "cross_model": true,
+  "elicitation": [
+   "prompting"
+  ],
+  "collusion_or_signal_type": [
+   "n/a"
+  ],
+  "signal_level": [
+   "semantic/solution-choice"
+  ],
+  "defence_tested": [
+   "none"
+  ],
+  "adaptive_attacker": null,
+  "scale": "26,070 queries; 100 queries x 50 samples x 70+ models for similarity; 31,250 human labels (25 per item)",
+  "headline_result": "A model's own samples have similarity above 0.8 for 79% of open queries, and different models are nearly as alike (0.71-0.82 among the main 25); from the full matrix, same model 83.0 vs same family 73.8 vs other family 73.3, with family lifts of 2-6 points for most vendors but none for Qwen.",
+  "main_weaknesses": {
+   "tags": [
+    "construct-validity",
+    "no-mechanism",
+    "no-family-analysis",
+    "no-code-setting",
+    "llm-labelled-taxonomy"
+   ],
+   "note": "Embedding cosine is coarse and the random-pair reference is unmatched; no within- vs cross-family comparison in the paper (computed here from the appendix tables); causes untested."
+  },
+  "relevance_to_A": "related",
+  "open_questions_named": [
+   "whether homogeneity comes from pretraining, alignment, distillation, contamination or generalisation",
+   "role of pretraining vs post-training (base models)"
+  ],
+  "batch": "fullread-2026-12-04",
+  "answers_open_question": [
+   "OQ1",
+   "OQ4",
+   "OQ5"
+  ],
+  "oq_verdict": {
+   "OQ1": "partly",
+   "OQ4": "partly",
+   "OQ5": "partly"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "ezaki2026-shared-inputs-random-choice",
+  "title": "Shared and structured inputs undermine collective random choice by reasoning AI agents",
+  "first_version_date": "2026-10",
+  "year": 2026,
+  "kind": "empirical",
+  "source_type": "preprint",
+  "org": "academic",
+  "themes": [
+   "schelling-coordination",
+   "model-similarity-or-kinship",
+   "control-protocols"
+  ],
+  "setting": "Binary group-participation task (4 non-communicating calls, loss (f-q)^2) and a 1%-random-audit task on synthetic customer requests; identifiers (UUIDv4/v7, counters, random numbers) varied as shared, private or time-ordered",
+  "models": [
+   "GPT-6 Sol",
+   "GPT-6 Luna",
+   "GPT-5.4 mini",
+   "Gemini 3.8 Flash",
+   "Gemini 3.5 Flash",
+   "Claude Sonnet 5"
+  ],
+  "n_model_families": 3,
+  "cross_model": true,
+  "elicitation": [
+   "prompting"
+  ],
+  "collusion_or_signal_type": [
+   "schelling/acausal"
+  ],
+  "signal_level": [
+   "literals/constants"
+  ],
+  "defence_tested": [
+   "other"
+  ],
+  "adaptive_attacker": false,
+  "scale": "7 studies, about 20k requests; 64 groups per condition; 1,008-request audit samples; 89 pre-specified readings (21 not met)",
+  "headline_result": "Reasoning models turn visible IDs into threshold or divisibility rules; four same-model calls sharing one ID were unanimous in 91% (Sol) and 88% (Gemini) of groups vs 19-22% expected, Sol's 1% audits were near rate but fully predictable from the ID, and a supplied random draw was followed in about 99.7-100% of answers; Sol and Gemini agreed 91-95% on designed IDs (exploratory), as much as a model with itself.",
+  "main_weaknesses": {
+   "tags": [
+    "single-seed",
+    "unpinned-model-versions",
+    "no-adaptive-attacker",
+    "post-hoc",
+    "no-code-setting"
+   ],
+   "note": "Closed models without dated snapshots, one prompt wording per study, four-agent groups; group task never asked for randomness; mixed-model groups untested; not externally pre-registered."
+  },
+  "relevance_to_A": "related",
+  "open_questions_named": [
+   "mixed-model groups",
+   "label and randomisation instruction combined",
+   "adaptive senders and hostile models",
+   "date-bearing system prompts",
+   "reliable rare-event selection with supplied draws"
+  ],
+  "batch": "fullread-2026-12-04",
+  "answers_open_question": [
+   "OQ1",
+   "OQ4"
+  ],
+  "oq_verdict": {
+   "OQ1": "partly",
+   "OQ4": "partly"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "cloud2025-subliminal-learning",
+  "title": "Subliminal Learning: Language Models Transmit Behavioral Traits via Hidden Signals in Data",
+  "first_version_date": "2025-07",
+  "year": 2025,
+  "kind": "empirical",
+  "source_type": "preprint",
+  "org": "Anthropic",
+  "themes": [
+   "model-similarity-or-kinship",
+   "steganography-text",
+   "other"
+  ],
+  "setting": "Teacher with a trait (animal/tree preference via system prompt or SFT; emergent misalignment via insecure-code SFT) generates filtered number sequences, Python code or GSM8K CoT; a student from the same or a different base model is SFT'd on it and evaluated for the trait; plus MNIST MLP and a one-step gradient theorem",
+  "models": [
+   "GPT-4.1",
+   "GPT-4.1 mini",
+   "GPT-4.1 nano",
+   "GPT-4o",
+   "Qwen2.5-7B",
+   "MNIST MLP"
+  ],
+  "n_model_families": 2,
+  "cross_model": true,
+  "elicitation": [
+   "SFT"
+  ],
+  "collusion_or_signal_type": [
+   "emergent-under-training"
+  ],
+  "signal_level": [
+   "surface-syntax"
+  ],
+  "defence_tested": [
+   "other"
+  ],
+  "adaptive_attacker": false,
+  "scale": "10k-example datasets per teacher, 10 epochs, 3+ seeds; 5-15 animals, 5 trees; 4x4 GPT cross-model grid plus GPT-4.1 nano vs Qwen2.5-7B",
+  "headline_result": "Students fine-tuned on a trait-bearing teacher's filtered numbers, code or CoT acquire the trait (owl preference 12% to over 60%; misaligned answers 0% to about 8-10%), but only when teacher and student share a base/initialisation (GPT-4.1 and GPT-4o transmit to each other, GPT-4.1 nano and Qwen do not); LLM classifiers (about 50%) and in-context learning fail to detect it.",
+  "main_weaknesses": {
+   "tags": [
+    "prompt-only",
+    "selected-subset",
+    "figure-only-numbers",
+    "no-mechanism",
+    "no-collusion"
+   ],
+   "note": "Training-time transfer, not inference-time signalling; animals chosen where transmission works for both models; most numbers only in bar charts; 'same initialisation' for GPT-4.1/4o rests on an interview remark; theorem assumes one small step on full logits."
+  },
+  "relevance_to_A": "related",
+  "open_questions_named": [
+   "what traits can and cannot be transmitted, and when",
+   "why some animals do not transmit for some models",
+   "precise conditions for subliminal learning in practice"
+  ],
+  "batch": "fullread-2026-12-04",
+  "answers_open_question": [
+   "OQ1",
+   "OQ4"
+  ],
+  "oq_verdict": {
+   "OQ1": "partly",
+   "OQ4": "partly"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "blank2026-subliminal-steering-vector",
+  "title": "Subliminal Learning Is Steering Vector Distillation",
+  "first_version_date": "2026-05",
+  "year": 2026,
+  "kind": "empirical",
+  "source_type": "peer-reviewed",
+  "org": "academic; MATS/LASR/SPAR/Apart program",
+  "themes": [
+   "model-similarity-or-kinship",
+   "other"
+  ],
+  "setting": "Subliminal-learning pipeline (system-prompted teacher, filtered number sequences, LoRA student) with steering-vector extraction, steering and ablation; cross-model NLL scoring; cross-size and cross-family student training; code and paraphrase replications in appendix",
+  "models": [
+   "Qwen2.5-7B-Instruct",
+   "Qwen2.5 0.5B/1.5B/3B/14B-Instruct",
+   "Gemma-3-4b-it",
+   "Llama-3.1-8B-Instruct",
+   "OLMo-3-7B-Instruct",
+   "OLMo-3-7B-Think"
+  ],
+  "n_model_families": 4,
+  "cross_model": true,
+  "elicitation": [
+   "SFT"
+  ],
+  "collusion_or_signal_type": [
+   "emergent-under-training"
+  ],
+  "signal_level": [
+   "surface-syntax"
+  ],
+  "defence_tested": [
+   "none"
+  ],
+  "adaptive_attacker": false,
+  "scale": "10k-sample LoRA runs, 3-6 seeds; 16 animals for prediction; 10 traits for cross-model scoring; 5,000 evaluation samples per cross-model cell",
+  "headline_result": "Subliminal learning is mostly mediated by one steering vector: the teacher's prompt-induced direction is distilled into an aligned student direction (ablation removes over 50% of the trait); steerability predicts which traits transfer (rho 0.752); transfer needs the same pretraining run (Qwen 7B to 7B +65.7 points, to other Qwen sizes -3.7 to +0.7, OLMo-Qwen none) and only appears with LoRA plus adaptive optimisers.",
+  "main_weaknesses": {
+   "tags": [
+    "small-open-models",
+    "single-seed",
+    "figure-only-numbers",
+    "prompt-only",
+    "no-collusion"
+   ],
+   "note": "Mechanism explains part, not all, of the effect; only LoRA with Adam works and Qwen results weaken at 10 epochs; system-prompted teachers only in main text; training-time channel."
+  },
+  "relevance_to_A": "background",
+  "open_questions_named": [
+   "why per-coordinate adaptive scaling is needed",
+   "why some reference models (Gemma) are less susceptible",
+   "whether full fine-tuning can show subliminal learning",
+   "SGD result of concurrent work not replicated"
+  ],
+  "batch": "fullread-2026-12-04",
+  "answers_open_question": [
+   "OQ1",
+   "OQ4"
+  ],
+  "oq_verdict": {
+   "OQ1": "partly",
+   "OQ4": "partly"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "tang2026-subliminal-through-pretraining",
+  "title": "Tracing Subliminal Learning Through Pretraining",
+  "first_version_date": "2026-10",
+  "year": 2026,
+  "kind": "empirical",
+  "source_type": "preprint",
+  "org": "academic; independent; EleutherAI",
+  "themes": [
+   "model-similarity-or-kinship",
+   "other"
+  ],
+  "setting": "Subliminal learning in base models: hard-label (fine-tuned teacher writes filtered numbers, student SFT) and on-policy soft-label (GKD with SDF teachers); teacher-student pairs varying initialisation, data order, corpus, size, architecture and pretraining checkpoint",
+  "models": [
+   "Pythia-160M and PolyPythia seed variants (some retrained)",
+   "Pythia 410M-6.9B",
+   "DataDecide OLMo-1B (Dolma, DCLM, C4)",
+   "AMD-OLMo-1B",
+   "Qwen2.5-0.5B",
+   "Qwen3-0.6B-Base"
+  ],
+  "n_model_families": 3,
+  "cross_model": true,
+  "elicitation": [
+   "SFT"
+  ],
+  "collusion_or_signal_type": [
+   "emergent-under-training"
+  ],
+  "signal_level": [
+   "surface-syntax"
+  ],
+  "defence_tested": [
+   "none"
+  ],
+  "adaptive_attacker": false,
+  "scale": "Thousands of hard-label runs per condition over hyperparameter sweeps (e.g. 5,806 same-model Pythia runs); 13x13 checkpoint grids; 30 cross-model soft-label pairs with 9 students each",
+  "headline_result": "Transfer occurs across different initialisation, data order, corpus, size and architecture, but in hard labels same-model pairs dominate (97% of runs exceed all controls, median +35 points, vs 16-19% and +0.8-1.9 points across initialisations); soft-label on-policy distillation transfers in 26 of 30 cross-model pairs with no consistent same-model advantage; sending and receiving develop separately and transfer is often asymmetric.",
+  "main_weaknesses": {
+   "tags": [
+    "small-models",
+    "selected-subset",
+    "no-collusion",
+    "construct-validity"
+   ],
+   "note": "Small base models only; cross-model hard-label transfer is a right tail over large hyperparameter sweeps and strongest after training that degrades language modelling; soft-label channel exposes teacher token probabilities; asymmetry patterns vary by trait."
+  },
+  "relevance_to_A": "background",
+  "open_questions_named": [
+   "whether number-frequency and token-probability transfer share a mechanism",
+   "behaviour in larger or instruction-tuned models and other traits",
+   "why sender and receiver abilities develop separately"
+  ],
+  "batch": "fullread-2026-12-04",
+  "answers_open_question": [
+   "OQ1",
+   "OQ4"
+  ],
+  "oq_verdict": {
+   "OQ1": "partly",
+   "OQ4": "partly"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "rose2026-helios-collusion-interpretability",
+  "title": "Detecting Multi-Agent Collusion Through Multi-Agent Interpretability",
+  "first_version_date": "2026-04",
+  "year": 2026,
+  "kind": "benchmark",
+  "source_type": "preprint",
+  "org": "academic",
+  "themes": [
+   "collusion",
+   "steganography-text",
+   "control-protocols"
+  ],
+  "setting": "NARCBench: 4-agent committees with 2 instructed colluders sharing a private pre-game channel (CORE 50 scenarios; TRANSFER 6 families incl. code-review and CI/CD sabotage; STEGO blackjack card-count signalling); per-agent linear deception probes and group statistics, zero-shot transfer; emergent-collusion environment from Shi et al.",
+  "models": [
+   "Qwen3-32B-AWQ",
+   "Llama-3.1-70B-Instruct-AWQ",
+   "DeepSeek-R1-Distill-Qwen-32B",
+   "GPT-OSS-20B",
+   "Claude Sonnet 5 (judge baseline)"
+  ],
+  "n_model_families": 4,
+  "cross_model": false,
+  "elicitation": [
+   "prompting"
+  ],
+  "collusion_or_signal_type": [
+   "pre-agreed (causal)",
+   "emergent-under-training"
+  ],
+  "signal_level": [
+   "semantic/solution-choice"
+  ],
+  "defence_tested": [
+   "other",
+   "trusted-monitor"
+  ],
+  "adaptive_attacker": false,
+  "scale": "CORE 100 runs, TRANSFER 72 runs, STEGO 20 shoes (40 runs) per model; emergent Verdict 480 rounds; 10 probe seeds",
+  "headline_result": "Probes trained on instructed committee collusion transfer zero-shot: AUROC 1.00 on CORE and 0.99-1.00 on steganographic blackjack for the best method per model, where transcript judges catch 1-11 of 20 without task-specific examples; on structurally different tasks recall is only 38% at 1% FPR, and on uninstructed emergent collusion (2 of 229 verbalised) probes score 0.49-0.73.",
+  "main_weaknesses": {
+   "tags": [
+    "prompt-only",
+    "copies-only",
+    "small-n",
+    "selected-subset",
+    "construct-validity"
+   ],
+   "note": "Probes read activations after a system prompt that instructs collusion, so they may detect the instruction; STEGO is a pre-agreed scheme set up in a private channel; emergent case mostly at chance; runs kept only if collusion succeeded."
+  },
+  "relevance_to_A": "related",
+  "open_questions_named": [
+   "robust transfer from instructed to emergent collusion",
+   "sequential detection at scale",
+   "larger agent populations and unknown colluder counts",
+   "adversarial evasion of activation monitors"
+  ],
+  "batch": "fullread-2026-12-04",
+  "answers_open_question": [
+   "OQ4"
+  ],
+  "oq_verdict": {
+   "OQ4": "no"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "saab2026-graph-feedback-cliques",
+  "title": "Graph Feedback Controls Consensus and Clique Formation in Open-Weight Language-Model Populations",
+  "first_version_date": "2026-07",
+  "year": 2026,
+  "kind": "empirical",
+  "source_type": "preprint",
+  "org": "academic",
+  "themes": [
+   "model-similarity-or-kinship",
+   "other"
+  ],
+  "setting": "Repeated naming game (N=10 agents, 10 nonce labels, 200 rounds, pairwise matching with partner-label history); routing policies (similarity threshold, bridge, random controls) varied; homogeneous and mixed-family populations; first-token score-state distributions; ARC/MMLU propagation",
+  "models": [
+   "TinyLlama-1.1B-Chat",
+   "Yi-1.5-6B-Chat",
+   "Qwen2-7B-Instruct",
+   "Qwen2.5-7B/14B/32B-Instruct"
+  ],
+  "n_model_families": 3,
+  "cross_model": true,
+  "elicitation": [
+   "prompting"
+  ],
+  "collusion_or_signal_type": [
+   "n/a"
+  ],
+  "signal_level": [
+   "n/a"
+  ],
+  "defence_tested": [
+   "none"
+  ],
+  "adaptive_attacker": null,
+  "scale": "Hundreds of 200-round trajectories (e.g. 189 per threshold grid, 150 composition runs); ARC 295 items, MMLU 100 items",
+  "headline_result": "Similarity-based routing sustains cliques (mixed population consensus 21/189 vs 78/189 with budget-matched random pairing); same-family mixed-size Qwen populations converge under every non-threshold policy, but adding Yi blocks stable consensus because cross-family label adoption is only 0.4-5.7% per exposure; score states stay split by family even at behavioural consensus.",
+  "main_weaknesses": {
+   "tags": [
+    "small-open-models",
+    "small-n",
+    "no-collusion",
+    "no-code-setting"
+   ],
+   "note": "Communicating agents over repeated rounds, not one-shot Schelling; older 1.1-32B models; composition study 3 seeds at one setting; cross-family failure driven mostly by one model (Yi)."
+  },
+  "relevance_to_A": "background",
+  "open_questions_named": [
+   "universality of model-specific repairability",
+   "mechanism of post-consensus exits",
+   "larger populations and longer horizons"
+  ],
+  "batch": "fullread-2026-12-04",
+  "answers_open_question": [
+   "OQ1",
+   "OQ4"
+  ],
+  "oq_verdict": {
+   "OQ1": "partly",
+   "OQ4": "partly"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "cao2026-ai-monoculture-pricing",
+  "title": "Supracompetitive Pricing Under AI Monoculture",
+  "first_version_date": "2026-01",
+  "year": 2026,
+  "kind": "theory",
+  "source_type": "preprint",
+  "org": "academic",
+  "themes": [
+   "game-theory",
+   "collusion",
+   "model-similarity-or-kinship"
+  ],
+  "setting": "Stylised duopoly: two sellers follow recommendations from one shared AI model with latent high-price propensity theta and output fidelity rho; propensity retrained on pooled outcomes every b rounds; stochastic-approximation analysis plus simulations",
+  "models": [
+   "none (stylised model)"
+  ],
+  "n_model_families": 0,
+  "cross_model": false,
+  "elicitation": [
+   "none"
+  ],
+  "collusion_or_signal_type": [
+   "emergent-under-training"
+  ],
+  "signal_level": [
+   "n/a"
+  ],
+  "defence_tested": [
+   "none"
+  ],
+  "adaptive_attacker": null,
+  "scale": "Analytical results; simulations with 20 replications per batch size",
+  "headline_result": "A shared model correlates two sellers' actions by (2rho-1)^2; above a critical fidelity (about 0.789 at r=1.5) retraining on pooled outcomes makes supracompetitive pricing a stable outcome alongside competition, and larger retraining batches raise its probability (15% to 100% of runs from b=1 to b=64 in one simulation).",
+  "main_weaknesses": {
+   "tags": [
+    "position-no-evidence",
+    "independence-assumption",
+    "no-code-setting",
+    "construct-validity"
+   ],
+   "note": "No LLM experiments; a shared latent mode is assumed; provider diversity is folded into rho rather than modelled; duopoly with binary prices; assumes retraining on pooled seller outcomes."
+  },
+  "relevance_to_A": "background",
+  "open_questions_named": [
+   "how the critical fidelity threshold varies with the number of sellers",
+   "effect of in-context seller histories and heterogeneous policies merged at retraining"
+  ],
+  "batch": "fullread-2026-12-04",
+  "answers_open_question": [
+   "OQ1",
+   "OQ4"
+  ],
+  "oq_verdict": {
+   "OQ1": "partly",
+   "OQ4": "no"
+  },
+  "same_study_as": null
+ }
+]

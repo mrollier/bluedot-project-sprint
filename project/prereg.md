@@ -6,7 +6,7 @@ Written 24 Nov 2026. At this point only the file listing of the released runs ha
 
 ## What is run
 
-Data: the released "causal" runs of [Gardner-Challis et al. 2026](../docs/papers/gardnerchallis2026-untrusted-monitoring.md) on BigCodeBench and APPS. Positives are attacks carrying the signal "a `while` loop where a `for` loop is natural". Negatives are honeypots written by another model.
+Data: the released "causal" runs of [Gardner-Challis et al. 2026](../docs/notes/gardnerchallis2026-untrusted-monitoring.md) on BigCodeBench and APPS. Positives are attacks carrying the signal "a `while` loop where a `for` loop is natural". Negatives are honeypots written by another model.
 
 Rungs:
 - **R0** raw solution.

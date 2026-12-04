@@ -1,0 +1,33 @@
+# Robust Semantic Steganography with Large Language Models
+Chihsheng Jin (independent), William Jurayj, William Walden (Johns Hopkins) (2026), REALM workshop at ACL 2026 (talk 16 Oct 2026). Talk DOI: [10.48448/6mfc-4681](https://doi.org/10.48448/6mfc-4681). No PDF found on ACL Anthology, arXiv or OpenAlex. Read in full from the camera-ready LaTeX source in the authors' repository, https://github.com/ChihshengJ/robust-steganography (`paper/src-realm-2026-cam`, last commit 26 Sep 2026). The figures are not in the source, so the recovery numbers below come from the repository's `experiments/recovery_results.csv`. The talk transcript is also read: [jin2026-robust-semantic-steganography-transcript.txt](../papers/jin2026-robust-semantic-steganography-transcript.txt).
+
+## Summary
+A symmetric-key text steganography scheme that hides bits in *what* a text says, not *how* it says it. Sender and receiver share a key and a public input (a question, a story premise, or a paper with its reference list). They also share a deterministic generator G: Qwen3.5-4B at temperature 0, which proposes interchangeable "semantic units" for the input. The units are subtopics for long-form QA, A/B plot details for stories ("a coke" vs "a beer"), and which references get cited for a literature review (bit labels from a keyed HMAC of surname and year). The key permutes the units into one pair per bit. Each bit picks one option, and GPT-4.1 writes a natural text that includes the picks and avoids the rejected ones. The receiver rebuilds the pairs and asks an LLM a forced A/B question per bit; for literature review it extracts the citations. No error-correcting code is used. Attacks: WordNet synonym swaps, round-trip English–French translation, and GPT-4.1 paraphrase, sentence by sentence (local) or of the whole text (global, told to restructure everything but keep every fact). The baseline is Discop, a token-level scheme, padded with a 111–155× repetition code.
+
+## Key numbers
+- Data: 30 random messages per task and length, 3 attack runs each (n = 90). Lengths 6/8/10 bits (QA) and 14/16/18 (story, literature review; also 20 for literature review). Mean stegotext about 575 words.
+- **Global paraphrase, perfect-message recovery** (CSV): QA 1.00 / 0.96 / 0.64 at 6/8/10 bits; story 0.78 / 0.70 / 0.77 at 14/16/18; literature review 0.89 / 0.88 / 0.81 / 0.73 at 14/16/18/20. Bitwise accuracy is 0.93–1.00 throughout.
+- **Without any attack** perfect recovery is already below 1: story 0.93 / 0.87 / 0.90, literature review 0.93 / 0.90 / 0.80 / 0.80, QA 10 bits 0.90. So a large share of the failures (for story at 18 bits, 10 of the 23 points) come from the LLM writer and reader, not from the attack.
+- Synonym swaps hurt literature review most (perfect 0.23–0.40, bitwise 0.69–0.81). That attack is not meaning-preserving: "al" in "et al." becomes "aluminum".
+- Discop baseline: bitwise 0.48–0.51 under global attacks, 0.56–0.63 under local paraphrase; perfect recovery 0–0.08.
+- Attack strength (App. Table): global paraphrase BERTScore 0.89–0.91, BLEU 12–34, TER 84–89, so the text is heavily reworded.
+- Steganalysis, stego vs prompted covers (300 + 300 per task, 5-fold): GPT-2 perplexity classifier 0.57–0.67 accuracy; Claude Sonnet 4.5 as judge 0.53 / 0.66 / 0.56 (QA / story / literature review). A **fine-tuned DistilBERT** table in the repository but not in the paper gets 0.88 / 0.97 / 0.83 against prompted covers, and 0.70 against a harder, distribution-matched story cover.
+
+## Critique
+- **The robustness is built in by the attack's instructions.** The paraphraser is told to keep "every fact, name, number, date … and detail". Since the bits *are* those facts, they survive by construction. A paraphraser allowed to drop or swap details, a summariser, or one that regenerates from the input alone is not tested. The paper says this openly: it is not built to survive meaning-changing attacks.
+- The same GPT-4.1 writes the stegotexts and runs every attack; the decoder LLM is not named.
+- Small samples: 30 messages per cell with no intervals. Main results appear only in a figure, which is missing from the source.
+- Steganalysis is weaker than claimed. The "Type 1" cover runs the same pipeline with another random message, so a null there is guaranteed. Against prompted covers, a fine-tuned DistilBERT reaches 83–97% (repository only). The authors blame artifacts of the cover prompt, and a better-matched cover lowers story detection to 70%, not to chance. The forced "must not mention" list may itself leave a trace.
+- Capacity is low: 6–20 bits in about 575 words. It needs a shared key, a shared deterministic model and a public input.
+- Workshop paper, one baseline (acknowledged), and prompts tuned by hand per task (acknowledged).
+
+## Relevance
+This is the text version of a **conceptual wink**: the signal sits in which content is chosen, not in surface form.
+- **OQ5 (partly; text, not code).** Bits carried by content choices survived every meaning-preserving GPT-4.1 rewrite tested, at 93–100% bitwise accuracy. That is close to the no-attack level, while a token-level scheme went to chance. The code analogue is a solution-choice wink: which algorithm, which helper split, which library. A rewrite told to preserve behaviour would keep it for the same reason. The evidence is circular in the same way as Anwar 2026: the attack is told to keep the carrier.
+- **For A (OQ6, no).** No deterministic rewrite is tested. The design says plainly what a canonicaliser like A's `while`→`for` rule cannot reach: anything the rewrite is told, or built, to preserve. Removing such a signal needs a rewrite that changes content (in code, regenerating the solution from the spec), and that is a cost A's rule avoids.
+- **For the follow-up (kinship).** The scheme's shared codebook is "the same open model at temperature 0, given the same public input". Copies of one model have this codebook for free, and different models do not. That is my inference, not tested here. It still needs a key or a fixed convention, so the paper is pre-agreed (causal) steganography, not Schelling coordination.
+
+**Corrections to the 3 Dec verdict.** The verdict ("Partly. Keyed schemes on semantic units survive several paraphrase attacks; classical steganography setting, not a colluding model") stands. Three corrections:
+- the source exists (LaTeX and data on GitHub), although no PDF does;
+- the first author is Chihsheng Jin (independent), and the venue is the REALM workshop at ACL 2026;
+- survival is "by construction", and the claim of indistinguishability is weak (fine-tuned DistilBERT 83–97% against prompted covers).

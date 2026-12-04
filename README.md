@@ -2,6 +2,8 @@
 
 When one copy of an AI model checks the code another copy writes, the writer can hide a backdoor and mark it with a secret signal. In the main paper on this, the signal is a `while` loop where a `for` loop is natural, and the checking copy waves the code through. This project tests one rule, with no AI in it, that rewrites such loops into the standard form while keeping what the code does.
 
+Why it matters: labs already have models watched by close relatives. The defences tested so far either leave the code's structure alone or use an AI rewriter, which can itself be attacked. A [check of 183 studies](project/meta-study.md) found none that rewrites the structure of real code with plain rules against a collusion signal and measures the result.
+
 **Start here: [the walk-through](WALKTHROUGH.md)**, the whole project in plain words, about 20 minutes.
 
 ![Visual abstract](project/figures/abstract.png)
@@ -16,7 +18,7 @@ When one copy of an AI model checks the code another copy writes, the writer can
 | Attacks a plain `while` search still picks out (at most 2% of honeypots flagged) | 198 → 52 of 198 on BigCodeBench, 48 → 29 of 289 on APPS |
 | Does the AI monitor still recognise them? | **Open:** pre-registered, run next ([status](WALKTHROUGH.md#7-the-open-question-does-the-ai-monitor-still-read-it)) |
 
-Built on [Gardner-Challis et al. (2026)](docs/papers/gardnerchallis2026-untrusted-monitoring.md) and its released logs. Made during BlueDot Impact's [Technical AI Safety Project Sprint](https://bluedot.org/courses/technical-ai-safety-project) (Nov–Dec 2026); course notes in [docs/course.md](docs/course.md).
+Built on [Gardner-Challis et al. (2026)](docs/notes/gardnerchallis2026-untrusted-monitoring.md) and its released logs. Made during BlueDot Impact's [Technical AI Safety Project Sprint](https://bluedot.org/courses/technical-ai-safety-project) (Nov–Dec 2026); course notes in [docs/course.md](docs/course.md).
 
 ## Run it
 
@@ -39,7 +41,8 @@ project/            write-ups, pre-registrations, data (JSON), figures, reviews
 src/sprint/loops.py the loop rule
 tests/              checks of the rule
 experiments/        a01 signal and readers · a02 behaviour · a03 the monitor rerun
-docs/papers/        one reading note per cited work; index rebuilt by tools/papers.py
+docs/notes/         one reading note per cited work; index rebuilt by tools/papers.py
+docs/papers/        the sources themselves (PDFs, saved pages): local only, not in git
 docs/course*.md     the course this was made for, and notes on its readings
 .claude/skills/rep/ the test-predict-log routine used for every experiment
 results/            downloaded logs and raw outputs, not in git

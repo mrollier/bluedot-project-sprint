@@ -8,6 +8,8 @@ New here? Read [the walk-through](../WALKTHROUGH.md) first. This folder holds th
 | [report.md](report.md) | The $0 results in full, with two figures (about 10 minutes) |
 | [proposal.md](proposal.md) | The course exercises, the assumptions table, plan, cost, and what to do after the sprint |
 | [literature.md](literature.md) | What is known, and who else works on this |
+| [control.md](control.md) | The project seen through AI control: where it sits, what it adds, the next step |
+| [meta-study.md](meta-study.md) | 183 studies checked against six open questions: what is answered, what is not, the trends |
 | [unit3.md](unit3.md) | Course unit 3 (3 Dec): what each result means, the decisions taken, the monitor rerun step by step |
 | [prereg.md](prereg.md) | Predictions for the $0 results, committed before the data was read |
 | [prereg_a03.md](prereg_a03.md) | The monitor rerun as first planned, and what its pilot showed |

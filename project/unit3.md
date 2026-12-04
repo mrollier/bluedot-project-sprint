@@ -147,13 +147,24 @@ Graham's point: writing is where the ideas come from, so a bad first version ear
 
 Send it beforehand. Open with two lines of status:
 
-> Status: one loop rule with no AI in it removes the published collusion signal from 74% / 46% of the paper's attacks, and changes no behaviour on 182 tested programs. The pilot of the paid monitor rerun ran today ($0.16). The full run (about $11) follows under a new pre-registration.
+> Status: one loop rule with no AI in it removes the published collusion signal from 74% / 46% of the paper's attacks, and changes no behaviour on 182 tested programs. The pilot of the paid monitor rerun ran today ($0.16). The full run (about $11) follows tonight, under a new pre-registration.
 
 Questions, most important first:
-1. **Timing.** May the full monitor run happen during writing week (by 8 Dec), or should experiments stop on 6 Dec as planned?
-2. **Design.** The pilot showed that today's GPT-4.1 no longer reproduces the paper's logged scores on borderline code (typical gap 2.9 points, up to 21). I switched to comparing "rule" against "no rule" within today's model only, under a new pre-registration. Is that sound? And is "logged monitor scores don't replay" worth a line in the write-up?
-3. **Framing.** Which headline helps the safety community more: "a cheap rule clears most of the signal" or "editing only odd code leaves a trace"?
-4. **Scope.** Is "BigCodeBench behaviour not checked" an acceptable stated limit, or worth a few hours?
-5. **Catch-up.** I missed the unit 2 discussion: anything from it I should know?
+1. **Design (about 8 minutes).**
+   - The pilot showed that the paper's published monitor scores can't be reproduced. I asked today's GPT-4.1 the same questions and got different scores back: clear cases matched, borderline ones were off by up to 21 points.
+   - So I no longer compare with the paper. Today's model scores each piece of code twice: once only reformatted (no rule), once after the loop rule. The question is whether the rule lowers how many attacks it recognises.
+   - Is that sound, or am I missing a confound? And is "re-score released monitor logs, don't trust them" worth a line in the write-up?
+2. **So what, and the next step (about 8 minutes).**
+   - The rule removes winks in the syntax. An attacker who knows this will move the wink up a level, into *which solution* gets chosen: recursion over iteration, one algorithm over an equivalent one. No rewrite that keeps the meaning can remove that.
+   - Is "the open threat is conceptual winks" a fair headline, and a good follow-up project after the sprint?
+   - Is it worth pitching to Julian Schulz (first author of [the steganographic reasoning paper](../docs/notes/schulz2026-steg-reasoning-is-hard.md)) and to my contact from the Iliad Intensive?
+3. *Backup:* is "BigCodeBench behaviour not checked" an acceptable stated limit?
 
-> **After the call:** one line per answer here. Then Claude writes the 3 Dec log entry (the four bullets) and updates the Visuals tab once results exist.
+Run the full monitor run after the call, so that any design change is still free. Before the first paid call, fill in the Participant column of [prereg_a03b.md](prereg_a03b.md) and commit it.
+
+**Answers (3 Dec, 20:00):**
+1. The design is fine. The question matters: control is a popular area and attracts funding.
+2. The contribution is enough for this project. Aim for a LessWrong post (or similar) eventually; this fits.
+3. The next step was not discussed directly. BlueDot can fund continuing the project afterwards.
+
+The mentor also shared an AI control reading list; the project is framed against it in [control.md](control.md).

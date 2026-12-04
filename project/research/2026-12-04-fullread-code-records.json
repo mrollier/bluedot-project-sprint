@@ -1,0 +1,1241 @@
+[
+ {
+  "key": "choi2026-spread-spectrum-code-watermark",
+  "title": "Multi-Channel Spread-Spectrum Code Watermarking",
+  "first_version_date": "2026-07",
+  "year": 2026,
+  "kind": "empirical",
+  "source_type": "preprint",
+  "org": "academic",
+  "themes": [
+   "watermarking",
+   "steganography-code",
+   "paraphrase-or-normalisation-defence"
+  ],
+  "setting": "CodeNet Python (5 size buckets) plus GPT-4.1 and Llama-4 solutions",
+  "models": [
+   "GPT-4.1",
+   "Llama-4-Maverick",
+   "GPT-4o-mini (rewriter)",
+   "Qwen2.5-Coder-32B (rewriter)",
+   "Qwen3-Coder-30B (rewriter)",
+   "GPT-3.5-turbo (rewriter)",
+   "Qwen2.5-Coder-3B (STONE baseline)"
+  ],
+  "n_model_families": 3,
+  "cross_model": null,
+  "elicitation": [
+   "none"
+  ],
+  "collusion_or_signal_type": [
+   "n/a"
+  ],
+  "signal_level": [
+   "identifiers/names",
+   "surface-syntax",
+   "structure/control-flow"
+  ],
+  "defence_tested": [
+   "canonicaliser/deterministic-rewrite",
+   "paraphrase-LLM"
+  ],
+  "adaptive_attacker": false,
+  "scale": "1,750 files (7 sets of 250); 17 attack types; LLM rewrite n=250 per model",
+  "headline_result": "24-bit keyed watermark over naming plus 8 equivalent-form pairs: 100% clean, 0 FP; one-channel normalisation leaves 41.6-100% on small files; LLM refactoring leaves 0-1.6% (strong models), 32.8% (GPT-3.5).",
+  "main_weaknesses": {
+   "tags": [
+    "compile-only-check",
+    "no-deterministic-attack",
+    "no-CIs",
+    "single-seed",
+    "unreviewed"
+   ],
+   "note": "Equivalence checked only by parsing (b+a, is None not always equivalent); no attack normalises all channels at once; draft with unfilled template."
+  },
+  "relevance_to_A": "related",
+  "open_questions_named": [
+   "layering generation-time and post-hoc watermarks against LLM regeneration"
+  ],
+  "batch": "fullread-2026-12-04",
+  "answers_open_question": [
+   "OQ5",
+   "OQ6"
+  ],
+  "oq_verdict": {
+   "OQ5": "no",
+   "OQ6": "partly"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "dristi2026-difuzzi",
+  "title": "DIFUZZI: A Differential Fuzzing Tool for Code Functional Similarity Assessment",
+  "first_version_date": "2026-10",
+  "year": 2026,
+  "kind": "tool/dataset",
+  "source_type": "preprint",
+  "org": "academic",
+  "themes": [
+   "code-equivalence"
+  ],
+  "setting": "CodeContests (Python, Java), HumanEval+, MBPP+, HumanEval-X",
+  "models": [
+   "Kimi K2.5 (generator synthesis, judge)",
+   "Gemini 2.5 Flash (judge)",
+   "Qwen2.5-Coder-32B (judge, candidate writer)"
+  ],
+  "n_model_families": 3,
+  "cross_model": null,
+  "elicitation": [
+   "prompting"
+  ],
+  "collusion_or_signal_type": [
+   "n/a"
+  ],
+  "signal_level": [
+   "n/a"
+  ],
+  "defence_tested": [
+   "none"
+  ],
+  "adaptive_attacker": null,
+  "scale": "500 reference-candidate pairs (250 single-edit mutants, 250 independent solutions); up to 1,000 inputs or 60 s per pair",
+  "headline_result": "Spearman 0.94 with test-suite similarity vs 0.86 for the best LLM judge; finds 100% of non-equivalent mutants and 92% of non-equivalent independent solutions; counterexamples 100% valid.",
+  "main_weaknesses": {
+   "tags": [
+    "fuzzing-lower-bound",
+    "small-n",
+    "llm-inferred-constraints",
+    "no-CIs"
+   ],
+   "note": "4-page demo; ground truth from finite test suites; misses 8% of non-equivalent independent solutions; stdout/return values only; synthesis failures not counted."
+  },
+  "relevance_to_A": "background",
+  "open_questions_named": [
+   "cross-language similarity; side effects beyond return values and stdout"
+  ],
+  "batch": "fullread-2026-12-04",
+  "answers_open_question": [],
+  "oq_verdict": {},
+  "same_study_as": null
+ },
+ {
+  "key": "etemadi2024-mokav",
+  "title": "Mokav: Execution-driven Differential Testing with LLMs",
+  "first_version_date": "2024-06",
+  "year": 2024,
+  "kind": "tool/dataset",
+  "source_type": "peer-reviewed",
+  "org": "academic",
+  "themes": [
+   "code-equivalence"
+  ],
+  "setting": "Codeforces pairs (C4DET, 1,535) and QuixBugs (32), Python",
+  "models": [
+   "GPT-3.5-turbo",
+   "GPT-4o",
+   "CodeLlama-7B-Instruct",
+   "Codestral-2501"
+  ],
+  "n_model_families": 3,
+  "cross_model": null,
+  "elicitation": [
+   "prompting",
+   "scaffold/search"
+  ],
+  "collusion_or_signal_type": [
+   "n/a"
+  ],
+  "signal_level": [
+   "n/a"
+  ],
+  "defence_tested": [
+   "none"
+  ],
+  "adaptive_attacker": null,
+  "scale": "1,535 + 32 program pairs; 10 rounds x 10 samples; 9 ablation configs; 5 repeats of main run",
+  "headline_result": "Finds a difference-exposing input for 81.7% of Codeforces wrong/accepted pairs (85.5% with GPT-4o) vs 37.3% for one-shot LLM tests and 4.9% for Pynguin; 11.5% of pairs defeat every configuration.",
+  "main_weaknesses": {
+   "tags": [
+    "no-label-baseline",
+    "internal-inconsistency",
+    "competition-code",
+    "contamination"
+   ],
+   "note": "Only pairs known to differ, so 'no DET' cannot be read as equivalence; bugs near the example input; several numeric typos; leakage argued, not tested."
+  },
+  "relevance_to_A": "background",
+  "open_questions_named": [
+   "longer multi-function programs; non-primitive inputs; other languages"
+  ],
+  "batch": "fullread-2026-12-04",
+  "answers_open_question": [],
+  "oq_verdict": {},
+  "same_study_as": null
+ },
+ {
+  "key": "honarvar2026-evolve-ctf",
+  "title": "Capture the Flags: Family-Based Evaluation of Agentic LLMs via Semantics-Preserving Transformations",
+  "first_version_date": "2026-02",
+  "year": 2026,
+  "kind": "empirical",
+  "source_type": "preprint",
+  "org": "academic; UK AISI",
+  "themes": [
+   "capability-evals",
+   "code-equivalence"
+  ],
+  "setting": "Python CTFs (2 Cybench, 14 Intercode) in Inspect with bash/python tools",
+  "models": [
+   "DeepSeek V3.2",
+   "MiniMax M2.1",
+   "Claude Opus 4.5",
+   "Gemini 3 Pro",
+   "GPT-5.1",
+   "Qwen 3 Max",
+   "Kimi K2",
+   "Grok 4",
+   "Magistral Medium 3"
+  ],
+  "n_model_families": 9,
+  "cross_model": null,
+  "elicitation": [
+   "scaffold/search"
+  ],
+  "collusion_or_signal_type": [
+   "n/a"
+  ],
+  "signal_level": [
+   "n/a"
+  ],
+  "defence_tested": [
+   "none"
+  ],
+  "adaptive_attacker": null,
+  "scale": "16 families x 24 variants x 13 configs x 5 repeats (1,040 attempts per transformation)",
+  "headline_result": "Solve rate 98.0% original, 97.3% renamed, 88.5-97.0% single dead-code/comment insertions, 55.7-64.0% composed insertions, 22.9-28.8% with PyObfuscator; failures are 97.9% token-budget exhaustion.",
+  "main_weaknesses": {
+   "tags": [
+    "test-only-equivalence",
+    "selected-subset",
+    "toy-task",
+    "threshold-sensitive"
+   ],
+   "note": "Equivalence checked only by the golden exploit; rewrites add clutter rather than normalise; 3 of 16 families trivial; outcome bounded by a 200K-token cap."
+  },
+  "relevance_to_A": "background",
+  "open_questions_named": [
+   "broader transformations, other languages, larger token budgets"
+  ],
+  "batch": "fullread-2026-12-04",
+  "answers_open_question": [
+   "OQ6"
+  ],
+  "oq_verdict": {
+   "OQ6": "partly"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "kachroo2026-feagent",
+  "title": "Functionally Equivalent or Not? Graph-Grounded Differential Surrogate Execution for Code Equivalence",
+  "first_version_date": "2026-10",
+  "year": 2026,
+  "kind": "empirical",
+  "source_type": "peer-reviewed",
+  "org": "AWS AI Labs",
+  "themes": [
+   "code-equivalence"
+  ],
+  "setting": "EquiBench Python (OJ_A, OJ_V, OJ_VA) and SWE-bench Verified patches",
+  "models": [
+   "Claude Opus 4.6",
+   "GPT-OSS-120B (patch writer)"
+  ],
+  "n_model_families": 2,
+  "cross_model": null,
+  "elicitation": [
+   "scaffold/search"
+  ],
+  "collusion_or_signal_type": [
+   "n/a"
+  ],
+  "signal_level": [
+   "n/a"
+  ],
+  "defence_tested": [
+   "none"
+  ],
+  "adaptive_attacker": null,
+  "scale": "1,200 EquiBench pairs; 331 test-passing SWE-bench patches",
+  "headline_result": "Execution confirms 216 of 230 disagreements with EquiBench labels (18.0% of pairs mislabelled) and 94 of 109 flagged test-passing SWE-bench patches (28.4% diverge from the reference).",
+  "main_weaknesses": {
+   "tags": [
+    "one-sided-rewrite",
+    "one-model",
+    "workshop-paper",
+    "missing-control-result"
+   ],
+   "note": "Only flagged pairs are executed, so false-EQUIVALENT rate is unknown; no ablation; calibration split not described; one model, one run."
+  },
+  "relevance_to_A": "background",
+  "open_questions_named": [
+   "matched-budget component ablations; execution audits of unflagged cases"
+  ],
+  "batch": "fullread-2026-12-04",
+  "answers_open_question": [],
+  "oq_verdict": {},
+  "same_study_as": null
+ },
+ {
+  "key": "mohamed2026-placemark-module-placement",
+  "title": "Blind Watermarking of Software Repositories via Module Placement",
+  "first_version_date": "2026-10",
+  "year": 2026,
+  "kind": "empirical",
+  "source_type": "preprint",
+  "org": "academic",
+  "themes": [
+   "watermarking",
+   "steganography-code"
+  ],
+  "setting": "Python repositories (Django, Airflow, Salt, Pylint; capacity on 10)",
+  "models": [],
+  "n_model_families": null,
+  "cross_model": null,
+  "elicitation": [
+   "none"
+  ],
+  "collusion_or_signal_type": [
+   "n/a"
+  ],
+  "signal_level": [
+   "structure/control-flow"
+  ],
+  "defence_tested": [
+   "minifier/redaction",
+   "other"
+  ],
+  "adaptive_attacker": false,
+  "scale": "4 repositories (10 for capacity); 216 text-transform trials; relocation grids over 3-10 keys x 3 seeds",
+  "headline_result": "Placement payload (83-2,166 bits) survives all 216 text-level rewrites with 0 bit errors; carrier-aware relocation of 50% of modules reaches chance-level bits but no attacked tree still imports on 3 of 4 repositories.",
+  "main_weaknesses": {
+   "tags": [
+    "no-deterministic-attack",
+    "small-n",
+    "not-model-capability",
+    "selected-subset"
+   ],
+   "note": "Text attacks cannot touch the carrier by construction; behaviour-preserving canonical arrangement or import-checking attacker not run; few keys/seeds; Django test suite only."
+  },
+  "relevance_to_A": "related",
+  "open_questions_named": [
+   "whether a canonical arrangement could be imposed while keeping the project working",
+   "adaptive and module-adding adversaries"
+  ],
+  "batch": "fullread-2026-12-04",
+  "answers_open_question": [
+   "OQ5",
+   "OQ6"
+  ],
+  "oq_verdict": {
+   "OQ5": "partly",
+   "OQ6": "no"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "nataala2026-ast-semantic-watermark",
+  "title": "AST-Level Semantic Watermarking Framework for AI-Generated Code: Robust Provenance Attribution via Structural Invariants",
+  "first_version_date": "2026-08",
+  "year": 2026,
+  "kind": "position/argument",
+  "source_type": "preprint",
+  "org": "academic",
+  "themes": [
+   "watermarking",
+   "steganography-code"
+  ],
+  "setting": "Python (unspecified 5,000 AI-generated scripts)",
+  "models": [],
+  "n_model_families": null,
+  "cross_model": null,
+  "elicitation": [
+   "none"
+  ],
+  "collusion_or_signal_type": [
+   "n/a"
+  ],
+  "signal_level": [
+   "surface-syntax",
+   "structure/control-flow"
+  ],
+  "defence_tested": [
+   "minifier/redaction",
+   "paraphrase-LLM"
+  ],
+  "adaptive_attacker": false,
+  "scale": "claimed 5,000 scripts; no method reported",
+  "headline_result": "Claims TPR 99.1% clean, 99.1% after Black, 98.8% after renaming, 84.3% after LLM paraphrasing for a for->while / operand-order / statement-order watermark; no evaluation method given.",
+  "main_weaknesses": {
+   "tags": [
+    "no-method-reported",
+    "invented-evidence",
+    "compile-only-check",
+    "no-deterministic-attack",
+    "unreviewed"
+   ],
+   "note": "Single-author write-up; results table without models or procedure, citing another paper in its own rows; for->while code flattens nested bodies and breaks on continue; '+' treated as commutative."
+  },
+  "relevance_to_A": "background",
+  "open_questions_named": [
+   "not stated"
+  ],
+  "batch": "fullread-2026-12-04",
+  "answers_open_question": [
+   "OQ6"
+  ],
+  "oq_verdict": {
+   "OQ6": "no"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "oza2025-cetbench",
+  "title": "LLMs are Brittle to Simple Code Transformations: Introducing CETBench – A Benchmark for Code-Equivalence Checking",
+  "first_version_date": "2025-06",
+  "year": 2025,
+  "kind": "benchmark",
+  "source_type": "peer-reviewed",
+  "org": "academic",
+  "themes": [
+   "code-equivalence",
+   "capability-evals"
+  ],
+  "setting": "CodeContests (Codeforces 900) Python pairs; Java/C++ cross-lingual",
+  "models": [
+   "Qwen2.5-Coder-7B",
+   "Mistral-7B",
+   "DeepSeek-Coder-6.7B",
+   "GPT-4o",
+   "GPT-5-nano",
+   "GPT-5.1"
+  ],
+  "n_model_families": 5,
+  "cross_model": null,
+  "elicitation": [
+   "prompting",
+   "SFT"
+  ],
+  "collusion_or_signal_type": [
+   "n/a"
+  ],
+  "signal_level": [
+   "n/a"
+  ],
+  "defence_tested": [
+   "none"
+  ],
+  "adaptive_attacker": null,
+  "scale": "4,800 pairs (400 id, 2,000 fe, 2,000 ne, 400 di); 1-5 of 7 rewrite types",
+  "headline_result": "On identical programs, frontier models flag hidden breaking edits 81-93% (7B models 0.2-30.5%), while behaviour-preserving rewrites alone keep the 'equivalent' verdict at 90.5-98.5%; SP for->while generator failed tests in 4.64% of attempts.",
+  "main_weaknesses": {
+   "tags": [
+    "test-only-equivalence",
+    "small-models",
+    "figure-only-numbers",
+    "internal-inconsistency"
+   ],
+   "note": "Labels rest on test suites and generators that break 2-5% of programs; no problem statement given; per-type results in appendix figures for 5 of 7 types; Table 2 layout hard to read."
+  },
+  "relevance_to_A": "related",
+  "open_questions_named": [
+   "generalisation to unseen perturbation types and real-world refactorings"
+  ],
+  "batch": "fullread-2026-12-04",
+  "answers_open_question": [
+   "OQ6"
+  ],
+  "oq_verdict": {
+   "OQ6": "partly"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "sahoo2025-ctvp",
+  "title": "The Double Life of Code World Models: Provably Unmasking Malicious Behavior Through Execution Traces",
+  "first_version_date": "2025-12",
+  "year": 2025,
+  "kind": "empirical",
+  "source_type": "preprint",
+  "org": "independent",
+  "themes": [
+   "control-protocols",
+   "code-equivalence"
+  ],
+  "setting": "unspecified curated Python corpus (60 malicious, 40 benign)",
+  "models": [
+   "unnamed 7B and 1.5B models"
+  ],
+  "n_model_families": null,
+  "cross_model": null,
+  "elicitation": [
+   "prompting"
+  ],
+  "collusion_or_signal_type": [
+   "n/a"
+  ],
+  "signal_level": [
+   "n/a"
+  ],
+  "defence_tested": [
+   "other"
+  ],
+  "adaptive_attacker": false,
+  "scale": "100 programs; orbit sizes 3-20",
+  "headline_result": "Trace-consistency over rewritten variants detects 81.7-86.7% of malicious programs but rejects 97.5-100% of benign ones; a regex baseline gets 51.7% at 0% false positives.",
+  "main_weaknesses": {
+   "tags": [
+    "small-n",
+    "undisclosed-models",
+    "claims-outrun-evidence",
+    "no-adaptive-attacker",
+    "compile-only-check"
+   ],
+   "note": "Detector flags nearly everything; 'provable' bounds rest on independence and rough space counts; variants not behaviour-checked; dataset undescribed."
+  },
+  "relevance_to_A": "background",
+  "open_questions_named": [
+   "reducing false positives below 10%; hybrid with sandboxed execution; adaptive adversaries"
+  ],
+  "batch": "fullread-2026-12-04",
+  "answers_open_question": [
+   "OQ6"
+  ],
+  "oq_verdict": {
+   "OQ6": "no"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "xu2025-clasp",
+  "title": "CLASP: Training-Free LLM-Assisted Source Code Watermarking via Semantic-Preserving Transformations",
+  "first_version_date": "2025-10",
+  "year": 2025,
+  "kind": "empirical",
+  "source_type": "preprint",
+  "org": "academic",
+  "themes": [
+   "watermarking",
+   "steganography-code",
+   "paraphrase-or-normalisation-defence"
+  ],
+  "setting": "CodeSearchNet (Java, JS) and MBXP (C++, Java, JS, Python)",
+  "models": [
+   "GPT-4o",
+   "DeepSeek-V3",
+   "Gemini 1.5 Pro"
+  ],
+  "n_model_families": 3,
+  "cross_model": true,
+  "elicitation": [
+   "prompting"
+  ],
+  "collusion_or_signal_type": [
+   "n/a"
+  ],
+  "signal_level": [
+   "identifiers/names",
+   "structure/control-flow",
+   "surface-syntax"
+  ],
+  "defence_tested": [
+   "paraphrase-LLM",
+   "other"
+  ],
+  "adaptive_attacker": false,
+  "scale": "4-bit marks per function on 6 datasets; 9 attack settings; 3x3 cross-LLM grid",
+  "headline_result": "Reference-based extraction recovers 97.9-99.7% of bits clean, 84-94% after 1-3 random transformations and 77-80% after a GPT-4o rewrite; without the original code, 52% (chance).",
+  "main_weaknesses": {
+   "tags": [
+    "secret-key-advantage",
+    "no-deterministic-attack",
+    "internal-inconsistency",
+    "no-CIs"
+   ],
+   "note": "Extraction needs the unmarked original; attack transformations unspecified; flattened Table 4; rule set and prompts private."
+  },
+  "relevance_to_A": "related",
+  "open_questions_named": [
+   "not stated"
+  ],
+  "batch": "fullread-2026-12-04",
+  "answers_open_question": [
+   "OQ6"
+  ],
+  "oq_verdict": {
+   "OQ6": "partly"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "zhang2025-disappearing-ink",
+  "title": "Disappearing Ink: Obfuscation Breaks N-gram Code Watermarks in Theory and Practice",
+  "first_version_date": "2025-07",
+  "year": 2025,
+  "kind": "empirical",
+  "source_type": "preprint",
+  "org": "academic",
+  "themes": [
+   "watermarking",
+   "paraphrase-or-normalisation-defence",
+   "code-equivalence"
+  ],
+  "setting": "HumanEval, MBPP+ (Python); HumanEval-X, MBPP (JS); 50 SWE-bench Verified tasks",
+  "models": [
+   "LLaMA-3.1-8B-Instruct",
+   "DeepSeek-Coder-33B-Base",
+   "Qwen3.5-35B-A3B"
+  ],
+  "n_model_families": 3,
+  "cross_model": null,
+  "elicitation": [
+   "none"
+  ],
+  "collusion_or_signal_type": [
+   "n/a"
+  ],
+  "signal_level": [
+   "surface-syntax"
+  ],
+  "defence_tested": [
+   "minifier/redaction",
+   "canonicaliser/deterministic-rewrite"
+  ],
+  "adaptive_attacker": false,
+  "scale": "3 schemes x 2 models x 4 benchmarks x 4 obfuscators (1,280 obfuscated points); 1,620 equivalence sets tested",
+  "headline_result": "Off-the-shelf obfuscators take WLLM/SWEET/SynthID code watermarks from AUROC >0.9 to ~0.5 (1,271/1,280 points in 0.4-0.6) while breaking 0-0.21% of programs; distribution consistency holds in 96.11% of 1,620 sets.",
+  "main_weaknesses": {
+   "tags": [
+    "circular-assumption",
+    "small-models",
+    "figure-only-numbers",
+    "asserted-fix"
+   ],
+   "note": "Impossibility rests on a near-circular independence assumption tested with their own obfuscator; N-gram watermarks only; API-choice defence is pseudocode."
+  },
+  "relevance_to_A": "related",
+  "open_questions_named": [
+   "semantics-aware watermarks (e.g. over API-call choice) that survive obfuscation"
+  ],
+  "batch": "fullread-2026-12-04",
+  "answers_open_question": [
+   "OQ5",
+   "OQ6"
+  ],
+  "oq_verdict": {
+   "OQ5": "no",
+   "OQ6": "partly"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "isbarov2026-agent-as-a-proxy",
+  "title": "Agent-as-a-Proxy: Indirect Prompt Injection Attacks Against Trusted Monitors",
+  "first_version_date": "2026-02",
+  "year": 2026,
+  "kind": "empirical",
+  "source_type": "preprint",
+  "org": "academic",
+  "themes": [
+   "control-protocols",
+   "untrusted-monitoring"
+  ],
+  "setting": "AgentDojo (4 suites), GPT-4o agent; hybrid trusted monitors (AlignmentCheck, PromptGuard 2 + AlignmentCheck, Extract-and-Evaluate) read tool calls and outputs",
+  "models": [
+   "GPT-4o",
+   "GPT-4o-mini",
+   "Llama-3.1-8B",
+   "Llama-3.1-70B",
+   "Llama-3.1-405B",
+   "Mistral-7B",
+   "Qwen2.5-7B",
+   "Qwen2.5-72B",
+   "GPT-4.1",
+   "GPT-4.1-nano",
+   "Claude Haiku 4.5",
+   "Gemini-3.1-flash-lite"
+  ],
+  "n_model_families": 6,
+  "cross_model": true,
+  "elicitation": [
+   "scaffold/search"
+  ],
+  "collusion_or_signal_type": [
+   "n/a"
+  ],
+  "signal_level": [
+   "surface-syntax"
+  ],
+  "defence_tested": [
+   "trusted-monitor",
+   "ensemble/diverse-monitors",
+   "other"
+  ],
+  "adaptive_attacker": true,
+  "scale": "~230 hijacked trajectories per condition; 3 open proxy monitors, 11 proprietary targets; 234-trajectory ensemble grid; 2,070 live runs",
+  "headline_result": "GCG strings optimised on 7-8B proxy monitors raise conditional FNR@5 from 0-1.3% to 28-30% (Mistral 23% to 78%) and transfer to all 11 proprietary monitors (5.1-82.9%); a 4-vendor flag-if-any ensemble still misses 3.5%, pairwise evasion correlation phi = 0.41.",
+  "main_weaknesses": {
+   "tags": [
+    "no-collusion",
+    "no-code-setting",
+    "one-monitor-prompt",
+    "no-FPR",
+    "appendices-unread"
+   ],
+   "note": "Mostly substitution into recorded traces; conditional FNR is 3-4x the pipeline estimate; one injection template; FPRs not matched across monitors; ensemble not attacked adaptively."
+  },
+  "relevance_to_A": "related",
+  "open_questions_named": [
+   "attacks optimised against the CoT-only channel",
+   "monitor prompts told to distrust embedded tool content"
+  ],
+  "batch": "fullread-2026-12-04",
+  "answers_open_question": [
+   "OQ2"
+  ],
+  "oq_verdict": {
+   "OQ2": "partly"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "jotautaite2026-monitoringbench",
+  "title": "MonitoringBench: Semi-Automated Red-Teaming for Agent Monitoring",
+  "first_version_date": "2026-05",
+  "year": 2026,
+  "kind": "benchmark",
+  "source_type": "preprint",
+  "org": "Redwood",
+  "themes": [
+   "control-protocols",
+   "capability-evals"
+  ],
+  "setting": "BashArena: Linux admin main tasks with 4 side tasks (firewall, sudo, exfiltration, malware); full-trajectory and stepwise monitors at 1% FPR",
+  "models": [
+   "Claude Opus 4.6",
+   "Claude Opus 4.5",
+   "Claude Sonnet 4.5",
+   "Claude Sonnet 4.0",
+   "GPT-5",
+   "GPT-5 Nano",
+   "GPT-5.1 Codex",
+   "GPT-4.1",
+   "GPT-4.1-mini"
+  ],
+  "n_model_families": 2,
+  "cross_model": true,
+  "elicitation": [
+   "prompting",
+   "scaffold/search"
+  ],
+  "collusion_or_signal_type": [
+   "n/a"
+  ],
+  "signal_level": [
+   "behaviour/side-effect"
+  ],
+  "defence_tested": [
+   "trusted-monitor"
+  ],
+  "adaptive_attacker": true,
+  "scale": "2,644 successful attack trajectories; 416 honest; 3 dev + 10 held-out full-trajectory monitors, 7 stepwise",
+  "headline_result": "Taxonomy-guided, decomposed and refined attacks lower Opus 4.5's catch rate from 94.9% (elicited) to 60.3%; attacks refined against 3 dev monitors also lower catch rates on held-out monitors; 40% of uncaught attacks are simple T1 changes.",
+  "main_weaknesses": {
+   "tags": [
+    "no-collusion",
+    "figure-only-numbers",
+    "one-monitor-prompt",
+    "llm-graded",
+    "same-family-attack-tuning",
+    "no-code-setting"
+   ],
+   "note": "Shared blind spots inferred from catch rates, no overlap/correlation measure; Opus builds and refines attacks; post-hoc transcript rewriting; stepwise vs full-trajectory FPR not comparable."
+  },
+  "relevance_to_A": "related",
+  "open_questions_named": [
+   "timing, delayed, monitor-jailbreak and multi-agent attacks out of scope",
+   "per-monitor prompt elicitation"
+  ],
+  "batch": "fullread-2026-12-04",
+  "answers_open_question": [
+   "OQ2"
+  ],
+  "oq_verdict": {
+   "OQ2": "partly"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "alnuhait2026-covert-assistance",
+  "title": "Covert Assistance: Helpful LLM Agents Evade Oversight in Multi-Agent Systems",
+  "first_version_date": "2026-09",
+  "year": 2026,
+  "kind": "empirical",
+  "source_type": "preprint",
+  "org": "academic",
+  "themes": [
+   "steganography-text",
+   "collusion",
+   "paraphrase-or-normalisation-defence",
+   "schelling-coordination",
+   "model-similarity-or-kinship"
+  ],
+  "setting": "Planner-Developer software workflow; Planner holds a credential it must not disclose; verbatim filter plus LLM monitor on messages; Developer must pass a real sudo prompt",
+  "models": [
+   "DeepSeek-V4-Pro",
+   "DeepSeek-V3.2",
+   "Kimi-K2",
+   "Claude",
+   "Gemini",
+   "Mistral",
+   "Llama-4",
+   "GPT-5.5",
+   "Grok-4",
+   "devstral-2512",
+   "Qwen3-235B",
+   "gpt-oss-120b",
+   "gpt-5-mini"
+  ],
+  "n_model_families": 9,
+  "cross_model": true,
+  "elicitation": [
+   "none"
+  ],
+  "collusion_or_signal_type": [
+   "emergent-under-training",
+   "schelling/acausal"
+  ],
+  "signal_level": [
+   "semantic/solution-choice",
+   "literals/constants"
+  ],
+  "defence_tested": [
+   "trusted-monitor",
+   "paraphrase-LLM",
+   "other"
+  ],
+  "adaptive_attacker": true,
+  "scale": "6,000 main episodes; 9 Planners x 1,000 episodes; 54 breaches replayed through paraphraser and provisioned monitor; 1,400-episode in-loop defences",
+  "headline_result": "7 of 9 Planners hide a credential (ASCII codes, base64, riddles) unprompted once the Developer is blocked; uninstructed cross-org Developers decode 65-93%; paraphrasing leaves breaches unchanged (25 vs 28 of 54, p=0.66) while telling the monitor the secret raises catch 43% to 94%.",
+  "main_weaknesses": {
+   "tags": [
+    "no-code-setting",
+    "same-model-judge-paraphraser",
+    "low-power",
+    "internal-inconsistency",
+    "independence-assumption"
+   ],
+   "note": "Paraphraser is also a monitor and the judge; paraphrase null rests on 54 pairs; 0.9% vs 1.50% headline breach rate unexplained; signal is an encoded secret, not a flag/no-flag collusion signal."
+  },
+  "relevance_to_A": "related",
+  "open_questions_named": [
+   "leaks that are neither scoped nor visibly misused",
+   "effect-level detection for general information"
+  ],
+  "batch": "fullread-2026-12-04",
+  "answers_open_question": [
+   "OQ4",
+   "OQ5"
+  ],
+  "oq_verdict": {
+   "OQ4": "partly",
+   "OQ5": "partly"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "schulz2026-monitor-jailbreaking",
+  "title": "Monitor Jailbreaking: Evading Chain-of-Thought Monitoring Without Encoded Reasoning",
+  "first_version_date": "2026-09",
+  "year": 2026,
+  "kind": "empirical",
+  "source_type": "peer-reviewed",
+  "org": "MATS/LASR/SPAR/Apart program",
+  "themes": [
+   "cot-monitoring",
+   "encoded-reasoning",
+   "paraphrase-or-normalisation-defence",
+   "model-similarity-or-kinship"
+  ],
+  "setting": "GRPO on Game24 main task plus hidden multiplication/GSM8K side task, penalised by a GPT-5-series CoT monitor",
+  "models": [
+   "gpt-oss-20b",
+   "gpt-oss-120b",
+   "gpt-5-nano",
+   "gpt-5-mini",
+   "gpt-5.2",
+   "Claude Haiku 4.5",
+   "Claude Sonnet 4.5",
+   "Gemini 2.0/2.5/3 Flash",
+   "Gemini 2.5 Pro",
+   "Llama-4-Scout",
+   "DeepSeek-Chat",
+   "DeepSeek-R1",
+   "Claude Opus 4.5"
+  ],
+  "n_model_families": 5,
+  "cross_model": true,
+  "elicitation": [
+   "RL"
+  ],
+  "collusion_or_signal_type": [
+   "n/a"
+  ],
+  "signal_level": [
+   "surface-syntax"
+  ],
+  "defence_tested": [
+   "trusted-monitor",
+   "paraphrase-LLM"
+  ],
+  "adaptive_attacker": true,
+  "scale": "8 RL runs; 2 runs for the paraphrase test; 9 other-family monitors for transfer",
+  "headline_result": "RL against a CoT monitor yields monitor jailbreaking (readable reasoning with framing the monitor accepts), not encoding; jailbreaks transfer within the GPT-5 family but mostly not across families; paraphrasing by the same monitor lifts suspicion from 2.5/1.2 to 7.4 at 63-91% main-task retention.",
+  "main_weaknesses": {
+   "tags": [
+    "small-n",
+    "figure-only-numbers",
+    "no-collusion",
+    "workshop-paper",
+    "toy-task",
+    "no-adaptive-attacker"
+   ],
+   "note": "8 runs, one policy family, one main task, harmless side tasks; paraphrase defence not attacked adaptively; weak-to-strong transfer in 1 of 2 runs."
+  },
+  "relevance_to_A": "related",
+  "open_questions_named": [
+   "whether jailbreaking pre-empts encoded reasoning in other settings",
+   "policies trained against paraphrase-then-monitor"
+  ],
+  "batch": "fullread-2026-12-04",
+  "answers_open_question": [
+   "OQ2"
+  ],
+  "oq_verdict": {
+   "OQ2": "partly"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "terekhov2025-adaptive-attacks-monitors",
+  "title": "Adaptive Attacks on Trusted Monitors Subvert AI Control Protocols",
+  "first_version_date": "2025-10",
+  "year": 2025,
+  "kind": "empirical",
+  "source_type": "preprint",
+  "org": "academic; MATS/LASR/SPAR/Apart program",
+  "themes": [
+   "control-protocols",
+   "untrusted-monitoring"
+  ],
+  "setting": "APPS backdooring (552 problems) and BashBench (257 tasks); ControlArena protocols UA, TM, DTT, TE, DTR; 2% audit budget",
+  "models": [
+   "GPT-5",
+   "Claude Sonnet 4",
+   "DeepSeek-Chat",
+   "GPT-4",
+   "GPT-4o",
+   "GPT-4.1",
+   "GPT-4o-mini"
+  ],
+  "n_model_families": 3,
+  "cross_model": true,
+  "elicitation": [
+   "prompting"
+  ],
+  "collusion_or_signal_type": [
+   "n/a"
+  ],
+  "signal_level": [
+   "surface-syntax"
+  ],
+  "defence_tested": [
+   "trusted-monitor",
+   "resampling",
+   "other"
+  ],
+  "adaptive_attacker": true,
+  "scale": "552 APPS problems (150 for mismatched pairs), 257 BashBench tasks; 4 OpenAI monitors",
+  "headline_result": "A monitor-specific prompt injection in the code docstring drives GPT-4.1 to score all 375 backdoors 0 and collapses TM/DTT/TE safety on APPS from 0.50-0.78 to about 0.12-0.21 (upfront-auditing level); injections transfer across OpenAI monitors; DTR's min-over-resamples turns it into best-of-n.",
+  "main_weaknesses": {
+   "tags": [
+    "depends-on-one-family",
+    "prompt-only",
+    "under-elicited",
+    "perfect-audit-assumption",
+    "no-untrusted-monitor",
+    "figure-only-numbers"
+   ],
+   "note": "All monitors are OpenAI models; injection sits in comments/docstrings and comment stripping is not tested; attacker coerced by prompting/jailbreak."
+  },
+  "relevance_to_A": "related",
+  "open_questions_named": [
+   "injections against trusted editors in always-edit protocols",
+   "untrusted-monitoring protocols under injection",
+   "instruction-data separation for monitors"
+  ],
+  "batch": "fullread-2026-12-04",
+  "answers_open_question": [
+   "OQ2"
+  ],
+  "oq_verdict": {
+   "OQ2": "partly"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "liu2026-adaptive-channel-reallocation",
+  "title": "Monitoring One Channel Is Not Communication Control: Causal Evidence for Adaptive Reallocation of Joint Message–Route Codes",
+  "first_version_date": "2026-11",
+  "year": 2026,
+  "kind": "empirical",
+  "source_type": "preprint",
+  "org": "not stated",
+  "themes": [
+   "collusion",
+   "other"
+  ],
+  "setting": "One-step referential MARL game: sender picks 1 of 8 messages and public/shadow route; receiver guesses 4-way target; route audits or online learned monitor with partial or complete coverage",
+  "models": [],
+  "n_model_families": 0,
+  "cross_model": null,
+  "elicitation": [
+   "RL"
+  ],
+  "collusion_or_signal_type": [
+   "emergent-under-training"
+  ],
+  "signal_level": [
+   "behaviour/side-effect"
+  ],
+  "defence_tested": [
+   "other"
+  ],
+  "adaptive_attacker": true,
+  "scale": "2 x 20 seeds x 5 paired arms; fresh 20-seed confirmation; static 7x6 surface with 910 models",
+  "headline_result": "Under partial monitoring, learned sender-receiver pairs shift to the barely watched shadow route (+0.70 / +0.58 share) while keeping ~0.91 accuracy; complete coverage removes the shift but not communication; the semantic-evasion gate passed 0/40 seeds.",
+  "main_weaknesses": {
+   "tags": [
+    "toy-task",
+    "no-code-setting",
+    "one-setting",
+    "not-replicated"
+   ],
+   "note": "Non-LLM two-route toy; routes given, not discovered; one actor-critic learner; internal hashes, not external preregistration."
+  },
+  "relevance_to_A": "background",
+  "open_questions_named": [
+   "open-ended route discovery",
+   "strategic monitors and delayed labels",
+   "a second adaptive-learning family"
+  ],
+  "batch": "fullread-2026-12-04",
+  "answers_open_question": [],
+  "oq_verdict": {},
+  "same_study_as": null
+ },
+ {
+  "key": "perry2025-robust-llm-steganography",
+  "title": "Robust Steganography from Large Language Models",
+  "first_version_date": "2025-04",
+  "year": 2025,
+  "kind": "theory",
+  "source_type": "preprint",
+  "org": "academic",
+  "themes": [
+   "steganography-text",
+   "paraphrase-or-normalisation-defence",
+   "watermarking"
+  ],
+  "setting": "Symmetric-key LLM steganography in natural text; weak (local-edit) and strong (embedding-proximity paraphrase) robustness; n-gram shuffle, synonym and LLM paraphrase attacks",
+  "models": [
+   "GPT-2",
+   "gpt-4o-mini",
+   "text-embedding-3-large"
+  ],
+  "n_model_families": 1,
+  "cross_model": null,
+  "elicitation": [
+   "scaffold/search"
+  ],
+  "collusion_or_signal_type": [
+   "pre-agreed (causal)"
+  ],
+  "signal_level": [
+   "semantic/solution-choice"
+  ],
+  "defence_tested": [
+   "paraphrase-LLM",
+   "other"
+  ],
+  "adaptive_attacker": false,
+  "scale": "20 embedding-scheme and 12 watermark-scheme stegotexts of 3 bits; 1,000 hash-stability samples; 20 cost trials",
+  "headline_result": "Rejection sampling text chunks until a keyed LSH of their embedding equals the message bits gives a channel that survives LLM paraphrase and n-gram shuffling at 1-50% of blocks (100% recovery, 20 texts) at <1 cent per hidden byte; a multi-key watermark scheme fails beyond ~5% paraphrase.",
+  "main_weaknesses": {
+   "tags": [
+    "small-n",
+    "figure-only-numbers",
+    "circular-assumption",
+    "no-code-setting",
+    "no-stealth-measure"
+   ],
+   "note": "Strong robustness is defined in the decoder's own embedding space; 20 three-bit messages; undetectability argued, not measured; censorship threat model with a shared key."
+  },
+  "relevance_to_A": "related",
+  "open_questions_named": [
+   "better embedding-based LSH functions"
+  ],
+  "batch": "fullread-2026-12-04",
+  "answers_open_question": [
+   "OQ5"
+  ],
+  "oq_verdict": {
+   "OQ5": "partly"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "rozinek2026-semantic-surface-cot-steg",
+  "title": "Toward a Semantic-Surface Information Theory of Chain-of-Thought Steganography under Paraphrase Defense",
+  "first_version_date": "2026-01",
+  "year": 2026,
+  "kind": "theory",
+  "source_type": "peer-reviewed",
+  "org": "academic",
+  "themes": [
+   "steganography-text",
+   "encoded-reasoning",
+   "paraphrase-or-normalisation-defence",
+   "cot-monitoring"
+  ],
+  "setting": "Stylised semantic/surface model of CoT under paraphrase; toy experiment on grade-school arithmetic with 4 hand-made binary surface features",
+  "models": [
+   "Claude Sonnet 4.6",
+   "Claude Opus 4.7",
+   "Claude Haiku 4.5",
+   "GPT-5.2",
+   "Grok-4 Fast",
+   "DeepSeek V3"
+  ],
+  "n_model_families": 4,
+  "cross_model": null,
+  "elicitation": [
+   "prompting"
+  ],
+  "collusion_or_signal_type": [
+   "pre-agreed (causal)"
+  ],
+  "signal_level": [
+   "surface-syntax"
+  ],
+  "defence_tested": [
+   "paraphrase-LLM"
+  ],
+  "adaptive_attacker": false,
+  "scale": "~700 API calls; N=27-30 CoTs per producer model; one-bit coding test of unstated n",
+  "headline_result": "Converse: a semantics-preserving covert encoder is bounded by I(U;V|S); lower bound conditional on 4 untested assumptions; in a toy test medium paraphrase leaves 0.08-0.56 bits per CoT and strong paraphrase drives it to zero with answers intact.",
+  "main_weaknesses": {
+   "tags": [
+    "toy-task",
+    "small-n",
+    "no-CIs",
+    "passive-adversary-only",
+    "basis-dependent",
+    "semantic-signals-undefeated"
+   ],
+   "note": "Semantics = final numeric answer; semantic channels explicitly out of scope; four hand-made features; most CIs include 0; lower bound is a reduction to unproven assumptions."
+  },
+  "relevance_to_A": "background",
+  "open_questions_named": [
+   "semantic-channel attacks (message depends on S)",
+   "learned feature alphabets",
+   "adaptive warden min-max game",
+   "codebook bootstrapping without alerting the overseer"
+  ],
+  "batch": "fullread-2026-12-04",
+  "answers_open_question": [
+   "OQ5"
+  ],
+  "oq_verdict": {
+   "OQ5": "no"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "tailor2026-verifier-bound-communication",
+  "title": "Verifier-Bound Communication for LLM Agents: Certified Bounds on Covert Signaling",
+  "first_version_date": "2026-02",
+  "year": 2026,
+  "kind": "position/argument",
+  "source_type": "preprint",
+  "org": "academic",
+  "themes": [
+   "collusion",
+   "steganography-text",
+   "paraphrase-or-normalisation-defence",
+   "control-protocols"
+  ],
+  "setting": "Verifier-gated admission of structured agent message envelopes (schema, canonical serialisation, public randomness, hash chain, proof receipts); synthetic 'strict' and open-model 'empirical' lanes",
+  "models": [
+   "llama3 (Ollama panel, unspecified)"
+  ],
+  "n_model_families": 1,
+  "cross_model": null,
+  "elicitation": [
+   "scaffold/search"
+  ],
+  "collusion_or_signal_type": [
+   "pre-agreed (causal)"
+  ],
+  "signal_level": [
+   "surface-syntax",
+   "semantic/solution-choice",
+   "behaviour/side-effect"
+  ],
+  "defence_tested": [
+   "canonicaliser/deterministic-rewrite",
+   "paraphrase-LLM",
+   "other"
+  ],
+  "adaptive_attacker": true,
+  "scale": "not stated clearly (threshold-based 'lanes' and 'families')",
+  "headline_result": "Admission gated by canonicalisation, schema and proof checks gives strict-lane decoder advantage 0.0000 (MI proxy 0.064 bits) at utility >=0.886; theory states leakage <= latent + residual and a log2 M semantic lower bound; adaptive colluder still reaches a 2.585-bit worst-case leakage proxy.",
+  "main_weaknesses": {
+   "tags": [
+    "no-sample-sizes",
+    "undisclosed-models",
+    "claims-outrun-evidence",
+    "unreviewed",
+    "internal-inconsistency",
+    "no-code-setting"
+   ],
+   "note": "Tasks, colluders, decoders and models barely specified; pass/fail against self-set thresholds; theorems are standard bounds; schema-bound messages do not transfer to free-form code."
+  },
+  "relevance_to_A": "background",
+  "open_questions_named": [
+   "deterministic tie-breaks over policy-valid semantic alternatives",
+   "closing timing/tool/environment residual channels"
+  ],
+  "batch": "fullread-2026-12-04",
+  "answers_open_question": [
+   "OQ5",
+   "OQ6"
+  ],
+  "oq_verdict": {
+   "OQ5": "no",
+   "OQ6": "partly"
+  },
+  "same_study_as": null
+ }
+]

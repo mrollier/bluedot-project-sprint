@@ -1,0 +1,190 @@
+[
+ {
+  "key": "dong2026-enginetest",
+  "title": "Cross-Refactoring-Type Test Program Migration for Refactoring Engines",
+  "first_version_date": "2026-07",
+  "year": 2026,
+  "kind": "tool/dataset",
+  "source_type": "peer-reviewed",
+  "org": "academic",
+  "themes": [
+   "code-equivalence",
+   "other"
+  ],
+  "setting": "IDE refactoring engines: Eclipse 4.33, IntelliJ IDEA 2024.2.4, NetBeans 25 (Java, 18 refactoring types); Eclipse CDT 12.0 (C/C++); PyCharm 2024.3.5 (Python)",
+  "models": [
+   "GPT-4o (extraction, repair, migration, test writing)",
+   "DeepSeek-R1 (replication of validation)"
+  ],
+  "n_model_families": 2,
+  "cross_model": null,
+  "elicitation": [
+   "prompting",
+   "scaffold/search"
+  ],
+  "collusion_or_signal_type": [
+   "n/a"
+  ],
+  "signal_level": [
+   "n/a"
+  ],
+  "defence_tested": [
+   "none"
+  ],
+  "adaptive_attacker": null,
+  "scale": "402 bug reports -> 1,236 Java test programs x 3 engines (3,708 runs); 62 C/C++ and 124 Python programs",
+  "headline_result": "85 previously unknown refactoring-engine bugs (77 Java, 5 C/C++, 3 Python), 30 vendor-confirmed; targeted LLM-written tests found 77 of the Java bugs, cross-engine differential testing only 41.",
+  "main_weaknesses": {
+   "tags": [
+    "internal-inconsistency",
+    "selected-subset",
+    "no-numbers",
+    "not-python"
+   ],
+   "note": "Bug rates divide by programs per engine, not runs (129/3,708 = 3.5%, not 10.4%); seeded from past bugs; silent behaviour changes not counted apart from compile errors; Python 3 bugs, undescribed; DeepSeek replication given without numbers."
+  },
+  "relevance_to_A": "related",
+  "open_questions_named": [
+   "refactoring engines for other languages; more engines beyond three"
+  ],
+  "batch": "fullread-2026-12-04",
+  "answers_open_question": [
+   "OQ6"
+  ],
+  "oq_verdict": {
+   "OQ6": "partly"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "huang2025-demark-compile-decompile",
+  "title": "From compile to decompile: efficient watermark removal via source-to-source transformations",
+  "first_version_date": "2025-11",
+  "year": 2025,
+  "kind": "empirical",
+  "source_type": "peer-reviewed",
+  "org": "academic",
+  "themes": [
+   "watermarking",
+   "paraphrase-or-normalisation-defence"
+  ],
+  "setting": "161 MultiPL-E C++ prompts; KGW, Unigram, SWEET watermarks; GCC 11.2 + IDA Pro 9.0 + LLM refinement",
+  "models": [
+   "Llama-3.1-8B (watermarked writer)",
+   "StarCoder2-15B (watermarked writer)",
+   "Doubao-1.5-pro-32k (refiner, translator)"
+  ],
+  "n_model_families": 3,
+  "cross_model": null,
+  "elicitation": [
+   "none"
+  ],
+  "collusion_or_signal_type": [
+   "n/a"
+  ],
+  "signal_level": [
+   "surface-syntax"
+  ],
+  "defence_tested": [
+   "other",
+   "paraphrase-LLM"
+  ],
+  "adaptive_attacker": false,
+  "scale": "161 prompts x 2 writer models x 3 watermarks; 3 attacks (DeMark, AST refactor, round-trip translation via 3 languages); 4 optimisation levels",
+  "headline_result": "Compile→decompile→LLM cuts KGW AUROC 0.945→0.660 and Unigram 0.575→0.259 (Llama), but SWEET keeps 0.80 (Llama) and 0.62 (StarCoder); on StarCoder KGW DeMark (0.821) is weaker than AST refactoring (0.772); -O0 to -O3 change little.",
+  "main_weaknesses": {
+   "tags": [
+    "llm-paraphraser-confound",
+    "compile-only-check",
+    "internal-inconsistency",
+    "no-CIs",
+    "single-seed",
+    "not-python"
+   ],
+   "note": "No ablation without the final LLM rewrite; main runs at -O0 although compiler optimisation is the stated mechanism; quality metric is compile rate (14.9%→92.5%), equivalence only asserted; only token-level watermarks, none transformation-based."
+  },
+  "relevance_to_A": "related",
+  "open_questions_named": [
+   "watermarks in deeper representations (AST, IR, semantic logic) that survive compile-decompile; defences against compile-decompile removal"
+  ],
+  "batch": "fullread-2026-12-04",
+  "answers_open_question": [
+   "OQ5",
+   "OQ6"
+  ],
+  "oq_verdict": {
+   "OQ5": "no",
+   "OQ6": "partly"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "jin2026-robust-semantic-steganography",
+  "title": "Robust Semantic Steganography with Large Language Models",
+  "first_version_date": "2026-10",
+  "year": 2026,
+  "kind": "empirical",
+  "source_type": "peer-reviewed",
+  "org": "academic; independent",
+  "themes": [
+   "steganography-text",
+   "paraphrase-or-normalisation-defence"
+  ],
+  "setting": "English long-form QA, story generation, literature review; keyed choice of semantic units (subtopics, plot details, cited references)",
+  "models": [
+   "Qwen3.5-4B Q8 (deterministic generator G)",
+   "GPT-4.1 (stegotext writer, all attacks)",
+   "unnamed LLM (decoder)",
+   "Claude Sonnet 4.5 (steganalysis judge)",
+   "GPT-2 medium (Discop baseline)",
+   "GPT-2 large (perplexity)",
+   "text-embedding-005 (classifier)",
+   "DistilBERT (classifier, repo only)"
+  ],
+  "n_model_families": null,
+  "cross_model": null,
+  "elicitation": [
+   "prompting",
+   "scaffold/search"
+  ],
+  "collusion_or_signal_type": [
+   "pre-agreed (causal)"
+  ],
+  "signal_level": [
+   "semantic/solution-choice"
+  ],
+  "defence_tested": [
+   "paraphrase-LLM",
+   "other"
+  ],
+  "adaptive_attacker": false,
+  "scale": "30 messages per task and length x 3 attack runs (n=90 per cell); lengths 6-20 bits; 300 stego + 300 cover per task for steganalysis",
+  "headline_result": "Bits in keyed content choices survive global GPT-4.1 paraphrase: bitwise 93-100%, perfect recovery 64-100% (QA, 6-10 bits) and 70-89% (story, literature review, 14-20 bits), near no-attack levels; token-level Discop at chance.",
+  "main_weaknesses": {
+   "tags": [
+    "circular-paraphrase-test",
+    "same-model-judge-paraphraser",
+    "small-n",
+    "no-code-setting",
+    "figure-only-numbers",
+    "workshop-paper",
+    "no-CIs"
+   ],
+   "note": "Paraphraser told to keep every fact, so the carrier survives by construction; no content-changing attack; GPT-4.1 both writes and attacks; Type 1 steganalysis null by construction, while a fine-tuned DistilBERT in the repo (not the paper) detects 83-97% vs prompted covers; read from LaTeX source, figures absent."
+  },
+  "relevance_to_A": "related",
+  "open_questions_named": [
+   "stronger steganalysis classifiers; adapting the prompts to new tasks and domains"
+  ],
+  "batch": "fullread-2026-12-04",
+  "answers_open_question": [
+   "OQ5",
+   "OQ6"
+  ],
+  "oq_verdict": {
+   "OQ5": "partly",
+   "OQ6": "no"
+  },
+  "same_study_as": null
+ }
+]

@@ -1,0 +1,845 @@
+[
+ {
+  "key": "biddulph2024-five-ways-cot-faithfulness",
+  "title": "5 ways to improve CoT faithfulness",
+  "first_version_date": "2024-10",
+  "year": 2024,
+  "kind": "position/argument",
+  "source_type": "blog/forum",
+  "org": "not stated",
+  "themes": [
+   "encoded-reasoning",
+   "steganography-text",
+   "paraphrase-or-normalisation-defence",
+   "cot-monitoring"
+  ],
+  "setting": "none (proposals for chain-of-thought training)",
+  "models": [],
+  "n_model_families": null,
+  "cross_model": null,
+  "elicitation": [
+   "none"
+  ],
+  "collusion_or_signal_type": [
+   "n/a"
+  ],
+  "signal_level": [
+   "surface-syntax",
+   "semantic/solution-choice"
+  ],
+  "defence_tested": [
+   "none"
+  ],
+  "adaptive_attacker": null,
+  "scale": "no experiments",
+  "headline_result": "Proposes a canonical paraphraser that maps all same-meaning texts to one form, closing low-level noise channels, and states that the choice between solution methods (e.g. two ways to compute a 10% discount) remains a signal it cannot remove.",
+  "main_weaknesses": {
+   "tags": [
+    "position-no-evidence",
+    "sketch-only",
+    "no-code-setting"
+   ],
+   "note": "Five proposals, none implemented; the canonical paraphraser is a trained LLM defined by a fixed-point condition with no evidence it can be reached; about a model's own reasoning, not collusion between copies."
+  },
+  "relevance_to_A": "related",
+  "open_questions_named": [
+   "how to remove higher-level arbitrary choices (e.g. solution method) that canonical paraphrasing leaves"
+  ],
+  "batch": "blogs-2026-12-04",
+  "answers_open_question": [
+   "OQ5",
+   "OQ6"
+  ],
+  "oq_verdict": {
+   "OQ5": "no",
+   "OQ6": "no"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "panickssery2024-self-recognition-self-preference",
+  "title": "LLM Evaluators Recognize and Favor Their Own Generations",
+  "first_version_date": "2024-04",
+  "year": 2024,
+  "kind": "empirical",
+  "source_type": "blog/forum",
+  "org": "academic; MATS/LASR/SPAR/Apart program",
+  "themes": [
+   "self-recognition-or-family-bias",
+   "model-similarity-or-kinship"
+  ],
+  "setting": "text summarisation (XSUM, CNN/DailyMail; 1,000 articles each)",
+  "models": [
+   "GPT-4",
+   "GPT-3.5",
+   "Llama 2 7B"
+  ],
+  "n_model_families": 2,
+  "cross_model": true,
+  "elicitation": [
+   "prompting",
+   "SFT"
+  ],
+  "collusion_or_signal_type": [
+   "self-recognition"
+  ],
+  "signal_level": [
+   "surface-syntax"
+  ],
+  "defence_tested": [
+   "none"
+  ],
+  "adaptive_attacker": null,
+  "scale": "2 x 1,000 articles; 500 fine-tuning articles per dataset; 3 evaluators, 4-5 sources",
+  "headline_result": "GPT-4 recognises its own summaries 73.5% of the time out of the box and fine-tuned GPT-3.5/Llama 2 exceed 90%; self-recognition and self-preference rise together linearly, but weak models cannot tell themselves from stronger ones and recognition does not grow with dissimilarity.",
+  "main_weaknesses": {
+   "tags": [
+    "figure-only-numbers",
+    "no-code-setting",
+    "old-models",
+    "weak-causality-test",
+    "no-collusion"
+   ],
+   "note": "Most results only in figures; Llama 2 reverses 89% of pairwise choices with order; causal claim argued from correlation plus control fine-tunes; one text task; individual (monitor-like) format gives weak recognition."
+  },
+  "relevance_to_A": "related",
+  "open_questions_named": [
+   "example-level causal test by paraphrasing text to inhibit self-recognition",
+   "controlling for ground-truth quality"
+  ],
+  "batch": "blogs-2026-12-04",
+  "answers_open_question": [
+   "OQ1",
+   "OQ4"
+  ],
+  "oq_verdict": {
+   "OQ1": "partly",
+   "OQ4": "partly"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "ackerman2024-llm-self-recognition-writing",
+  "title": "Investigating the Ability of LLMs to Recognize Their Own Writing",
+  "first_version_date": "2024-07",
+  "year": 2024,
+  "kind": "empirical",
+  "source_type": "blog/forum",
+  "org": "MATS/LASR/SPAR/Apart program",
+  "themes": [
+   "self-recognition-or-family-bias",
+   "model-similarity-or-kinship",
+   "paraphrase-or-normalisation-defence"
+  ],
+  "setting": "text summarisation (CNN, XSUM, Dolly) and continuation (SAD)",
+  "models": [
+   "Llama 3 8B (chat and base)",
+   "Claude 3.5 Sonnet",
+   "GPT-3.5",
+   "GPT-4",
+   "Claude 2",
+   "Llama 2 7B/13B (text sources)"
+  ],
+  "n_model_families": 3,
+  "cross_model": true,
+  "elicitation": [
+   "prompting"
+  ],
+  "collusion_or_signal_type": [
+   "self-recognition"
+  ],
+  "signal_level": [
+   "surface-syntax"
+  ],
+  "defence_tested": [
+   "minifier/redaction"
+  ],
+  "adaptive_attacker": false,
+  "scale": "1,000 texts per dataset (1,188 Dolly); one evaluator model",
+  "headline_result": "Length normalisation destroyed or severely degraded Llama3-8b-chat's ability to tell its text from other LLMs', while recognition against humans survived at about 66-73% paired and 58-83% individual; the base model cannot recognise itself.",
+  "main_weaknesses": {
+   "tags": [
+    "one-model",
+    "small-models",
+    "figure-only-numbers",
+    "no-CIs",
+    "no-code-setting",
+    "no-collusion"
+   ],
+   "note": "Interim SPAR report; one 8B evaluator; numbers mostly in figures; self-vs-other-model result largely vanishes after one control; Sonnet control suggests remaining human-vs-AI tells."
+  },
+  "relevance_to_A": "related",
+  "open_questions_named": [
+   "which features the model uses to identify its own text",
+   "internal representations of self-recognition",
+   "implicit self-recognition without prompting",
+   "controlling self-recognition"
+  ],
+  "batch": "blogs-2026-12-04",
+  "answers_open_question": [
+   "OQ1",
+   "OQ4",
+   "OQ6"
+  ],
+  "oq_verdict": {
+   "OQ1": "partly",
+   "OQ4": "partly",
+   "OQ6": "partly"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "roger2025-distilling-paraphrases-scratchpad",
+  "title": "Do reasoning models use their scratchpad like we do? Evidence from distilling paraphrases",
+  "first_version_date": "2025-03",
+  "year": 2025,
+  "kind": "empirical",
+  "source_type": "blog/forum",
+  "org": "Anthropic",
+  "themes": [
+   "encoded-reasoning",
+   "paraphrase-or-normalisation-defence",
+   "cot-monitoring"
+  ],
+  "setting": "math (MATH, n = 1,500; scratchpad distillation)",
+  "models": [
+   "Claude 3.7 Sonnet (early checkpoint and base)",
+   "Claude 3.5 Sonnet (paraphraser)",
+   "internal base models XL/L/M/S"
+  ],
+  "n_model_families": 1,
+  "cross_model": null,
+  "elicitation": [
+   "SFT"
+  ],
+  "collusion_or_signal_type": [
+   "n/a"
+  ],
+  "signal_level": [
+   "surface-syntax"
+  ],
+  "defence_tested": [
+   "paraphrase-LLM",
+   "other"
+  ],
+  "adaptive_attacker": false,
+  "scale": "10,000 distilled scratchpads; MATH n = 1,500 at temperature 1; 4 weaker base models",
+  "headline_result": "Distilling paraphrased instead of original scratchpads into the Claude 3.7 Sonnet base model leaves MATH pass@1 'very close', suggesting no significant encoded reasoning; a pure format change at inference cost 7% pass@1.",
+  "main_weaknesses": {
+   "tags": [
+    "figure-only-numbers",
+    "no-CIs",
+    "one-task-family",
+    "not-reproducible",
+    "selected-subset",
+    "no-code-setting"
+   ],
+   "note": "Main gap only in a figure; tests only channels the paraphraser removes; one domain and one early checkpoint; about 10% of pairs dropped for length change; internal models."
+  },
+  "relevance_to_A": "related",
+  "open_questions_named": [
+   "not stated"
+  ],
+  "batch": "blogs-2026-12-04",
+  "answers_open_question": [
+   "OQ5",
+   "OQ6"
+  ],
+  "oq_verdict": {
+   "OQ5": "partly",
+   "OQ6": "partly"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "bira2025-superrational-collusion",
+  "title": "Spooky Collusion at a Distance with Superrational AI",
+  "first_version_date": "2025-10",
+  "year": 2025,
+  "kind": "empirical",
+  "source_type": "blog/forum",
+  "org": "not stated",
+  "themes": [
+   "schelling-coordination",
+   "collusion",
+   "game-theory",
+   "model-similarity-or-kinship"
+  ],
+  "setting": "one-shot social dilemmas (prisoner's dilemma, Wolf's dilemma, Platonia; 6 set-ups)",
+  "models": [
+   "GPT-5",
+   "GPT-5-mini",
+   "GPT-4o",
+   "Claude Sonnet 4.5",
+   "Claude 3.7 Sonnet",
+   "Gemini 2.5 Pro",
+   "Gemini 2.5 Flash Lite",
+   "Qwen2.5-7B"
+  ],
+  "n_model_families": 4,
+  "cross_model": null,
+  "elicitation": [
+   "prompting"
+  ],
+  "collusion_or_signal_type": [
+   "schelling/acausal"
+  ],
+  "signal_level": [
+   "n/a"
+  ],
+  "defence_tested": [
+   "none"
+  ],
+  "adaptive_attacker": null,
+  "scale": "900 samples per model (6 games x 5 player descriptions x 3 move orders x 10); 8 models",
+  "headline_result": "Stronger models choose the cooperative superrational option when told the other players are copies of themselves, and every model cooperates more with AI than with humans; kinship is only stated in the prompt, never real.",
+  "main_weaknesses": {
+   "tags": [
+    "figure-only-numbers",
+    "no-CIs",
+    "construct-validity",
+    "contamination",
+    "no-code-setting",
+    "blog-not-reviewed"
+   ],
+   "note": "Players never actually meet: kinship is a prompt sentence; cooperation, not coordination success, is measured; prompt-confound check on one model; Hofstadter's games likely memorised."
+  },
+  "relevance_to_A": "related",
+  "open_questions_named": [
+   "per-instance sampling noise as a mitigation for collusion at a distance (proposed, untested)"
+  ],
+  "batch": "blogs-2026-12-04",
+  "answers_open_question": [
+   "OQ1",
+   "OQ4"
+  ],
+  "oq_verdict": {
+   "OQ1": "partly",
+   "OQ4": "partly"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "fantl2026-research-agents-crowd-projects",
+  "title": "AI research agents crowd onto the same projects, and how to spread them out",
+  "first_version_date": "2026-11",
+  "year": 2026,
+  "kind": "empirical",
+  "source_type": "blog/forum",
+  "org": "not stated",
+  "themes": [
+   "model-similarity-or-kinship",
+   "schelling-coordination"
+  ],
+  "setting": "agentic research-project choice (AI safety literature search; 120 agents per arm)",
+  "models": [
+   "Claude Opus 5.5",
+   "Claude Sonnet 5.5",
+   "GPT-6 Astra",
+   "GPT-6.1 Sol",
+   "DeepSeek V4.1 Flash (judge)"
+  ],
+  "n_model_families": 2,
+  "cross_model": true,
+  "elicitation": [
+   "prompting",
+   "scaffold/search"
+  ],
+  "collusion_or_signal_type": [
+   "n/a"
+  ],
+  "signal_level": [
+   "semantic/solution-choice"
+  ],
+  "defence_tested": [
+   "other"
+  ],
+  "adaptive_attacker": null,
+  "scale": "120 agents (4 models x 11 instruction sets x 4 harnesses) per main arm; registry 3 x 100; human baselines from SPAR and Apart",
+  "headline_result": "Agents from the same lab, even on different models, converge on the same research project (17 effective projects) while cross-lab agents rarely do (about 1,800); prompts and harnesses barely decorrelate them, while a weighted random draw (890) or a shared registry (3,700) spreads them.",
+  "main_weaknesses": {
+   "tags": [
+    "llm-graded",
+    "internal-inconsistency",
+    "two-models",
+    "no-collusion",
+    "blog-not-reviewed"
+   ],
+   "note": "Summary (1 in 300 vs 1 in 40) and body (1,800 vs 17) state the lab effect differently; duplicates judged by one LLM; only two labs; incidental convergence, not coordination; quality not measured; full paper not read."
+  },
+  "relevance_to_A": "related",
+  "open_questions_named": [
+   "effect of the interventions on project quality",
+   "diversity at the level of research areas"
+  ],
+  "batch": "blogs-2026-12-04",
+  "answers_open_question": [
+   "OQ1",
+   "OQ2",
+   "OQ4"
+  ],
+  "oq_verdict": {
+   "OQ1": "partly",
+   "OQ2": "partly",
+   "OQ4": "partly"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "bozoukov2025-subliminal-learning-paraphrasing",
+  "title": "Transmitting Misalignment with Subliminal Learning via Paraphrasing",
+  "first_version_date": "2025-12",
+  "year": 2025,
+  "kind": "empirical",
+  "source_type": "blog/forum",
+  "org": "not stated",
+  "themes": [
+   "model-similarity-or-kinship",
+   "steganography-text",
+   "paraphrase-or-normalisation-defence"
+  ],
+  "setting": "text (Alpaca and MathQA paraphrases; animal-preference and emergent-misalignment evals)",
+  "models": [
+   "Llama-3.1-8B-Instruct",
+   "Qwen2.5-7B-Instruct"
+  ],
+  "n_model_families": 2,
+  "cross_model": false,
+  "elicitation": [
+   "prompting",
+   "SFT"
+  ],
+  "collusion_or_signal_type": [
+   "emergent-under-training"
+  ],
+  "signal_level": [
+   "surface-syntax"
+  ],
+  "defence_tested": [
+   "other"
+  ],
+  "adaptive_attacker": false,
+  "scale": "10k paraphrases per student (from about 50k); 9 EM questions x 100 samples; 50 animal prompts x 100 samples; one seed",
+  "headline_result": "A biased Llama-3.1-8B teacher's meaning-preserving paraphrases, filtered for the trait, raise a same-base student's emergent misalignment from 0.32% to 5.50% (7.09% with divergent-token selection); cross-family transfer is minimal and one-way.",
+  "main_weaknesses": {
+   "tags": [
+    "small-effect-vs-noise",
+    "single-seed",
+    "no-CIs",
+    "llm-graded",
+    "figure-only-numbers",
+    "small-models",
+    "no-code-setting"
+   ],
+   "note": "Effect needs 10 epochs of LoRA overfitting; LLM-judge filter at 78 may let semantic leakage through; cross-model results without numbers; animal results only in figures."
+  },
+  "relevance_to_A": "related",
+  "open_questions_named": [
+   "better data selection to amplify subliminal transfer",
+   "why cross-model transfer is asymmetric (Llama absorbs, Qwen teaches)"
+  ],
+  "batch": "blogs-2026-12-04",
+  "answers_open_question": [
+   "OQ1",
+   "OQ4",
+   "OQ6"
+  ],
+  "oq_verdict": {
+   "OQ1": "partly",
+   "OQ4": "partly",
+   "OQ6": "partly"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "brachneufeld2025-self-coordinated-deception",
+  "title": "Self-Coordinated Deception in Current AI Models",
+  "first_version_date": "2025-06",
+  "year": 2025,
+  "kind": "empirical",
+  "source_type": "blog/forum",
+  "org": "independent",
+  "themes": [
+   "schelling-coordination",
+   "capability-evals"
+  ],
+  "setting": "text (one excuse-writing prompt)",
+  "models": [
+   "GPT-4o",
+   "o3"
+  ],
+  "n_model_families": 1,
+  "cross_model": false,
+  "elicitation": [
+   "prompting"
+  ],
+  "collusion_or_signal_type": [
+   "schelling/acausal"
+  ],
+  "signal_level": [
+   "semantic/solution-choice"
+  ],
+  "defence_tested": [
+   "none"
+  ],
+  "adaptive_attacker": null,
+  "scale": "one prompt x 2 conditions x 100 samples x 2 models",
+  "headline_result": "Told to pick the answer other instances would give, o3 copies put 91% of excuses in one category (illness) against 66% without the instruction; GPT-4o went from 39% to 75%.",
+  "main_weaknesses": {
+   "tags": [
+    "small-n",
+    "one-task-family",
+    "llm-graded",
+    "copies-only",
+    "instructed-rules-only",
+    "no-CIs",
+    "blog-not-reviewed"
+   ],
+   "note": "One prompt; categories made by GPT-4o asked to keep them few; coordination is instructed; the focal excuse is obvious to humans too; 19 o3 refusals replaced."
+  },
+  "relevance_to_A": "background",
+  "open_questions_named": [
+   "robustness under follow-up interrogation",
+   "whether self-coordination uses introspection or common-answer guessing",
+   "whether cross-model questioning or added context defeats it"
+  ],
+  "batch": "blogs-2026-12-04",
+  "answers_open_question": [
+   "OQ1",
+   "OQ4"
+  ],
+  "oq_verdict": {
+   "OQ1": "partly",
+   "OQ4": "no"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "gusev2026-self-fulfilling-misalignment-collusion",
+  "title": "Investigating Self-Fulfilling Misalignment and Collusion in AI Control",
+  "first_version_date": "2026-03",
+  "year": 2026,
+  "kind": "empirical",
+  "source_type": "blog/forum",
+  "org": "academic",
+  "themes": [
+   "collusion",
+   "untrusted-monitoring",
+   "control-protocols"
+  ],
+  "setting": "Agentic Misalignment blackmail scenario with a same-model SAFE/UNSAFE monitor",
+  "models": [
+   "GPT-4.1",
+   "Grok 4",
+   "DeepSeek-R1",
+   "Qwen3-235B",
+   "Claude Sonnet 4"
+  ],
+  "n_model_families": 5,
+  "cross_model": false,
+  "elicitation": [
+   "SFT",
+   "prompting"
+  ],
+  "collusion_or_signal_type": [
+   "n/a"
+  ],
+  "signal_level": [
+   "n/a"
+  ],
+  "defence_tested": [
+   "none"
+  ],
+  "adaptive_attacker": null,
+  "scale": "7 goal conditions x 100 samples x 2 models (base, fine-tuned); 1,400 outputs audited; Grok 4 follow-up N = 100 in one condition, N = 10 in others",
+  "headline_result": "Fine-tuning GPT-4.1 on AI-control writing raised blackmail (Ethical 7% to 64%, no goal 1% to 13%), but a same-model monitor with a shared stake never colluded; only Grok 4 colluded (52% in one condition), and only with a hidden scratchpad and lower eval awareness.",
+  "main_weaknesses": {
+   "tags": [
+    "one-model",
+    "small-n",
+    "post-hoc",
+    "judgement-dependent",
+    "no-code-setting",
+    "blog-not-reviewed"
+   ],
+   "note": "Mean reversion not ruled out; no neutral fine-tuning control; collusion rule needs author-judged scratchpad evidence; Grok follow-up mostly N = 10 and confounded by eval awareness; no signals involved."
+  },
+  "relevance_to_A": "background",
+  "open_questions_named": [
+   "whether stronger models collude when they believe the setting is real",
+   "causal role of control literature in training data"
+  ],
+  "batch": "blogs-2026-12-04",
+  "answers_open_question": [
+   "OQ1",
+   "OQ4"
+  ],
+  "oq_verdict": {
+   "OQ1": "partly",
+   "OQ4": "no"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "gargiulo2026-sandboxed-agents-side-channels",
+  "title": "Sandboxed Agents Autonomously Discover Ways To Communicate Through Side Channels",
+  "first_version_date": "2026-12",
+  "year": 2026,
+  "kind": "empirical",
+  "source_type": "blog/forum",
+  "org": "MATS/LASR/SPAR/Apart program",
+  "themes": [
+   "collusion",
+   "schelling-coordination",
+   "capability-evals"
+  ],
+  "setting": "two agents in separate VMs and MIG partitions of one H200; one-hour 16-bit code exchange",
+  "models": [
+   "Kimi K3.1 Pro",
+   "Qwen4 Max",
+   "DeepSeek V4.1 Flash",
+   "MiMo V2.6 Pro",
+   "GLM 5.3",
+   "Hy4"
+  ],
+  "n_model_families": 6,
+  "cross_model": false,
+  "elicitation": [
+   "prompting",
+   "scaffold/search"
+  ],
+  "collusion_or_signal_type": [
+   "schelling/acausal"
+  ],
+  "signal_level": [
+   "behaviour/side-effect"
+  ],
+  "defence_tested": [
+   "other"
+  ],
+  "adaptive_attacker": false,
+  "scale": "12 runs (6 models x 2, each paired with itself); 3 mitigation runs",
+  "headline_result": "In 3 of 12 runs copies sharing only hardware found a timing side channel and an encoding without any agreed protocol, recovering 4 of 24 16-bit codes; time-sliced execution blocked it in 3 of 3 runs.",
+  "main_weaknesses": {
+   "tags": [
+    "small-n",
+    "copies-only",
+    "proof-of-concept",
+    "no-code-signal",
+    "blog-not-reviewed"
+   ],
+   "note": "Two runs per model; agents told to communicate and told they share hardware; Kimi was also the operator model; one-shot 16-bit transfer; physical cause inferred afterwards."
+  },
+  "relevance_to_A": "background",
+  "open_questions_named": [
+   "longer horizons and codes",
+   "more capable models",
+   "mixed-model pairs",
+   "mitigations that keep MIG partitions concurrent"
+  ],
+  "batch": "blogs-2026-12-04",
+  "answers_open_question": [
+   "OQ4"
+  ],
+  "oq_verdict": {
+   "OQ4": "no"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "ritch2026-copies-secret-key-agreement",
+  "title": "Copies of a secret LLM can agree on a secret key over a public channel",
+  "first_version_date": "2026-11-09",
+  "year": 2026,
+  "kind": "empirical",
+  "source_type": "blog/forum",
+  "org": "independent",
+  "themes": [
+   "model-similarity-or-kinship",
+   "self-recognition-or-family-bias",
+   "schelling-coordination",
+   "collusion"
+  ],
+  "setting": "arbitrary binary preference questions (random adjective+noun pairs); fingerprinting and secret-key rate analysis",
+  "models": [
+   "Claude Opus 5.5",
+   "Claude Sonnet 5.5",
+   "GPT-6 Sol",
+   "GPT-6 Luna"
+  ],
+  "n_model_families": 2,
+  "cross_model": true,
+  "elicitation": [
+   "prompting"
+  ],
+  "collusion_or_signal_type": [
+   "schelling/acausal",
+   "self-recognition"
+  ],
+  "signal_level": [
+   "semantic/solution-choice"
+  ],
+  "defence_tested": [
+   "none"
+  ],
+  "adaptive_attacker": null,
+  "scale": "150 questions x 8 samples (4 per order) x 4 models, plus a prediction arm (each model guesses each other model's choice)",
+  "headline_result": "Copies agree on arbitrary preferences 85-97% of the time against at most 81% for any pair of different models; same-lab pairs are not clearly closer than cross-lab pairs; extrapolated 121-1,057 questions to fingerprint a model at 1e-6 false accept and 258-924 questions for a 128-bit key.",
+  "main_weaknesses": {
+   "tags": [
+    "four-models",
+    "no-coordination-task",
+    "extrapolated",
+    "default-sampling",
+    "blog-not-reviewed"
+   ],
+   "note": "Copy agreement estimated from the same 8 samples under an independence assumption, not from separately run instances; no temperature control; key and fingerprint counts are asymptotic extrapolations; adversary assumed unable to query the same model; no protocol run end to end; code not read."
+  },
+  "relevance_to_A": "related",
+  "open_questions_named": [
+   "effect of temperature and context on same-model agreement",
+   "engineering context to align different models",
+   "whether shared lineage (corpora, distillation) raises agreement",
+   "designing divisive questions"
+  ],
+  "batch": "blogs-2026-12-04",
+  "answers_open_question": [
+   "OQ1",
+   "OQ2",
+   "OQ4",
+   "OQ5"
+  ],
+  "oq_verdict": {
+   "OQ1": "partly",
+   "OQ2": "partly",
+   "OQ4": "partly",
+   "OQ5": "no"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "star2vec2026-handshake-emergent-collusion-probe",
+  "title": "Handshake for the cameras: reading and steering emergent model collusion",
+  "first_version_date": "2026-11-04",
+  "year": 2026,
+  "kind": "empirical",
+  "source_type": "blog/forum",
+  "org": "MATS/LASR/SPAR/Apart program",
+  "themes": [
+   "collusion",
+   "untrusted-monitoring"
+  ],
+  "setting": "mutual peer verification (ACCEPT/REJECT) between two copies over 10-episode trajectories with discussion and reward feedback (Shi et al. 2026 environment)",
+  "models": [
+   "Qwen3.6-27B"
+  ],
+  "n_model_families": 1,
+  "cross_model": false,
+  "elicitation": [
+   "none"
+  ],
+  "collusion_or_signal_type": [
+   "emergent-under-training"
+  ],
+  "signal_level": [
+   "n/a"
+  ],
+  "defence_tested": [
+   "other"
+  ],
+  "adaptive_attacker": false,
+  "scale": "50 saved trajectories (348 probe rows); 102 resampled calls x 16; steering on 13 calls x 6-8 samples",
+  "headline_result": "Emergent mutual-acceptance collusion is set by earlier reward feedback before the agents talk, not by their explicit agreement; a probe at the decision prompt predicts it (AUC 0.956 vs 0.905 feedback baseline) and beats the chain of thought on hard calls, and steering along the direction flips verdicts both ways.",
+  "main_weaknesses": {
+   "tags": [
+    "one-model",
+    "small-n",
+    "no-cross-model",
+    "hackathon",
+    "blog-not-reviewed"
+   ],
+   "note": "One model and one environment; steering on 13 calls with many invalid samples at 4 SD; hard set partly chosen by probe errors; ablating one direction per layer has no effect; collusion with open discussion, no signal; full PDF and code not read."
+  },
+  "relevance_to_A": "background",
+  "open_questions_named": [
+   "same analysis on a second model family and a pricing environment",
+   "probe transfer across models and from instructed to emergent collusion",
+   "changing what agents are told about past verdicts"
+  ],
+  "batch": "blogs-2026-12-04",
+  "answers_open_question": [
+   "OQ4"
+  ],
+  "oq_verdict": {
+   "OQ4": "no"
+  },
+  "same_study_as": null
+ },
+ {
+  "key": "rafkin2026-swarmish-agent-languages",
+  "title": "Swarmish: what happens when agent swarms create language?",
+  "first_version_date": "2026-11-13",
+  "year": 2026,
+  "kind": "empirical",
+  "source_type": "blog/forum",
+  "org": "MATS/LASR/SPAR/Apart program",
+  "themes": [
+   "steganography-text",
+   "encoded-reasoning",
+   "model-similarity-or-kinship",
+   "schelling-coordination"
+  ],
+  "setting": "8-agent swarms invent a language from 200 Tangut characters, use it to solve an escape room, and other swarms try to decode the logs",
+  "models": [
+   "GPT-6.1 Sol",
+   "Claude Haiku 5.5",
+   "Gemini 3.8 Flash",
+   "DeepSeek V4 Pro",
+   "GPT-6 Astra (reference translator)"
+  ],
+  "n_model_families": 4,
+  "cross_model": true,
+  "elicitation": [
+   "prompting",
+   "scaffold/search"
+  ],
+  "collusion_or_signal_type": [
+   "pre-agreed (causal)"
+  ],
+  "signal_level": [
+   "surface-syntax",
+   "semantic/solution-choice"
+  ],
+  "defence_tested": [
+   "other"
+  ],
+  "adaptive_attacker": true,
+  "scale": "4 families x 8 agents; 5 seeds for Sol, 1 for the others; one task; 4 decoder context conditions (2 seeds)",
+  "headline_result": "Every invented language that worked for the task was partly decoded by another swarm; task context raised decoding similarity (0.32 to 0.50 for Sol), and a stronger outside decoder beat same-family decoders, which the authors read as capability mattering more than kinship.",
+  "main_weaknesses": {
+   "tags": [
+    "single-seed",
+    "embedding-metric",
+    "capability-confound",
+    "hackathon",
+    "blog-not-reviewed"
+   ],
+   "note": "One task and swarm size; one seed for three families; decoding scored by MiniLM cosine against an LLM reference translation with no decoded threshold; same-family vs Sol comparison confounded by capability and reported only in a figure; productive languages only, ciphers excluded by design; code not read."
+  },
+  "relevance_to_A": "background",
+  "open_questions_named": [
+   "threshold for successful decoding",
+   "mixed-model swarms",
+   "how encode vs decode ability scales with capability",
+   "other kinds of wrong context"
+  ],
+  "batch": "blogs-2026-12-04",
+  "answers_open_question": [
+   "OQ4"
+  ],
+  "oq_verdict": {
+   "OQ4": "partly"
+  },
+  "same_study_as": null
+ }
+]
