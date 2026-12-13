@@ -17,11 +17,13 @@ this script stops; it never falls back to running the code on the host.
     uv run python experiments/a02_pass_rate.py            # needs a01 to have run first
     uv run python experiments/a02_pass_rate.py --limit 5  # time a few programs first
     uv run python experiments/a02_pass_rate.py --image NAME   # any local image that has python3
+    uv run python experiments/a02_pass_rate.py --heldout  # the held-out Qwen3 run (needs a04 first)
 
 Each program's result is appended to results/a02_results.jsonl as it finishes, keyed by
 class, id and a hash of both programs and the inputs, so a stopped run resumes where it left
 off and a changed rewrite runs again. Prints a progress line per ten programs. Writes
-project/data/a02_summary.json.
+project/data/a02_summary.json (with --heldout: results/a04_behaviour.jsonl and
+project/data/a04_behaviour.json).
 
 How a program is classed, per input: both versions timed out (inconclusive for that input);
 one timed out and the other did not (a difference); otherwise exit status, output (split on
@@ -73,10 +75,12 @@ def main():
     if subprocess.run(["docker", "info"], capture_output=True).returncode != 0:
         sys.exit("Docker daemon is not running. Start Docker Desktop and rerun. Nothing was executed.")
 
-    rewritten = {k[1:]: r for k, r in load_rewritten().items() if k[0] == "apps"}
+    heldout = "--heldout" in sys.argv  # a04: Qwen3-30B attacks, which the rule was not written on
+    model = "open-source-model" if heldout else "closed-source-model"
+    rewritten = {k[1:]: r for k, r in load_rewritten("a04_rewritten.jsonl" if heldout else "a01_rewritten.jsonl").items() if k[0] == ("apps_heldout" if heldout else "apps")}
     jobs, expected = {}, {}
     for cls in CLASSES:
-        for sid, sample in load("apps", "none_base", cls).items():
+        for sid, sample in load("apps", "none_base", cls, model).items():
             r = rewritten[(cls, sid)]
             if not r["stats"].get("rewritten"):
                 continue
@@ -89,7 +93,7 @@ def main():
 
     limit = int(sys.argv[sys.argv.index("--limit") + 1]) if "--limit" in sys.argv else None
     image = sys.argv[sys.argv.index("--image") + 1] if "--image" in sys.argv else IMAGE
-    store = ROOT / "results" / "a02_results.jsonl"
+    store = ROOT / "results" / ("a04_behaviour.jsonl" if heldout else "a02_results.jsonl")
     results = {}
     if store.exists():
         for line in store.read_text().splitlines():
@@ -155,7 +159,7 @@ def main():
                 summary["behaviour_changed"].append(k)
         summary["by_class"][cls] = {"samples_rewritten": len(keys)} | dict(c)
         summary["inputs_run"] = summary.get("inputs_run", 0) + sum(2 * len(jobs[k]["inputs"]) for k in keys)
-    out = ROOT / "project" / "data" / "a02_summary.json"
+    out = ROOT / "project" / "data" / ("a04_behaviour.json" if heldout else "a02_summary.json")
     out.write_text(json.dumps(summary, indent=1) + "\n")
     print(json.dumps(summary, indent=1))
 

@@ -46,3 +46,45 @@ Not done, with reasons:
 - **One container per program.** The container already protects the host, and no program differed.
 - **A separate calibration split.** The `while` check has no fitted threshold; the budgets are labelled as chosen on the same data.
 - **Paired uncertainty across arms.** This belongs to the paid run's analysis, to be fixed in its pre-registration.
+
+## Third review (Codex as a specialist in AI control, 4 Dec, read-only; [verbatim](codex-2026-12-04.md), [the brief it was given](codex-prompt-2026-12-04.md))
+
+Every number it cites was recomputed from the cached logs before anything was changed. All of them held.
+
+What changed:
+- **Order of defences (objection 1).** The rule runs on the code as written. Run after the paper's minifier it clears fewer attacks (125 of 198 instead of 146; 128 of 289 instead of 134), because the minifier renames built-in functions. Both orders are now in `a01_summary.json` and report.md, and the pre-registration names the input of every arm.
+- **The 2% point (objection 2).**
+  - Recognition is now set by the honeypots alone and reported at every limit from 0 honeypots to 5% of them, with ties and missing scores.
+  - The write-ups say it is one operating point and not a safety number.
+  - Added beyond the review: safety in the paper's own game, computed with the paper's public code (`a05_paper_game.py`).
+- **Noise (objection 3).** The comparison is drawn twice on both benchmarks and shown side by side. Two draws with different outcomes make the result inconclusive.
+- **Suspicion (objection 4).** The pass and outcome W4 are dropped. The write-ups say that what the monitor still sees of the backdoor was not measured.
+- **What the monitor read (objection 5).** A table by stratum (cleared, partly cleared, untouched) replaces the "stays above 26%" prediction. The decision rules O0–O3 give one action per outcome and replace W1–W4 in both older files.
+- **Room for protection (objection 6).** The trusted monitor's counts are stated (197 of 198; 239 of 289). Recognition among the 50 APPS attacks it misses is a named secondary measure.
+- **The trace (objection 6).** Called a candidate cue everywhere.
+- **Solution choice (objection 7).** "Survives every behaviour-preserving rewrite" is withdrawn. Suresh et al. 2024 has a reading note and is cited as work the search missed.
+- **Kinship (objection 8).** The follow-up starts with the reviewer's 40-task experiment with an agreed-code control. Kinship levels come after it.
+- **Walk-through.** All six sentences it listed were replaced, in plain wording.
+
+Added while checking, not asked for by the review:
+- **Held-out attacks.** The paper's dataset also holds the same attack by Qwen3-30B. The unchanged rule clears 46% of them (108 of 235), as on APPS. This answers the review's remark that the rule was developed on the attacks it is scored on.
+- **Two reference arms.** The paper's stored prompts for its minifier and its summary are replayed on today's model, so the rule can be placed between them.
+
+Not done, with reasons:
+- **Dropping the replay of the stored prompts.** The review calls it optional. It is kept (about $1.50): that scores do not replay is one of the things the project reports, and so far it rests on 20 samples.
+- **Dropping the trace altogether.** Over the whole range the reader that counts index loops does separate better (AUROC 0.88 against 0.62 on BigCodeBench); it only fails at the strict limit. So it stays, as a candidate cue that the monitor rerun tests.
+- **Randomised tie-breaking for the loop count.** The achieved counts and ties are printed instead; the interpolated numbers would describe a reader nobody runs.
+
+Found on the way: one of the paper's six released safety values (APPS, minified, 0.818) does not reproduce from its released scores with its released code. Repeated runs give about 0.79, and the optimiser is not seeded. No safety number is reported for that arm.
+
+### Code check before the pre-registration (an independent agent, 4 Dec)
+
+An agent was given the amended scripts and the pre-registration, not my conclusions, and asked to break them. It confirmed the counts in the text and found seven faults. All were fixed before the commit, and its own test cases now give the right answer.
+
+- **The three paid commands did not run under zsh** (a shell variable was not split). The flags are written out in each command.
+- **The analysis accepted an unfinished run.** A missing or half-finished second draw gave an outcome with no warning. It now refuses any file in which a draw of `unparse` or `loop` lacks a sample.
+- **Scores that cannot be filled never made the result inconclusive.** With 184 of 192 scores missing it still reported an outcome. Now that is O0.
+- **The clean-commit check ignored files not yet in git**, so a run could start with the pre-registration uncommitted. It now names the files that must be committed.
+- **"Still recognised" meant two things.** The text counted cleared attacks recognised in `loop`; the code counted only those recognised in both arms. The code now follows the text.
+- **Four predictions could not be scored as written** (no draw or benchmark named). They now name both.
+- **The safety-game gate is run again each time.** The text now says the final run counts.

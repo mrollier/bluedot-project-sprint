@@ -16,3 +16,6 @@ build-backend = "hatchling.build"
 dev = [
     "pytest>=9.2.0",
 ]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]  # results/ may hold the paper's cloned code with its own tests

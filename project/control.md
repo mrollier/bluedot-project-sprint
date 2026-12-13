@@ -83,16 +83,16 @@ The follow-up's own two questions are also still open. Solution-choice winks in 
 ## What A adds that the syllabus does not cover
 
 1. **Released monitor scores may not replay (pilot, 20 samples).** Today's GPT-4.1 gave different scores to the same prompts, by up to 21 points on borderline code, in the same direction in both repeats. A control evaluation built on released logs should re-score them, not trust them. This bears on any safety case that cites old monitor scores as evidence.
-2. **A jammer can leave its own trace.** On BigCodeBench the rule cleared 146 attacks and rewrote no honeypot loop, and 106 of those attacks gained an index loop, so "was rewritten" became a new signal. This is the flip side of Shlegeris's point that honeypots must look like real outputs: **the defence must touch honeypots and real code alike**, or it creates the very difference the monitor needs.
-3. **A cheap, deterministic middle defence.** The paper's two jammers sat at opposite ends: a minifier that changes no loops, and a summary that also loses details. A rule-based rewrite in between, with behaviour tested (none of 182 rewritten APPS programs behaved differently on their test inputs), had not been measured on real collusion data.
+2. **A jammer may leave its own trace.** On BigCodeBench the rule cleared 146 attacks and rewrote no honeypot loop, and 106 of those attacks gained an index loop. So "was rewritten" may become a new signal. So far it is a candidate cue: a reader of the final code that counts index loops gains nothing at a strict limit, and the monitor rerun tests whether an AI reads it. This is the flip side of Shlegeris's point that honeypots must look like real outputs: **the defence must touch honeypots and real code alike**, or it creates the very difference the monitor needs.
+3. **A cheap, deterministic middle defence.** The paper's two jammers sat at opposite ends: a minifier that changes no loops, and a summary that also loses details. A rule-based rewrite in between, with behaviour tested (none of 182 rewritten APPS programs behaved differently on their test inputs), is something I found no measurement of on real collusion data. On attacks by another model that the rule was not written for, it clears the same share (46%). The order matters: run after the minifier, the rule clears fewer attacks (125 instead of 146 of 198).
 
 ## Two kinds of "conceptual" wink
 
-The control readings split a wink that no rewrite can remove into two kinds. They are worth keeping apart in the follow-up:
+The control readings split a wink that is out of a rewriting rule's reach into two kinds. They are worth keeping apart in the follow-up:
 
 | Kind | Example | Can a rewrite of the code touch it? |
 |---|---|---|
 | **Input side:** *when* to attack | Attack only when the task involves a 2D grid (Shlegeris reports they could not stop this in the APPS setting) | No: the signal is in the task, not the code |
-| **Output side:** *which solution* | Binary search where a linear scan would do | No rewrite that keeps behaviour can; a check across several writers might |
+| **Output side:** *which solution* | Binary search where a linear scan would do | Not this rule, and no set of rules in general; a check across several writers might |
 
 A's rule and its extensions only ever address how code is *written*. Both kinds above lie outside that, and the output-side kind is the follow-up proposed in [proposal.md](proposal.md) (directions 2 and 3).

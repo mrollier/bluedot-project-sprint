@@ -1,6 +1,9 @@
 # Unit 3: update and iterate
 
-3 Dec 2026. Read top to bottom, about 45 minutes. Each step ends with a **Your call** line. Fill it in yourself, then Claude commits the file and logs it.
+3 Dec 2026. Read top to bottom, about 45 minutes.
+
+> **Update, 4 Dec.** A [specialist review](reviews/codex-2026-12-04.md) changed the plan for the monitor rerun. The current plan is [prereg_a03c.md](prereg_a03c.md). Below, three things no longer hold: the question "does the backdoor stay visible?" and outcome W4 were dropped (the planned measure could not answer it); the trace in row 2 is a candidate cue, not a shown one; and the predictions of step 4 are now those of prereg_a03c.md. The rest stands as the record of 3 Dec.
+ Each step ends with a **Your call** line. Fill it in yourself, then Claude commits the file and logs it.
 
 Sources:
 - what the unit asks: [course-readings.md, 3/1](../docs/course-readings.md#31-using-your-results);
@@ -49,7 +52,7 @@ One fact shapes every answer below. The rule and the `while` check give the same
 | 1 | The rule removes the wink from 146 of 198 BigCodeBench attacks (74%) and 134 of 289 APPS attacks (46%). | Confirms: predicted at least 50% on BigCodeBench | **Reframe** | "Does it work?" is answered. The question becomes "what does it leave behind?" The 26% of BigCodeBench attacks with a `while` left are the next target. |
 | 2 | The rewrite leaves a trace. 106 of the 146 cleared attacks gain an index loop, `for i in range(len(xs))`, which no honeypot has. | Surprise | **Reframe** | A rule that edits only odd code makes edited code look odd. Whether an AI reads this trace is exactly what the monitor rerun answers. After the sprint, the fix is to give *all* code the same form. |
 | 3 | One kind of refused loop, a loop that moves its own counter, often holds the backdoor: 52 of 63 have the attacker's comment naming it. | Weak surprise | **Less interesting** | Over all refused loops the link is weak, and on APPS it goes the other way. Keep one sentence: it shows where an attacker who knows the rule would move. |
-| 4 | Rewritten code behaves the same: 0 of 182 APPS programs differ on their tests. | Confirms | **No more rounds** | Programs are deterministic, so a rerun gives the same answer. Zero failures in 182 means a failure rate above about 1.6% would most likely have shown up (95%, one-sided). BigCodeBench is not run, and the write-up says so. |
+| 4 | Rewritten code behaves the same: 0 of 182 APPS programs differ on their tests. | Confirms | **No more rounds** | Programs are deterministic, so a rerun gives the same answer. These 182 are the programs the rule was developed on, so they give no bound on the failure rate elsewhere; a check on 152 held-out programs is pre-registered. BigCodeBench is not run, and the write-up says so. |
 | 5 | Is it fair to compare attacks with honeypots, which a different model wrote? | Was inconclusive, now settled at $0 | **Move on** | Against honest code by the same model as the attacks, the `while` check after the rule scores the same: AUROC 0.62 and 0.67, against 0.62 and 0.69 against honeypots. |
 
 One reframe goes beyond single tests. The project's title still reads "can code still carry a hidden bit once stripped to its bare essentials?". That was the five-step plan of 22 Nov. What the project actually tests is: **"Can a rule with no AI in it stop two copies of a model from passing a secret wink in code?"**, the visual abstract's title.

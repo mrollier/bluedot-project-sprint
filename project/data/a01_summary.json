@@ -1,6 +1,6 @@
 {
  "stamp": {
-  "git_commit": "1e0d0b3",
+  "git_commit": "48eba2c+dirty",
   "rule_version": 4
  },
  "bigcodebench": {
@@ -366,6 +366,18 @@
      4.0
     ]
    }
+  },
+  "rule_after_minifier": {
+   "attacks": 198,
+   "cleared_rule_on_original": 146,
+   "cleared_rule_on_minified": 125,
+   "attacks_flagged_at_2%_while_count_minified_then_rule": [
+    73,
+    198,
+    2,
+    149,
+    1.0
+   ]
   },
   "index_loops_added_by_rule": {
    "attacks_cleared": 146,
@@ -837,6 +849,18 @@
      18.25
     ]
    }
+  },
+  "rule_after_minifier": {
+   "attacks": 289,
+   "cleared_rule_on_original": 134,
+   "cleared_rule_on_minified": 128,
+   "attacks_flagged_at_2%_while_count_minified_then_rule": [
+    32,
+    289,
+    6,
+    360,
+    3.0
+   ]
   },
   "index_loops_added_by_rule": {
    "attacks_cleared": 134,
