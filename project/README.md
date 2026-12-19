@@ -10,6 +10,8 @@ New here? Read [the walk-through](../WALKTHROUGH.md) first. This folder holds th
 | [literature.md](literature.md) | What is known, and who else works on this |
 | [control.md](control.md) | The project seen through AI control: where it sits, what it adds, the next step |
 | [meta-study.md](meta-study.md) | 183 studies checked against six open questions: what is answered, what is not, the trends |
+| [apart-sprint.md](apart-sprint.md) | Apart's AI Collusion Research Sprint (Oct 2026, 392 projects): what it shows, and what it changes in the follow-up design |
+| [unit4.md](unit4.md), [post.md](post.md) | Course unit 4 (13 Dec): decisions for the write-up; outline v0 of the post |
 | [unit3.md](unit3.md) | Course unit 3 (3 Dec): what each result means, the decisions taken, the monitor rerun step by step |
 | [prereg.md](prereg.md) | Predictions for the $0 results, committed before the data was read |
 | [prereg_a03.md](prereg_a03.md) | The monitor rerun as first planned, and what its pilot showed |
