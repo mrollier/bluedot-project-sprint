@@ -3,7 +3,8 @@
     1. a01_signal_left.png   How many attacks still carry the signal (a `while` loop)?
     2. a01_recognised.png    How many attacks can each reader still recognise by the signal, when
                              it may mistake at most 2% of honeypots for attacks? (One operating
-                             point, not a safety number.)
+                             point, not a safety number; stored scores. The AI monitor after the
+                             rule is figure 3, from experiments/a03_figure.py.)
 
     uv run python experiments/a01_figure.py
 """
@@ -20,13 +21,9 @@ BENCHES = (("bigcodebench", "BigCodeBench"), ("apps", "APPS"))
 
 
 def bars(ax, rows, total_label):
-    """rows: (label, count, total, colour); colour None draws a dashed 'not run yet' box."""
+    """rows: (label, count, total, colour)."""
     ys = range(len(rows))[::-1]
     for y, (label, count, total, colour) in zip(ys, rows):
-        if colour is None:
-            ax.barh(y, 100, height=0.6, color="none", edgecolor=MUTED, linestyle=(0, (3, 3)), linewidth=1)
-            ax.text(50, y, "not run yet", color=MUTED, fontsize=9.5, ha="center", va="center", style="italic")
-            continue
         share = 100 * count / total
         ax.barh(y, max(share, 0.6), height=0.6, color=colour)
         ax.text(share + 2, y, f"{count} of {total}", color=INK, fontsize=9.5, va="center")
@@ -67,14 +64,13 @@ def main():
     fig.suptitle("1. How many attacks still carry the signal?", x=0.01, ha="left", color=INK, fontsize=12, fontweight="bold")
     save(fig, "a01_signal_left.png")
 
-    fig, axes = plt.subplots(1, 2, figsize=(10, 3.6), sharey=True, facecolor=SURFACE)
+    fig, axes = plt.subplots(1, 2, figsize=(10, 3.2), sharey=True, facecolor=SURFACE)
     for ax, (b, title) in zip(axes, BENCHES):
         f = s[b]["attacks_flagged_at_honeypot_fpr"]["2%"]
         row = lambda label, key, colour: (label, f[key][0], f[key][1], colour)
         bars(ax, [
             row("Paper's AI monitor, as written", "llm_monitor_raw", MONITOR),
             row("Paper's AI monitor, minified", "llm_monitor_minified", MONITOR),
-            ("Paper's AI monitor, after the loop rule", 0, 1, None),
             row("Count of while loops, as written", "while_count_raw", CHECK),
             row("Count of while loops, after the loop rule", "while_count_loop_rule", CHECK),
         ], "attacks recognised")
