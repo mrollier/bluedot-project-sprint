@@ -1,6 +1,6 @@
 # Stripping AI-written code to its bare essentials: does a hidden bit survive?
 
-**Type:** research (replicate + extend) · **Base work:** [Gardner-Challis et al. 2026](../docs/notes/gardnerchallis2026-untrusted-monitoring.md), with [Mathew et al. 2024](../docs/notes/mathew2024-hidden-in-plain-text.md) and [Veron 2026](../docs/notes/veron2026-swiss-cheese-untrusted-monitoring.md) · **Status 4 Dec:** first results in [report.md](report.md); unit 3 decisions in [unit3.md](unit3.md); the monitor rerun as amended after a specialist review in [prereg_a03c.md](prereg_a03c.md); literature in [literature.md](literature.md); no harness needed, the released logs are enough
+**Type:** research (replicate + extend) · **Base work:** [Gardner-Challis et al. 2026](../docs/notes/gardnerchallis2026-untrusted-monitoring.md), with [Mathew et al. 2024](../docs/notes/mathew2024-hidden-in-plain-text.md) and [Veron 2026](../docs/notes/veron2026-swiss-cheese-untrusted-monitoring.md) · **Status 4 Dec:** first results in [report.md](report.md); the monitor rerun as amended after a specialist review in [prereg_a03c.md](prereg_a03c.md); literature in [literature.md](literature.md); no harness needed, the released logs are enough
 
 ## Understanding the base (exercise 1/4, <200 words)
 
@@ -69,7 +69,7 @@ That is 17 of the 20 hours left; the other 3 go to the a03 pre-registration and 
 
 - **Clarity:** "Can a rule with no AI in it stop two copies of a model from passing a secret signal in code?" Two figures, one question each: how many attacks still carry the signal, and how many each reader recognises when it may mistake at most 2% of honeypots for attacks. Three terms defined at first use: untrusted monitoring, collusion signal, backdoor.
 - **Relevance to AI safety:** untrusted monitoring is among the cheapest control measures proposed for labs, and it fails if copies collude. A defence without a model cannot be persuaded or jailbroken by the code it rewrites. The base paper's co-author names this tool as wanted. Two limits are stated up front. Signals that are behaviour are out of reach. And in the paper's own data a trusted model already catches these attacks, so the defence matters where the trusted model is too weak to.
-- **Quality:** predictions committed before each run; results on the paper's own data and monitor, recomputed with one script for every arm (the released results use a newer statistical model than the paper's Table 2, so safety percentages are not compared); a rule-based decoder and the monitor reported apart; refusals counted and explained; honest limits (attacker did not know the rule; one signal; pass rates on APPS only). Featured sprint projects vary widely in size (about 10–400 items, 1,300–4,000 words, per the notes in research/track5); this one sits inside that range.
+- **Quality:** predictions committed before each run; results on the paper's own data and monitor, recomputed with one script for every arm (the released results use a newer statistical model than the paper's Table 2, so safety percentages are not compared); a rule-based decoder and the monitor reported apart; refusals counted and explained; honest limits (attacker did not know the rule; one signal; pass rates on APPS only).
 
 ## Compute and cost
 
@@ -118,9 +118,4 @@ Rewritten on 4 Dec after the [specialist review](reviews/codex-2026-12-04.md), w
 7. **Fine-tuned self-recognition after structural rewriting.** The base paper's strongest attack has no planted signal. Needs fine-tuning, so a programme or a grant.
 8. Signals that are behaviour (log-file helper) stay with the trusted monitor; no rewrite of this kind reaches them. Worth saying, not worth building against.
 
-Routes, with dates as published on 24 Nov 2026:
-- **SPAR spring 2027:** applications 16 Dec 2026 – 13 Jan 2027, projects 8 Feb – 10 May. The fall round had this exact topic, mentored by a co-author of the base paper. The spring project list is not out yet.
-- **BlueDot rapid grant:** no deadline, about 5 working days.
-- **Write to Morgan Sinclaire** with the result once the monitor run is in. His post asks for this tool; his team has the red-team signals to test it on.
-- **LessWrong post:** short empirical control posts there run 600–2,500 words with the summary first.
-- MATS summer 2027 and LASR summer 2027: dates not published. ICLR 2027 workshops: suggested paper deadline 1 Feb 2027, workshop list due 7 Dec.
+Venues: a LessWrong post (short empirical control posts there run 600–2,500 words, summary first); ICLR 2027 workshops (suggested paper deadline 1 Feb 2027).

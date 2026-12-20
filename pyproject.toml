@@ -1,6 +1,7 @@
 [project]
 name = "sprint"
 version = "0.1.0"
+license = "MIT"
 description = "A loop rule against a hidden collusion signal in AI-written code (BlueDot Technical AI Safety Project Sprint)"
 requires-python = ">=3.12"
 dependencies = [

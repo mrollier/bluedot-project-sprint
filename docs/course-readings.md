@@ -1,6 +1,6 @@
 # Course readings, units 2–5: notes for project A
 
-Every resource linked from units 2/1 to 5/3 of the course ([course.md](course.md)), read 22 Nov 2026, with what each means for [project A](../project/summary.md): hiding one bit in AI-written code and testing how much of it survives a ladder of stripping steps.
+Every resource linked from units 2/1 to 5/3 of BlueDot's [Technical AI Safety Project Sprint](https://bluedot.org/courses/technical-ai-safety-project), read 22 Nov 2026, with what each means for [project A](../project/summary.md): hiding one bit in AI-written code and testing how much of it survives a ladder of stripping steps.
 Unit 1 readings are not covered here.
 Links that are only logos or social profiles (LinkedIn, X, the programs pages of 5/3) are skipped.
 
@@ -94,7 +94,7 @@ Not linked from the course; Hughes & Perez's comment thread points to it.
 
 ## 3/1 Using your results
 
-Read in full on 3 Dec 2026: the [unit page](https://bluedot.org/courses/technical-ai-safety-project/3/1) and its one resource. Applied to project A in [unit3.md](../project/unit3.md).
+Read in full on 3 Dec 2026: the [unit page](https://bluedot.org/courses/technical-ai-safety-project/3/1) and its one resource.
 
 ### The unit page
 - Every result is a decision, of four kinds:

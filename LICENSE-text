@@ -1,0 +1,14 @@
+Text, notes, data and figures
+
+The write-ups, reading notes, data files and figures in this repository
+(everything outside src/, tests/, experiments/ and tools/) are
+Copyright (c) 2026 Michiel Rollier and licensed under the Creative Commons
+Attribution 4.0 International licence (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+You may share and adapt them for any purpose, provided you give appropriate
+credit, link to the licence, and indicate if changes were made.
+
+Quotations from third-party works in the reading notes remain the property of
+their authors and are included for commentary.
+The code is under the MIT licence in LICENSE.

@@ -60,7 +60,7 @@ Start with two lines:
 
 ## 5. Log
 
-- Add one entry to the project log, a Google Doc (id `13_6qPSB_9XNam1wDmrzxyoJhdVRIUQknoToYL5yTNVE`, tab `t.0`).
+- Add one entry to the project log, a private Google Doc (its id is in Claude's local memory, not in the repo).
 - Load the `google-workspace` skill before writing. Guard the write with the revision ID, and read the doc back afterwards.
 - Put the entry at the top of the "Log" section, newest first: a Heading 3 date, then four bullets with the template's labels:
   - What I did (add hours spent against the estimate, if the user gives them)

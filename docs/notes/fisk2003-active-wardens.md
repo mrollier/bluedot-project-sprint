@@ -1,5 +1,5 @@
 # Eliminating Steganography in Internet Traffic with Active Wardens
-Gina Fisk, Mike Fisk, Christos Papadopoulos, Joshua Neil (Los Alamos National Laboratory and USC, 2003). Information Hiding 2002 (IH 2002), LNCS 2578, pp. 18–35, Springer 2003. DOI: 10.1007/3-540-36415-3_2. PDF: [fisk2003-active-wardens.pdf](../papers/fisk2003-active-wardens.pdf)
+Gina Fisk, Mike Fisk, Christos Papadopoulos, Joshua Neil (Los Alamos National Laboratory and USC, 2003). Information Hiding 2002 (IH 2002), LNCS 2578, pp. 18–35, Springer 2003. DOI: 10.1007/3-540-36415-3_2.
 
 ## Summary
 The paper builds an *active warden*: a firewall-like service that rewrites all outgoing network traffic so that hidden channels in it stop working. The threat is a malicious insider, or malware, leaking data out of a high-security site.

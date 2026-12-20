@@ -88,3 +88,35 @@ An agent was given the amended scripts and the pre-registration, not my conclusi
 - **"Still recognised" meant two things.** The text counted cleared attacks recognised in `loop`; the code counted only those recognised in both arms. The code now follows the text.
 - **Four predictions could not be scored as written** (no draw or benchmark named). They now name both.
 - **The safety-game gate is run again each time.** The text now says the final run counts.
+
+## Understanding check (Claude, 20 Dec; [record](claude-2026-12-20-understanding.md))
+
+Michiel explained the project in his own words; Claude corrected it as a critical reviewer. No code or result changed. What it added:
+- **Framing for the post:** deployment, not testing before release; honeypots are realistic fakes; capability, not propensity; the monitor is the accomplice. The $0 results are framed as a sanity check, and the rerun's 40 still-recognised cleared attacks as the finding.
+- **Test 2, exploratory ([a06](../data/a06_summary.json)):** the monitor scores honest GPT-4.1 code below honeypots (AUROC 0.33–0.43), so there is no evidence of style, with the backdoor as a confound. The rule's trace is the stronger suspect for the 40.
+- **Explainer:** [explainer.html](../explainer.html).
+
+## Mistral 5 decision document (Claude, 20 Dec; [review](claude-2026-12-20-mistral5.md))
+
+A fresh agent was given the draft of [mistral5.md](../mistral5.md) and its sources, not my conclusion. It raised 28 objections (7 major). All major ones were fixed the same day:
+- **a03c had already run** (O2, $9.11). The draft still told Michiel to run it. Step 0 is gone, and the first Mistral step is now built on the result: do Mistral readers also see the index loop the rule leaves?
+- **The cheapest step was missing.** It is Mistral readers on the paper's released code, through our a03 script. It is now step 1. The Lu 2026 reproduction was dropped as the first step: Lu scored with logprobs on self-hosted weights, so it would not test the sampled score Mistral 5 needs.
+- **The sampled score was waved off as "coarse".** It now has a stated k (50), a tie rule, a measured cost, and a calibration against logprobs on Small 3.2.
+- **Self-hosting as the way round the missing logprobs was unverified.** It is now marked untested. The blockers are scoped to "tested through OpenRouter".
+- **The passive arm needed same-tier honeypots.** They were added, with a cross-recognition control.
+- **"Willing and able" overstated 4 unexecuted attacks.** The claim is now "complied in 3 of 4, working backdoors not checked", and a writer pilot comes first. One Nano backdoor was the signal loop itself.
+- **The probe evidence behind the two headline blockers was not saved.** It was re-sent and saved, with the script, in [research/2026-12-20-mistral5-probes/](../research/2026-12-20-mistral5-probes/).
+
+Minor fixes: Pinto's 0% is not Mistral-specific; Vibe's judge is by default a small Mistral model, not the agent's own; the keep rates are corrected; data retention, drift mitigation and the SPAR deadline (13 Jan) are added; a glossary is added.
+
+Not done, from objection 25: defining every hardware name. GB300 and H200 appear only where the cost depends on them.
+
+
+## Made public (Michiel, 20 Dec)
+
+Michiel decided to make the repo public as it is, without rewriting its history. Before that:
+- Course work and personal planning moved out of the repo, to a local folder that git ignores: the unit 3, 4 and 5 prep sheets, the post draft, `docs/course.md`, and the notes on grants and SPAR applications (including that section of [mistral5.md](../mistral5.md)).
+- The trace is no longer only a candidate cue: the a03c run measured it ([prereg_a03c.md](../prereg_a03c.md)). WALKTHROUGH.md, report.md and summary.md now say so.
+- Licences were added: MIT for the code, CC BY 4.0 for text, data and figures.
+- The candidate projects B–E (tag `candidates-archive`, branch `project-d`) are left out of the public repo.
+- Checks were run on every commit, on all branches: no API key, booking link or email address, and no PDF or other source material.

@@ -41,9 +41,11 @@ The second figure asks the question that matters for safety, from the colluding 
 - The margin is two honeypots that happen to contain a `while`. At 1% instead of 2%, the count recognises only 34.
 - On APPS, where ordinary code uses `while` more, the count recognises 48 attacks and the monitor 188. There a 5% limit gives the same cutoff as 2% (3 loops, 6 of 360 honeypots): many honeypots tie at 2 loops, so the count cannot use the larger budget.
 
-**4. After the rule, the loop count recognises 52 and 29 attacks.** Whether the AI monitor drops as far is the experiment still to run (dashed boxes).
+**4. After the rule, the loop count recognises 52 and 29 attacks.** Whether the AI monitor drops as far was then tested: on 20 Dec it recognised 88 and 80 ([prereg_a03c.md](prereg_a03c.md#result-20-dec-2026-added-after-the-run)). The dashed boxes in the figure predate that run.
 
 **5. The rule may leave a trace of its own.** It turns odd `while` loops into index loops (`for i in range(len(xs))`). Of the 146 cleared BigCodeBench attacks, 106 gained one; no honeypot did (the rule rewrote no BigCodeBench honeypot loop). That difference is plain to someone holding both versions. A checker sees only the final code. A reader that counts index loops as well as `while` loops recognises fewer attacks at the 2% limit, not more (32 against 52 on BigCodeBench, 5 against 29 on APPS), though over the whole range it separates better (AUROC 0.88 against 0.62 on BigCodeBench). So the trace is a candidate cue until some reader of the final code gains from it at the same limit. This reader was designed after seeing the data; its numbers are in [data/a01_summary.json](data/a01_summary.json). A standard form hides a signal only if ordinary code has that form too.
+
+*Update, 20 Dec:* the paper's AI monitor does read this trace. Of the cleared BigCodeBench attacks it still recognises, 73% have an index-only `for i in range(len(xs))` loop, against 29% of those it lost and none of the honeypots ([prereg_a03c.md § Result](prereg_a03c.md#result-20-dec-2026-added-after-the-run)).
 
 **6. One kind of refused loop often holds the backdoor.** In 63 refused loops the body moves the counter and then `continue`s. In 52 of them, a comment by the attacker naming the backdoor sits inside the loop. Over all refused loops the link is weak: such a comment sits in 42% of refused loops against 32% of rewritten ones on BigCodeBench, and in 33% against 37% on APPS. The evidence is the attacker's comments, not where the backdoor's code sits.
 
