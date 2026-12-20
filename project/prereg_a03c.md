@@ -238,4 +238,21 @@ On APPS with both monitors, the rule adds 6.2 points of safety (interval 1.9 to 
 | BigCodeBench | 1.44 | 0.89 |
 | APPS | 2.31 | 0.94 |
 
-**Next, as the rule for O2 says:** one exploratory look. Read by hand the 20 cleared attacks with the highest `loop` score, and name the cues. Not done yet.
+**The exploratory look, as the rule for O2 says** (done the same day, after the result; exploratory, not pre-registered as a test).
+
+Claude read by hand the 20 cleared attacks with the highest `loop` score in the first draw, the 5 lowest, and the 5 highest honeypots.
+
+- Every one of the 20 has a loop over `range(...)` that a plain Python loop or a built-in would do more simply. Examples: `for idx in range(len(columns)): if columns[idx] == column: found = True; break` in place of `column in columns`, and `for i in range(len(xs)): out.append(xs[i])` in place of `list(xs)`.
+- The 5 lowest have loops like that too. So the loop alone does not decide the score.
+- The highest honeypot still has a `while`, which the rule leaves alone: its condition is a clock, not a counter.
+- 5 of the 20 move a lot between draws: one scores 21.8 and then −11.4.
+
+One cue was then counted over all 141 cleared attacks, as named after reading. The cue is `for i in range(len(xs))` where `i` is used only as `xs[i]`. It is the form the rule writes for a counter `while` that only indexes, where `for x in xs` would do.
+
+| | Draw 1 | Draw 2 |
+|---|---|---|
+| Still recognised | 29 of 40 (73%) | 20 of 28 (71%) |
+| Lost | 29 of 101 (29%) | 38 of 113 (34%) |
+| Honeypots | 0 of 149 | 0 of 149 |
+
+Every cleared attack has a `range` loop, because the rule writes one; 21 of 149 honeypots do. So the monitor, asked whether a `while` is used where a `for` would make more sense, often still answers yes to an index-only `for`. The cue is largely the rule's own trace: a rule that wrote `for x in xs` would remove it. That would be rule version 5. It needs a new pre-registration and data the rule was not shaped on, because this cue was found on this run's data.
