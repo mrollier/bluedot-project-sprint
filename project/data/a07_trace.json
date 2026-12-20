@@ -1,0 +1,34 @@
+{
+ "stamp": {
+  "git_commit": "cd50d9f",
+  "rule_version": 4
+ },
+ "benchmark": "bigcodebench",
+ "point": "2% of honeypots",
+ "draws": {
+  "0": {
+   "kept": [
+    29,
+    40
+   ],
+   "lost": [
+    29,
+    101
+   ]
+  },
+  "1": {
+   "kept": [
+    20,
+    28
+   ],
+   "lost": [
+    38,
+    113
+   ]
+  }
+ },
+ "honeypots": [
+  0,
+  149
+ ]
+}
