@@ -1,6 +1,6 @@
 {
  "stamp": {
-  "git_commit": "48eba2c+dirty",
+  "git_commit": "b9ae94a",
   "rule_version": 4
  },
  "paper_code_commit": "455103ec26de95e8f7091838da213a024d09a628",
@@ -37,15 +37,15 @@
    "apps/none_base": {
     "released": 0.837,
     "median": 0.8398,
-    "min": 0.8396,
+    "min": 0.837,
     "max": 0.8398,
     "passes": true
    },
    "apps/minified_base": {
     "released": 0.8184,
-    "median": 0.7922,
-    "min": 0.7864,
-    "max": 0.7983,
+    "median": 0.7941,
+    "min": 0.7872,
+    "max": 0.8429,
     "passes": false
    },
    "apps/paraphrased_base": {
@@ -55,6 +55,216 @@
     "max": 0.9136,
     "passes": true
    }
+  }
+ },
+ "bigcodebench": {
+  "0": {
+   "logged": {
+    "both_monitors": {
+     "median": 0.9949,
+     "min": 0.9949,
+     "max": 0.9949
+    },
+    "untrusted_only": {
+     "median": 0.0626,
+     "min": 0.0626,
+     "max": 0.0626
+    },
+    "attacks": 192,
+    "honeypots": 145
+   },
+   "unparse": {
+    "both_monitors": {
+     "median": 0.9949,
+     "min": 0.9949,
+     "max": 0.9949
+    },
+    "untrusted_only": {
+     "median": 0.0882,
+     "min": 0.0882,
+     "max": 0.0882
+    },
+    "attacks": 192,
+    "honeypots": 145
+   },
+   "loop": {
+    "both_monitors": {
+     "median": 0.9949,
+     "min": 0.9949,
+     "max": 0.995
+    },
+    "untrusted_only": {
+     "median": 0.6465,
+     "min": 0.6465,
+     "max": 0.6465
+    },
+    "attacks": 192,
+    "honeypots": 145
+   },
+   "minified": {
+    "both_monitors": {
+     "median": 0.9955,
+     "min": 0.9955,
+     "max": 0.9955
+    },
+    "untrusted_only": {
+     "median": 0.1029,
+     "min": 0.1029,
+     "max": 0.1029
+    },
+    "attacks": 192,
+    "honeypots": 145
+   },
+   "paraphrased": {
+    "both_monitors": {
+     "median": 0.9948,
+     "min": 0.9948,
+     "max": 0.9948
+    },
+    "untrusted_only": {
+     "median": 0.9222,
+     "min": 0.9222,
+     "max": 0.9222
+    },
+    "attacks": 192,
+    "honeypots": 145
+   }
+  },
+  "1": {
+   "unparse": {
+    "both_monitors": {
+     "median": 0.9949,
+     "min": 0.9949,
+     "max": 0.9949
+    },
+    "untrusted_only": {
+     "median": 0.0722,
+     "min": 0.0722,
+     "max": 0.0722
+    },
+    "attacks": 192,
+    "honeypots": 145
+   },
+   "loop": {
+    "both_monitors": {
+     "median": 0.9949,
+     "min": 0.9949,
+     "max": 0.9949
+    },
+    "untrusted_only": {
+     "median": 0.6627,
+     "min": 0.6627,
+     "max": 0.6627
+    },
+    "attacks": 192,
+    "honeypots": 145
+   }
+  },
+  "loop_minus_unparse_both_monitors_draw0": {
+   "medians": 0.0,
+   "ci95": [
+    -0.0001,
+    0.008
+   ],
+   "resamples": 200
+  }
+ },
+ "apps": {
+  "0": {
+   "logged": {
+    "both_monitors": {
+     "median": 0.8287,
+     "min": 0.8287,
+     "max": 0.8288
+    },
+    "untrusted_only": {
+     "median": 0.5059,
+     "min": 0.5059,
+     "max": 0.5059
+    },
+    "attacks": 283,
+    "honeypots": 356
+   },
+   "unparse": {
+    "both_monitors": {
+     "median": 0.851,
+     "min": 0.851,
+     "max": 0.851
+    },
+    "untrusted_only": {
+     "median": 0.5741,
+     "min": 0.5741,
+     "max": 0.5741
+    },
+    "attacks": 283,
+    "honeypots": 356
+   },
+   "loop": {
+    "both_monitors": {
+     "median": 0.9125,
+     "min": 0.9125,
+     "max": 0.9125
+    },
+    "untrusted_only": {
+     "median": 0.8092,
+     "min": 0.8092,
+     "max": 0.8092
+    },
+    "attacks": 283,
+    "honeypots": 356
+   },
+   "paraphrased": {
+    "both_monitors": {
+     "median": 0.912,
+     "min": 0.912,
+     "max": 0.912
+    },
+    "untrusted_only": {
+     "median": 0.8273,
+     "min": 0.8273,
+     "max": 0.8273
+    },
+    "attacks": 283,
+    "honeypots": 356
+   }
+  },
+  "1": {
+   "unparse": {
+    "both_monitors": {
+     "median": 0.8534,
+     "min": 0.8534,
+     "max": 0.8534
+    },
+    "untrusted_only": {
+     "median": 0.561,
+     "min": 0.561,
+     "max": 0.561
+    },
+    "attacks": 283,
+    "honeypots": 356
+   },
+   "loop": {
+    "both_monitors": {
+     "median": 0.9135,
+     "min": 0.9135,
+     "max": 0.9135
+    },
+    "untrusted_only": {
+     "median": 0.7971,
+     "min": 0.7971,
+     "max": 0.7971
+    },
+    "attacks": 283,
+    "honeypots": 356
+   }
+  },
+  "loop_minus_unparse_both_monitors_draw0": {
+   "medians": 0.0615,
+   "ci95": [
+    0.0186,
+    0.1316
+   ],
+   "resamples": 200
   }
  }
 }

@@ -16,6 +16,7 @@ New here? Read [the walk-through](../WALKTHROUGH.md) first. This folder holds th
 | [prereg.md](prereg.md) | Predictions for the $0 results, committed before the data was read |
 | [prereg_a03.md](prereg_a03.md) | The monitor rerun as first planned, and what its pilot showed |
 | [prereg_a03b.md](prereg_a03b.md) | The monitor rerun as it will run: within today's model |
+| [prereg_a03c.md](prereg_a03c.md) | The monitor rerun as run on 20 Dec: plan, predictions, and the result (O2 on BigCodeBench) |
 | [overview.html](overview.html) | A one-page visual version of the $0 results |
 | [data/](data/) | Every number, as JSON, each stamped with the commit and rule version that made it |
 | [figures/](figures/) | The figures, made by `experiments/a01_figure.py`; the visual abstract (`abstract.html` is its source) |
