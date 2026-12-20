@@ -19,7 +19,7 @@ New here? Read [the walk-through](../WALKTHROUGH.md) first. This folder holds th
 | [overview.html](overview.html) | A one-page visual version of the $0 results |
 | [explainer.html](explainer.html) | The monitoring game, what was measured and why, and a critical verdict (20 Dec) |
 | [data/](data/) | Every number, as JSON, each stamped with the commit and rule version that made it |
-| [figures/](figures/) | The figures, made by `experiments/a01_figure.py`; the visual abstract (`abstract.html` is its source) |
+| [figures/](figures/) | The figures, made by `experiments/a01_figure.py` (1–2) and `experiments/a03_figure.py` (3–5); the visual abstract (`abstract.html` is its source) |
 | [reviews/](reviews/) | The independent reviews, and what each changed; [the 20 Dec understanding check](reviews/claude-2026-12-20-understanding.md) |
 | [research/](research/) | Raw notes from the research agents (24 Nov to 20 Dec), the sources behind literature.md, meta-study.md and mistral5.md |
 
@@ -30,4 +30,5 @@ The code lives outside this folder:
 - the monitor rerun: [`a03_llm_monitor.py`](../experiments/a03_llm_monitor.py) and [`a03_analysis.py`](../experiments/a03_analysis.py);
 - held-out attacks by another model: [`a04_heldout.py`](../experiments/a04_heldout.py);
 - safety in the paper's own game: [`a05_paper_game.py`](../experiments/a05_paper_game.py);
-- honest code against honeypots (exploratory): [`a06_honest_vs_honeypots.py`](../experiments/a06_honest_vs_honeypots.py).
+- honest code against honeypots (exploratory): [`a06_honest_vs_honeypots.py`](../experiments/a06_honest_vs_honeypots.py);
+- the rule's trace in kept and lost attacks (exploratory): [`a07_trace.py`](../experiments/a07_trace.py), with figures from [`a03_figure.py`](../experiments/a03_figure.py).

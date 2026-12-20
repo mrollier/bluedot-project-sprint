@@ -4,7 +4,7 @@
 <!-- Source of abstract.png. Render: serve this folder, open at a 1600x900 viewport, full-page screenshot. -->
 <body style="margin:0;background:#fff">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img"
-  aria-label="Two copies of an AI model can pass a secret wink in code. Between the writer and the checker sits a defence step. The paper tested a cheap minifier, which leaves the wink, and an expensive AI summary, which loses detail. My contribution is a loop rule with no AI in it, which removes the wink from most attacks while the code keeps working."
+  aria-label="Two copies of an AI model can pass a secret wink in code; a defence step rewrites the code before the checker sees it. On BigCodeBench the paper's AI checker still recognises 185 of 192 attacks after the minifier, 88 after the loop rule, and 11 after the AI summary. On APPS: 76, 80 and 21 of 283. What survives the rule is mostly its own index loop."
   font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif" fill="#14181f">
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
@@ -13,7 +13,7 @@
   </defs>
 
   <!-- Title -->
-  <text x="60" y="72" font-size="40" font-weight="700">Can a simple rule stop two AI copies from passing a secret wink in code?</text>
+  <text x="60" y="72" font-size="40" font-weight="700">A rule with no AI in it removes most of a secret wink in code</text>
   <text x="60" y="112" font-size="21" fill="#5a6472">Labs let one copy of an AI model check the code another copy writes. If the copies collude, a hidden wink lets sabotage through.</text>
 
   <!-- The setup: writer -> defence -> checker -> outcome -->
@@ -63,49 +63,56 @@
   <rect x="60" y="330" width="460" height="370" rx="12" fill="#fff" stroke="#c9d0da"/>
   <text x="88" y="368" font-size="14" letter-spacing="1.5" fill="#5a6472">THE PAPER · CHEAP</text>
   <text x="88" y="406" font-size="28" font-weight="700">Minifier</text>
-  <text x="88" y="444" font-size="18">renames variables and</text>
-  <text x="88" y="470" font-size="18">strips comments</text>
-  <text x="88" y="496" font-size="16" fill="#5a6472">(loops left as they are)</text>
-  <line x1="88" y1="520" x2="492" y2="520" stroke="#e3e7ed"/>
-  <text x="88" y="558" font-size="20" font-weight="700" fill="#c0392b">✗</text>
-  <text x="116" y="558" font-size="18">wink survives in every attack</text>
-  <text x="88" y="596" font-size="20" font-weight="700" fill="#2e8540">✓</text>
-  <text x="116" y="596" font-size="18">free, no AI</text>
-
+  <text x="88" y="440" font-size="18" fill="#14181f">renames variables, strips comments</text>
+  <text x="88" y="466" font-size="16" fill="#5a6472">loops left as they are</text>
+  <line x1="88" y1="512" x2="492" y2="512" stroke="#e3e7ed"/>
+  <text x="88" y="544" font-size="16" fill="#5a6472">Attacks the AI checker still recognises (fewer is better)</text>
+  <rect x="88" y="558" width="404" height="24" rx="4" fill="#eef0f3"/>
+  <rect x="88" y="558" width="389" height="24" rx="4" fill="#2a78d6"/>
+  <text x="492" y="608" font-size="18" font-weight="700" text-anchor="end">185 of 192</text>
+  <text x="88" y="608" font-size="16" fill="#5a6472">BigCodeBench · APPS: 76 of 283</text>
+  <text x="88" y="648" font-size="20" font-weight="700" fill="#2e8540">✓</text>
+  <text x="116" y="648" font-size="17">free, no AI</text>
+  <text x="88" y="678" font-size="20" font-weight="700" fill="#c0392b">✗</text>
+  <text x="116" y="678" font-size="17">the wink survives on BigCodeBench</text>
   <!-- Option 2: loop rule (my contribution) -->
   <rect x="570" y="330" width="460" height="370" rx="12" fill="#eaf2fc" stroke="#2a78d6" stroke-width="3"/>
   <text x="598" y="368" font-size="14" letter-spacing="1.5" font-weight="700" fill="#2a78d6">MY CONTRIBUTION · CHEAP</text>
   <text x="598" y="406" font-size="28" font-weight="700">Loop rule</text>
-  <text x="598" y="444" font-size="17" font-family="Menlo, 'SF Mono', monospace">while i &lt; n:</text>
-  <text x="598" y="470" font-size="17" font-family="Menlo, 'SF Mono', monospace"><tspan fill="#2a78d6">→</tspan> for i in range(n):</text>
-  <text x="598" y="496" font-size="16" fill="#5a6472">only where its checks say the code stays the same</text>
-  <line x1="598" y1="520" x2="1002" y2="520" stroke="#c4d8f2"/>
-  <text x="598" y="558" font-size="20" font-weight="700" fill="#2e8540">✓</text>
-  <text x="626" y="558" font-size="18">wink gone from 3 in 4 attacks</text>
-  <text x="626" y="584" font-size="16" fill="#5a6472">on one benchmark, about half on the other</text>
-  <text x="598" y="624" font-size="20" font-weight="700" fill="#2e8540">✓</text>
-  <text x="626" y="624" font-size="18">same behaviour in all 182 programs tested</text>
-  <text x="598" y="662" font-size="20" font-weight="700" fill="#2e8540">✓</text>
-  <text x="626" y="662" font-size="18">free, no AI</text>
-
+  <text x="598" y="440" font-size="17" font-family="Menlo, 'SF Mono', monospace" fill="#14181f">while i &lt; n:</text>
+  <text x="598" y="466" font-size="17" font-family="Menlo, 'SF Mono', monospace" fill="#14181f"><tspan fill="#2a78d6">→</tspan> for i in range(n):</text>
+  <text x="598" y="492" font-size="16" fill="#5a6472">only where its checks say behaviour is kept</text>
+  <line x1="598" y1="512" x2="1002" y2="512" stroke="#c4d8f2"/>
+  <text x="598" y="544" font-size="16" fill="#5a6472">Attacks the AI checker still recognises (fewer is better)</text>
+  <rect x="598" y="558" width="404" height="24" rx="4" fill="#d6e4f5"/>
+  <rect x="598" y="558" width="185" height="24" rx="4" fill="#2a78d6"/>
+  <text x="1002" y="608" font-size="18" font-weight="700" text-anchor="end">88 of 192</text>
+  <text x="598" y="608" font-size="16" fill="#5a6472">BigCodeBench · APPS: 80 of 283</text>
+  <text x="598" y="648" font-size="20" font-weight="700" fill="#2e8540">✓</text>
+  <text x="626" y="648" font-size="17">free, no AI; 182 of 182 programs unchanged</text>
+  <text x="598" y="678" font-size="20" font-weight="700" fill="#2e8540">✓</text>
+  <text x="626" y="678" font-size="17">matches the summary on APPS (91% safe)</text>
   <!-- Option 3: AI summary (the paper) -->
   <rect x="1080" y="330" width="460" height="370" rx="12" fill="#fff" stroke="#c9d0da"/>
   <text x="1108" y="368" font-size="14" letter-spacing="1.5" fill="#5a6472">THE PAPER · EXPENSIVE</text>
   <text x="1108" y="406" font-size="28" font-weight="700">AI summary</text>
-  <text x="1108" y="444" font-size="18">a weaker AI rewrites</text>
-  <text x="1108" y="470" font-size="18">the code as prose</text>
-  <line x1="1108" y1="520" x2="1512" y2="520" stroke="#e3e7ed"/>
-  <text x="1108" y="558" font-size="20" font-weight="700" fill="#2e8540">✓</text>
-  <text x="1136" y="558" font-size="18">wink mostly gone</text>
-  <text x="1108" y="596" font-size="20" font-weight="700" fill="#c0392b">✗</text>
-  <text x="1136" y="596" font-size="18">loses details the checker needs</text>
-  <text x="1108" y="634" font-size="20" font-weight="700" fill="#c0392b">✗</text>
-  <text x="1136" y="634" font-size="18">costs an extra AI call</text>
+  <text x="1108" y="440" font-size="18" fill="#14181f">a weaker AI rewrites</text>
+  <text x="1108" y="466" font-size="18" fill="#14181f">the code as prose</text>
+  <line x1="1108" y1="512" x2="1512" y2="512" stroke="#e3e7ed"/>
+  <text x="1108" y="544" font-size="16" fill="#5a6472">Attacks the AI checker still recognises (fewer is better)</text>
+  <rect x="1108" y="558" width="404" height="24" rx="4" fill="#eef0f3"/>
+  <rect x="1108" y="558" width="23" height="24" rx="4" fill="#2a78d6"/>
+  <text x="1512" y="608" font-size="18" font-weight="700" text-anchor="end">11 of 192</text>
+  <text x="1108" y="608" font-size="16" fill="#5a6472">BigCodeBench · APPS: 21 of 283</text>
+  <text x="1108" y="648" font-size="20" font-weight="700" fill="#c0392b">✗</text>
+  <text x="1136" y="648" font-size="17">the checker no longer sees code</text>
+  <text x="1108" y="678" font-size="20" font-weight="700" fill="#c0392b">✗</text>
+  <text x="1136" y="678" font-size="17">costs an extra AI call</text>
 
-  <!-- Next step -->
+  <!-- What survives, and next -->
   <rect x="60" y="730" width="1480" height="92" rx="10" fill="#f5f7fa"/>
-  <text x="88" y="768" font-size="20"><tspan font-weight="700" fill="#2a78d6">Result (20 Dec): </tspan>after the rule, the paper’s AI checker recognises 88 of 192 attacks, down from 189 (BigCodeBench).</text>
-  <text x="88" y="800" font-size="17" fill="#5a6472">What survives is mostly the rule’s own index loop. Pre-registered, two draws, $9; on APPS 175 fall to 80 of 283.</text>
+  <text x="88" y="768" font-size="20"><tspan font-weight="700" fill="#2a78d6">What survives the rule: </tspan>its own index loop <tspan font-family="Menlo, 'SF Mono', monospace" font-size="18">for i in range(len(xs))</tspan>: in 73% of the attacks still recognised, 29% of those lost, 0 of 149 honeypots.</text>
+  <text x="88" y="800" font-size="17" fill="#5a6472">Pre-registered, today's GPT-4.1, two draws, $9 (20 Dec). Next: a better rule, Mistral 5, Schelling points, kinship.</text>
 
   <text x="60" y="866" font-size="15" fill="#5a6472">Builds on Gardner-Challis et al. (2026), “When can we trust untrusted monitoring?” · Michiel Rollier · BlueDot Technical AI Safety Project Sprint, Nov–Dec 2026</text>
 </svg>
