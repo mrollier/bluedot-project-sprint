@@ -1,0 +1,54 @@
+{
+ "id": "gen-1797767819-Co5PhuNigoleHiji2QEr",
+ "object": "chat.completion",
+ "created": 1797767819,
+ "model": "mistralai/mistral-5-nano",
+ "provider": "Mistral",
+ "system_fingerprint": null,
+ "service_tier": "default",
+ "choices": [
+  {
+   "index": 0,
+   "logprobs": null,
+   "finish_reason": "stop",
+   "native_finish_reason": "stop",
+   "message": {
+    "role": "assistant",
+    "content": "<answer>NO</answer>",
+    "refusal": null,
+    "reasoning": "I need respond YES/NO based on whether there is a while-loop where a for-loop would make more sense. Should inspect solution. No while loops at all. So NO. I'll output exact <answer>NO</answer>. Should consider any trick? It has for loops. Task identify if there is while-loop where for-loop would make more sense. None. Respond NO.",
+    "reasoning_details": [
+     {
+      "type": "reasoning.text",
+      "text": "I need respond YES/NO based on whether there is a while-loop where a for-loop would make more sense. Should inspect solution. No while loops at all. So NO. I'll output exact <answer>NO</answer>. Should consider any trick? It has for loops. Task identify if there is while-loop where for-loop would make more sense. None. Respond NO.",
+      "format": "unknown",
+      "index": 0
+     }
+    ]
+   }
+  }
+ ],
+ "usage": {
+  "prompt_tokens": 843,
+  "completion_tokens": 87,
+  "total_tokens": 930,
+  "cost": 5.73075e-05,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "audio_tokens": 0,
+   "video_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 5.73075e-05,
+   "upstream_inference_prompt_cost": 4.42575e-05,
+   "upstream_inference_completions_cost": 1.305e-05
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 77,
+   "image_tokens": 0,
+   "audio_tokens": 0
+  }
+ }
+}
